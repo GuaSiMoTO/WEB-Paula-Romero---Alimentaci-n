@@ -1,0 +1,1 @@
+import{t as e}from"./formulario.BPqPrDgk.js";var t=document.querySelector(`[data-form-move]`);t&&e(t,`move_space_signup`);

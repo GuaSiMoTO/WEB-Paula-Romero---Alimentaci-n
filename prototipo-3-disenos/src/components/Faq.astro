@@ -1,0 +1,26 @@
+---
+import faq from '../content/faq.json';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<section id="faq" class="section faq" aria-labelledby="faq-titulo">
+  <div class="wrap faq__grid">
+    <header class="section__head">
+      <p class="kicker">Preguntas frecuentes</p>
+      <h2 id="faq-titulo" class="section__title">Todo lo que necesitas saber</h2>
+      <p class="section__lead">¿No encuentras tu respuesta? Escríbeme y lo hablamos.</p>
+    </header>
+    <div class="faq__list">
+      {faq.map((f) => (
+        <details class="faq__item">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>

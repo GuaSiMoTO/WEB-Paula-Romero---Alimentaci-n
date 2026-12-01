@@ -1,0 +1,25 @@
+---
+import site from '../content/site.json';
+// En producción solo se muestran los testimonios con autorizado: true.
+// En el prototipo se muestran los de ejemplo para ver el diseño.
+const items = site.testimonios;
+---
+<section class="section testimonios" aria-labelledby="testimonios-titulo">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="kicker">Experiencias</p>
+      <h2 id="testimonios-titulo" class="section__title">Lo que cuentan quienes ya han empezado</h2>
+    </header>
+    <ul class="testimonios__grid">
+      {items.map((t) => (
+        <li>
+          <figure class="testimonio">
+            <blockquote><p>{t.texto}</p></blockquote>
+            <figcaption>{t.autor}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <p class="nota-pendiente">Textos de ejemplo. Solo se publicarán testimonios reales con autorización expresa. Los resultados de cada persona son distintos.</p>
+  </div>
+</section>

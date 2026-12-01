@@ -1,0 +1,20 @@
+---
+import site from '../data/site.json';
+import Foto from './Foto.astro';
+---
+<section class="section sobre" aria-labelledby="sobre-titulo">
+  <div class="wrap sobre__grid">
+    <Foto etiqueta="Paula, retrato profesional" class="sobre__foto" />
+    <div class="sobre__copy">
+      <p class="kicker">Sobre mí</p>
+      <h2 id="sobre-titulo" class="section__title">{site.sobreMi.titulo}</h2>
+      {site.sobreMi.texto.map((t) => <p>{t}</p>)}
+      <ul class="sobre__datos">
+        <li><strong>Nadadora y entrenadora</strong>: el deporte forma parte de mi vida</li>
+        <li><strong>Educación alimentaria</strong> y hábitos sostenibles</li>
+        <li><strong>Formación y credenciales</strong> verificables (pendiente)</li>
+      </ul>
+      <a class="btn btn--ghost sobre__mas" href="/sobre-mi/">Conoce mi historia</a>
+    </div>
+  </div>
+</section>

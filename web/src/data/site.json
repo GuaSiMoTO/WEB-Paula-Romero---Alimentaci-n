@@ -1,0 +1,87 @@
+{
+  "marca": "Paula Romero",
+  "submarca": "Alimentación",
+  "nombreCompleto": "Paula Romero Alimentación",
+  "eslogan": ["Alimenta tus objetivos.", "Transforma tus hábitos."],
+  "heroTexto": "Una alimentación que se adapta a ti, a tu ritmo de vida y a todo lo que quieres conseguir.",
+  "descripcionSeo": "Asesoramiento nutricional online, personalizado y con acompañamiento. Planes que se adaptan a tus horarios, preferencias, actividad y deporte.",
+  "ctaPrincipal": "Empieza tu cambio",
+  "whatsapp": {
+    "numero": "34600000000",
+    "pendiente": true,
+    "mensajeGeneral": "Hola Paula, he visto tu web y me gustaría información sobre el asesoramiento."
+  },
+  "instagram": { "usuario": "@paularomero.alimentacion", "url": "https://www.instagram.com/paularomero.alimentacion/" },
+  "email": "hola@paularomeroalimentacion.es",
+  "nav": [
+    { "label": "Sobre mí", "href": "/sobre-mi/" },
+    { "label": "Asesoramiento", "href": "/asesoramiento/" },
+    { "label": "Encuentra tu plan", "href": "/encuentra-tu-plan/" },
+    { "label": "Recursos", "href": "/recursos/" },
+    { "label": "Recetas", "href": "/recetas/" },
+    { "label": "Move Space", "href": "/move-space/" },
+    { "label": "Contacto", "href": "/contacto/" }
+  ],
+  "pilares": [
+    { "titulo": "100 % online", "texto": "Estés donde estés. Todo el proceso es a distancia y se adapta a tu agenda." },
+    { "titulo": "Personalizado", "texto": "Tu plan parte de tus horarios, preferencias, actividad y deportes que practicas." },
+    { "titulo": "Acompañamiento", "texto": "Revisiones periódicas y comunicación directa por WhatsApp durante todo el proceso." }
+  ],
+  "objetivos": [
+    { "titulo": "Mejorar tus hábitos", "texto": "Cambios sostenibles, sin dietas restrictivas." },
+    { "titulo": "Organizar tu alimentación", "texto": "Menús, recetas y lista de la compra para que comer bien sea fácil." },
+    { "titulo": "Composición corporal", "texto": "Un trabajo progresivo y realista, adaptado a tu punto de partida." },
+    { "titulo": "Tu ritmo y tu deporte", "texto": "Una planificación que encaja con tus entrenamientos y tu día a día." }
+  ],
+  "sobreMi": {
+    "titulo": "Hola, soy Paula",
+    "texto": [
+      "Mi relación con el deporte empezó en el agua: primero como nadadora y después como entrenadora. Ahí aprendí que los grandes cambios se construyen con hábitos pequeños y constantes.",
+      "Hoy acompaño a personas que quieren comer mejor sin renunciar a su vida: con educación alimentaria, planificación realista y mucha cercanía."
+    ],
+    "historia": [
+      "[Texto provisional] Aquí irá la historia de Paula contada en primera persona: cómo llegó a la alimentación, qué le movió a dedicarse a ello y qué la diferencia.",
+      "Durante años el agua fue mi día a día. Como nadadora aprendí lo que significa la constancia; como entrenadora, que cada persona necesita su propio camino."
+    ],
+    "filosofia": [
+      { "titulo": "Sin dietas restrictivas", "texto": "Comer bien no debería ser un castigo. Trabajamos con lo que te gusta y con tu vida real." },
+      { "titulo": "Educación, no dependencia", "texto": "Mi objetivo es que entiendas por qué comes lo que comes y que puedas decidir por ti." },
+      { "titulo": "Hábitos que se quedan", "texto": "Pequeños cambios sostenibles en el tiempo, sin promesas de resultados rápidos." }
+    ],
+    "credenciales": [
+      "[Pendiente] Titulación principal y centro",
+      "[Pendiente] Formación complementaria",
+      "[Pendiente] Número de colegiada o registro, si procede"
+    ],
+    "pendiente": "Texto provisional · pendiente de biografía, formación y credenciales verificables."
+  },
+  "pasos": [
+    { "titulo": "Primer contacto", "texto": "Me escribes por WhatsApp o el formulario y resolvemos tus dudas." },
+    { "titulo": "Valoración inicial", "texto": "Conozco tus objetivos, horarios, preferencias, nivel de actividad y deportes." },
+    { "titulo": "Planificación individualizada", "texto": "Diseño tu plan adaptado a tu rutina y a lo que quieres conseguir." },
+    { "titulo": "Acceso a Stenfit", "texto": "Allí recibes tus menús, recetas y lista de la compra." },
+    { "titulo": "Seguimiento", "texto": "Registro de pesos, medidas y fotografías cuando proceda." },
+    { "titulo": "Revisiones y ajustes", "texto": "Una o dos revisiones al mes según tu plan, con comunicación por WhatsApp." }
+  ],
+  "adaptacion": [
+    { "titulo": "Tu rutina y tus horarios", "texto": "Turnos, teletrabajo, viajes o días imprevisibles: el plan se organiza alrededor de tu semana." },
+    { "titulo": "Tus preferencias", "texto": "Lo que te gusta, lo que no y cómo cocinas. Sin menús que no vas a seguir." },
+    { "titulo": "Tu actividad y tu deporte", "texto": "Tengas o no un entrenamiento regular, la planificación tiene en cuenta tu nivel de actividad." },
+    { "titulo": "Tus objetivos", "texto": "Mejorar hábitos, organizarte o trabajar tu composición corporal, a tu ritmo." }
+  ],
+  "herramientas": [
+    { "titulo": "Stenfit", "texto": "Tus menús personalizados, recetas, lista de la compra y el registro de tu evolución." },
+    { "titulo": "WhatsApp", "texto": "La comunicación conmigo: dudas, ajustes y el día a día del acompañamiento." }
+  ],
+  "moveSpace": {
+    "titulo": "Move Space",
+    "lema": "Movimiento, alimentación y comunidad",
+    "texto": "Encuentros que unen movimiento, alimentación y comunidad, organizados con colaboradores.",
+    "puntos": [
+      { "titulo": "Movimiento", "texto": "Sesiones guiadas por profesionales colaboradores, para todos los niveles." },
+      { "titulo": "Alimentación", "texto": "Charlas prácticas y comida real: ideas que puedes llevar a tu cocina." },
+      { "titulo": "Comunidad", "texto": "Un espacio para conocer a otras personas que también están cuidando sus hábitos." }
+    ],
+    "mensaje": "Hola Paula, me gustaría recibir información de la próxima edición de Move Space."
+  }
+}

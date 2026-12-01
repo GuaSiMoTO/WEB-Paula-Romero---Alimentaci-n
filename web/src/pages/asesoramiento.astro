@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ComoTrabajo from '../components/ComoTrabajo.astro';
+import Planes from '../components/Planes.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Star from '../components/Star.astro';
+import site from '../data/site.json';
+---
+<BaseLayout title="Asesoramiento y planes" description="Cómo funciona el asesoramiento nutricional online: valoración inicial, planificación individualizada, Stenfit, revisiones y planes Básico (45 €/mes) y Premium (60 €/mes).">
+  <PageHeader
+    kicker="Asesoramiento"
+    titulo="Planes adaptados a tu estilo de vida"
+    lead="Cada planificación se adapta a tu rutina, horarios, preferencias, objetivos, nivel de actividad y deportes que practiques."
+  >
+    <div class="page-header__ctas">
+      <a class="btn btn--primary" href="/encuentra-tu-plan/">Encuentra tu plan</a>
+      <a class="btn btn--ghost" href="#planes">Ver precios</a>
+    </div>
+  </PageHeader>
+
+  <section class="section adaptacion" aria-labelledby="adaptacion-titulo">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="kicker">Hecho a tu medida</p>
+        <h2 id="adaptacion-titulo" class="section__title">Tu plan parte de tu vida, no al revés</h2>
+      </header>
+      <ul class="adaptacion__grid">
+        {site.adaptacion.map((a) => (
+          <li class="adaptacion__item">
+            <Star class="adaptacion__star" />
+            <h3 class="adaptacion__title">{a.titulo}</h3>
+            <p>{a.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ComoTrabajo />
+
+  <section class="section herramientas" aria-labelledby="herramientas-titulo">
+    <div class="wrap herramientas__grid">
+      <header class="section__head">
+        <p class="kicker">Dónde está cada cosa</p>
+        <h2 id="herramientas-titulo" class="section__title">Stenfit para tu plan, WhatsApp para hablar</h2>
+      </header>
+      <ul class="herramientas__list">
+        {site.herramientas.map((h) => (
+          <li class="herramienta">
+            <h3 class="herramienta__title">{h.titulo}</h3>
+            <p>{h.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Planes />
+  <Faq />
+  <CtaFinal origen="cta_asesoramiento" />
+</BaseLayout>

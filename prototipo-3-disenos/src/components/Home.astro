@@ -1,0 +1,34 @@
+---
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Pilares from './Pilares.astro';
+import Objetivos from './Objetivos.astro';
+import SobreMi from './SobreMi.astro';
+import ComoTrabajo from './ComoTrabajo.astro';
+import Planes from './Planes.astro';
+import Quiz from './Quiz.astro';
+import Recursos from './Recursos.astro';
+import Testimonios from './Testimonios.astro';
+import Faq from './Faq.astro';
+import Contacto from './Contacto.astro';
+import Footer from './Footer.astro';
+import type { Tema } from '../layouts/ProtoLayout.astro';
+
+interface Props { tema: Tema }
+const { tema } = Astro.props;
+---
+<Header />
+<main id="contenido">
+  <Hero tema={tema} />
+  <Pilares />
+  <Objetivos />
+  <SobreMi tema={tema} />
+  <ComoTrabajo />
+  <Planes tema={tema} />
+  <Quiz />
+  <Recursos tema={tema} />
+  <Testimonios />
+  <Faq />
+  <Contacto />
+</main>
+<Footer />

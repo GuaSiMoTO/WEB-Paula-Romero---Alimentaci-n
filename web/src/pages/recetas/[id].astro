@@ -1,0 +1,91 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Foto from '../../components/Foto.astro';
+import RecetaCard from '../../components/RecetaCard.astro';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const recetas = await getCollection('recetas', ({ data }) => data.publicada);
+  return recetas.map((receta) => ({ params: { id: receta.id }, props: { receta, todas: recetas } }));
+}
+
+interface Props { receta: CollectionEntry<'recetas'>; todas: CollectionEntry<'recetas'>[] }
+const { receta, todas } = Astro.props;
+const r = receta.data;
+const { Content } = await render(receta);
+const otras = todas.filter((o) => o.id !== receta.id).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf()).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name: r.titulo,
+  description: r.descripcion,
+  author: { '@type': 'Person', name: 'Paula Romero' },
+  publisher: { '@type': 'Organization', name: site.nombreCompleto },
+  datePublished: r.fecha.toISOString().slice(0, 10),
+  recipeCategory: r.tipo,
+  totalTime: `PT${r.minutos}M`,
+  recipeYield: `${r.raciones} ${r.raciones === 1 ? 'ración' : 'raciones'}`,
+  recipeIngredient: r.ingredientes,
+  recipeInstructions: r.pasos.map((p) => ({ '@type': 'HowToStep', text: p })),
+};
+const fechaTexto = r.fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout title={r.titulo} description={r.descripcion} jsonLd={jsonLd} ogType="article">
+  <article class="receta-detalle">
+    <header class="page-header receta-detalle__header">
+      <div class="wrap">
+        <p class="kicker"><a href="/recetas/">Recetas</a> · {r.tipo}</p>
+        <h1 class="page-header__title">{r.titulo}</h1>
+        <p class="page-header__lead">{r.descripcion}</p>
+        <ul class="receta-detalle__datos" aria-label="Datos de la receta">
+          <li><strong>{r.minutos} min</strong><span>Tiempo</span></li>
+          <li><strong>{r.raciones}</strong><span>{r.raciones === 1 ? 'Ración' : 'Raciones'}</span></li>
+          <li><strong>{r.ingredientes.length}</strong><span>Ingredientes</span></li>
+        </ul>
+        <p class="receta-detalle__fecha">Publicada el <time datetime={r.fecha.toISOString().slice(0, 10)}>{fechaTexto}</time></p>
+      </div>
+    </header>
+
+    <div class="wrap receta-detalle__grid">
+      <Foto etiqueta={r.titulo.toLowerCase()} class="receta-detalle__foto" />
+      <div class="receta-detalle__cuerpo">
+        <section aria-labelledby="ingredientes-titulo">
+          <h2 id="ingredientes-titulo" class="receta-detalle__h2">Ingredientes</h2>
+          <ul class="receta-detalle__ingredientes">
+            {r.ingredientes.map((i) => <li>{i}</li>)}
+          </ul>
+        </section>
+        <section aria-labelledby="pasos-titulo">
+          <h2 id="pasos-titulo" class="receta-detalle__h2">Preparación</h2>
+          <ol class="receta-detalle__pasos">
+            {r.pasos.map((p) => <li>{p}</li>)}
+          </ol>
+        </section>
+        <aside class="receta-detalle__consejo" aria-label="Consejo">
+          <Content />
+        </aside>
+        <div class="receta-detalle__acciones">
+          <button type="button" class="btn btn--ghost" data-imprimir>Imprimir receta</button>
+        </div>
+        {r.ejemplo && <p class="nota-pendiente">Receta de ejemplo: se sustituirá por las de Paula.</p>}
+      </div>
+    </div>
+  </article>
+
+  {otras.length > 0 && (
+    <section class="section receta-otras" aria-labelledby="otras-titulo">
+      <div class="wrap">
+        <h2 id="otras-titulo" class="section__title">Más recetas</h2>
+        <div class="recetas__grid">
+          {otras.map((o) => <RecetaCard receta={o} nivel="h3" />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  document.querySelector('[data-imprimir]')?.addEventListener('click', () => window.print());
+</script>

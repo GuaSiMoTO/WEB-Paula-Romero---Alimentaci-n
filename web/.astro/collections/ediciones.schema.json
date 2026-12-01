@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fechaTexto": {
+      "type": "string"
+    },
+    "lugar": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "string"
+    },
+    "plazas": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "proxima",
+        "abierta",
+        "completa",
+        "celebrada"
+      ]
+    },
+    "inscripcion": {
+      "type": "string",
+      "enum": [
+        "formulario",
+        "whatsapp"
+      ]
+    },
+    "colaboradores": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "titulo",
+    "lugar",
+    "descripcion",
+    "estado",
+    "inscripcion"
+  ]
+}

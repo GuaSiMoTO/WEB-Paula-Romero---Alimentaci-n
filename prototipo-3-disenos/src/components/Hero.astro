@@ -1,0 +1,59 @@
+---
+import site from '../content/site.json';
+import Foto from './Foto.astro';
+import Star from './Star.astro';
+import type { Tema } from '../layouts/ProtoLayout.astro';
+
+interface Props { tema: Tema }
+const { tema } = Astro.props;
+const [linea1, linea2] = site.eslogan;
+---
+<section id="inicio" class={`hero hero--${tema}`} aria-labelledby="hero-titulo">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="kicker">Asesoramiento nutricional online</p>
+      <h1 id="hero-titulo" class="hero__title">
+        <span class="hero__l1">{linea1}</span>
+        <span class="hero__l2">{linea2}</span>
+      </h1>
+      <p class="hero__lead">{site.heroTexto}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="#encuentra-tu-plan" data-track="cta_hero">{site.ctaPrincipal}</a>
+        <a class="btn btn--ghost" href="#planes">Ver planes y precios</a>
+      </div>
+      {tema !== 'ritmo' && (
+        <ul class="hero__pills" aria-label="Pilares">
+          {site.pilares.map((p) => <li>{p.titulo}</li>)}
+        </ul>
+      )}
+    </div>
+
+    {tema === 'norte' && (
+      <div class="hero__media">
+        <Foto etiqueta="retrato de Paula cocinando" class="hero__foto" />
+        <Star class="hero__compass" trazo />
+        <span class="hero__coord" aria-hidden="true">N · 2026</span>
+      </div>
+    )}
+
+    {tema === 'mesa' && (
+      <div class="hero__media">
+        <Star class="hero__blob" ancha />
+        <Foto etiqueta="Paula" forma="arco" class="hero__foto hero__foto--main" />
+        <Foto etiqueta="plato de temporada" forma="circulo" class="hero__foto hero__foto--a" />
+        <Foto etiqueta="mercado" forma="circulo" class="hero__foto hero__foto--b" />
+      </div>
+    )}
+
+    {tema === 'ritmo' && (
+      <div class="hero__media bento">
+        <Foto etiqueta="Paula entrenando o cocinando" class="bento__a" />
+        <ul class="sr-only" aria-label="Pilares"><li>100 % online</li><li>Personalizado</li><li>Acompañamiento</li><li>A tu ritmo</li></ul>
+        <div class="bento__tile bento__tile--sage bento__s" aria-hidden="true"><strong>100 %</strong><span class="bento__label">online</span></div>
+        <div class="bento__tile bento__tile--soft bento__p" aria-hidden="true"><Star class="bento__star" /><span class="bento__label">Personalizado</span></div>
+        <div class="bento__tile bento__tile--ink bento__r" aria-hidden="true"><Star class="bento__star" /><span class="bento__label">A tu ritmo</span></div>
+        <div class="bento__tile bento__tile--line bento__c" aria-hidden="true"><Star class="bento__star" /><span class="bento__label">Acompañamiento</span></div>
+      </div>
+    )}
+  </div>
+</section>

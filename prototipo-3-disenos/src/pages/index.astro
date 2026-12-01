@@ -1,0 +1,183 @@
+---
+import '@fontsource/jost/300.css';
+import '@fontsource/jost/400.css';
+import '@fontsource/jost/500.css';
+
+const disenos = [
+  {
+    id: 'norte',
+    letra: 'A',
+    nombre: 'Norte',
+    estilo: 'Editorial minimalista',
+    texto: 'Calma y elegancia de revista. Blanco dominante, filetes finos y la estrella norte como brújula que gira suavemente. Comparativa de planes en tabla.',
+    fuentes: 'Kanile Thin y Light · Jost',
+    colores: ['#fffdf8', '#f5f1e6', '#c3d19d', '#4a5a28', '#1e0a02'],
+  },
+  {
+    id: 'mesa',
+    letra: 'B',
+    nombre: 'Mesa',
+    estilo: 'Cálido y orgánico',
+    texto: 'Cercano, como una cocina con luz. Secciones crema y salvia, fotos en arco y círculo, esquinas suaves y titulares con serifa expresiva.',
+    fuentes: 'Kanile Light · DM Sans',
+    colores: ['#f5f1e6', '#e7ebd4', '#c3d19d', '#4a5a28', '#1e0a02'],
+  },
+  {
+    id: 'ritmo',
+    letra: 'C',
+    nombre: 'Ritmo',
+    estilo: 'Moderno y dinámico',
+    texto: 'Energía y estilo de vida activo. Bloques de tinta, cuadrícula «bento», versalitas espaciadas como en el logo y microanimaciones.',
+    fuentes: 'Kanile en versalitas · Inter',
+    colores: ['#fffdf8', '#c3d19d', '#e7ebd4', '#f5f1e6', '#1e0a02'],
+  },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Propuestas de diseño · Paula Romero Alimentación</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="/brand/logo-completo.jpg" alt="Paula Romero Alimentación" width="1024" height="683" />
+      <div>
+        <p class="kicker">Propuestas de diseño · portada</p>
+        <h1>Tres caminos para la misma marca</h1>
+        <p class="lead">Las tres usan los mismos textos, la misma lógica del asistente «Encuentra tu plan», la paleta oficial (blanco roto, salvia y tinta, sin azules) y la tipografía de la marca, Kanile. Cambian la composición, la fuente del texto corrido y el carácter. Elige una para desarrollar, o combina lo que más te guste de cada una.</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <ul class="cards">
+        {disenos.map((d) => (
+          <li class="card" data-card={d.id}>
+            <p class="card__letra">{d.letra}</p>
+            <h2>{d.nombre}</h2>
+            <p class="card__estilo">{d.estilo}</p>
+            <p>{d.texto}</p>
+            <ul class="swatches" aria-label="Colores">
+              {d.colores.map((c) => <li style={`background:${c}`} title={c}></li>)}
+            </ul>
+            <p class="card__fuentes">{d.fuentes}</p>
+            <div class="card__ctas">
+              <button type="button" class="btn" data-ver={d.id}>Previsualizar</button>
+              <a class="btn btn--ghost" href={`/disenos/${d.id}/`}>Abrir a pantalla completa</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <section class="preview" aria-label="Previsualización">
+        <div class="preview__bar">
+          <p class="preview__titulo">Previsualizando: <strong data-nombre>Norte</strong></p>
+          <div class="toggle" role="group" aria-label="Dispositivo">
+            <button type="button" aria-pressed="true" data-device="desktop">Escritorio</button>
+            <button type="button" aria-pressed="false" data-device="mobile">Móvil</button>
+            <button type="button" aria-pressed="false" data-device="both">Ambos</button>
+          </div>
+        </div>
+        <div class="stage" data-stage data-mode="desktop">
+          <div class="frame frame--desktop" data-frame-desktop>
+            <iframe title="Vista escritorio" src="/disenos/norte/" data-iframe width="1440" height="900" loading="lazy"></iframe>
+          </div>
+          <div class="frame frame--mobile">
+            <iframe title="Vista móvil" src="/disenos/norte/" data-iframe width="390" height="844" loading="lazy"></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie wrap">
+      <p>Prototipo de trabajo · textos, precios de recursos y fotografías provisionales · pendiente de logo vectorial y Pantone oficial.</p>
+    </footer>
+
+    <script>
+      const nombres: Record<string, string> = { norte: 'Norte', mesa: 'Mesa', ritmo: 'Ritmo' };
+      const iframes = document.querySelectorAll<HTMLIFrameElement>('[data-iframe]');
+      const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+      const nombre = document.querySelector<HTMLElement>('[data-nombre]')!;
+      const desk = document.querySelector<HTMLElement>('[data-frame-desktop]')!;
+
+      document.querySelectorAll<HTMLButtonElement>('[data-ver]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const id = b.dataset.ver!;
+          iframes.forEach((f) => (f.src = `/disenos/${id}/`));
+          nombre.textContent = nombres[id];
+          document.querySelectorAll('[data-card]').forEach((c) => c.classList.toggle('is-active', (c as HTMLElement).dataset.card === id));
+          stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }),
+      );
+      document.querySelector('[data-card="norte"]')?.classList.add('is-active');
+
+      const devs = document.querySelectorAll<HTMLButtonElement>('[data-device]');
+      devs.forEach((b) =>
+        b.addEventListener('click', () => {
+          devs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          stage.dataset.mode = b.dataset.device!;
+          escalar();
+        }),
+      );
+
+      // Escala el iframe de escritorio (1440 px) al ancho disponible.
+      const escalar = () => {
+        const s = Math.min(1, desk.clientWidth / 1440);
+        desk.style.setProperty('--s', String(s));
+      };
+      new ResizeObserver(escalar).observe(desk);
+      escalar();
+    </script>
+
+    <style is:global>
+      @font-face { font-family: 'Kanile'; src: url('/fonts/Kanile-Light.ttf') format('truetype'); font-weight: 300; font-display: swap; }
+      @font-face { font-family: 'Kanile'; src: url('/fonts/Kanile-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+      :root { --ink: #1e0a02; --cream: #f5f1e6; --sage: #c3d19d; --sage-l: #e7ebd4; --green: #4a5a28; --soft: #5a4a42; --line: rgb(30 10 2 / .14); }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: #fff; color: var(--ink); font-family: 'Jost', system-ui, sans-serif; font-weight: 300; line-height: 1.6; overflow-x: hidden; }
+      ul { list-style: none; padding: 0; }
+      .wrap { max-width: 1400px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+      .top { display: grid; gap: 2rem; align-items: center; max-width: 1400px; margin-inline: auto; padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem); }
+      @media (min-width: 900px) { .top { grid-template-columns: 260px 1fr; } }
+      .top img { width: 100%; max-width: 260px; height: auto; mix-blend-mode: multiply; }
+      .kicker { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--soft); font-weight: 500; margin-bottom: .75rem; }
+      h1, h2 { font-family: 'Kanile', Georgia, serif; font-weight: 300; letter-spacing: -.01em; line-height: 1.05; }
+      h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1rem; }
+      .lead { color: var(--soft); font-size: 1.1rem; max-width: 52rem; }
+      .cards { display: grid; gap: 1.25rem; margin-bottom: 3rem; }
+      @media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+      .card { border: 1px solid var(--line); padding: 1.75rem; display: flex; flex-direction: column; gap: .75rem; transition: border-color .2s, background .2s; }
+      .card.is-active { border-color: var(--ink); background: #f5f1e6; }
+      .card__letra { font-family: 'Kanile', serif; font-size: .9rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--sage); }
+      .card h2 { font-size: 2.2rem; }
+      .card__estilo { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--green); font-weight: 500; }
+      .card > p:not([class]) { color: var(--soft); flex: 1; }
+      .swatches { display: flex; gap: .4rem; }
+      .swatches li { width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid var(--line); }
+      .card__fuentes { font-size: .85rem; color: var(--soft); }
+      .card__ctas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+      .btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .55rem 1.1rem; border: 1px solid var(--ink); background: var(--ink); color: var(--cream); font: inherit; font-weight: 500; font-size: .88rem; cursor: pointer; text-decoration: none; }
+      .btn:hover { background: var(--green); border-color: var(--green); color: #fff; }
+      .btn--ghost { background: transparent; color: var(--ink); }
+      :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+      .preview { border-top: 1px solid var(--line); padding-top: 2rem; scroll-margin-top: 1rem; }
+      .preview__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+      .preview__titulo strong { font-weight: 500; }
+      .toggle { display: inline-flex; border: 1px solid var(--ink); }
+      .toggle button { font: inherit; font-size: .88rem; padding: .5rem 1rem; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
+      .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+      .stage { display: grid; gap: 1.5rem; align-items: start; padding: clamp(1rem, 3vw, 2rem); background: var(--sage-l); }
+      .stage[data-mode="desktop"] .frame--mobile, .stage[data-mode="mobile"] .frame--desktop { display: none; }
+      @media (min-width: 1100px) { .stage[data-mode="both"] { grid-template-columns: 1fr 390px; } }
+      .frame { background: #fff; box-shadow: 0 20px 50px rgb(30 10 2 / .12); overflow: hidden; }
+      .frame--desktop { --s: 1; width: 100%; height: calc(900px * var(--s)); border-radius: 10px; }
+      .frame--desktop iframe { width: 1440px; height: 900px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; }
+      .frame--mobile { width: 100%; max-width: 390px; margin-inline: auto; border-radius: 28px; border: 8px solid var(--ink); }
+      .frame--mobile iframe { width: 100%; height: 760px; border: 0; display: block; }
+      .pie { padding-block: 2rem 3rem; font-size: .85rem; color: var(--soft); }
+    </style>
+  </body>
+</html>

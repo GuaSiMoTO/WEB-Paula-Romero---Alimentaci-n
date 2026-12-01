@@ -1,0 +1,86 @@
+---
+import recursos from '../content/recursos.json';
+import site from '../content/site.json';
+import { buildWaLink, mensajes } from '../lib/whatsapp';
+import Foto from './Foto.astro';
+import WaIcon from './WaIcon.astro';
+import type { Tema } from '../layouts/ProtoLayout.astro';
+
+interface Props { tema: Tema }
+const { tema } = Astro.props;
+const ms = site.moveSpace;
+---
+<section id="recursos" class="section recursos" aria-labelledby="recursos-titulo">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="kicker">Recursos digitales</p>
+      <h2 id="recursos-titulo" class="section__title">Guías, recetarios y plantillas</h2>
+      <p class="section__lead">Cada mes, nuevos recursos. Algunos son gratuitos y se descargan al momento; los de pago se solicitan por WhatsApp.</p>
+    </header>
+
+    <div class="filtros" role="group" aria-label="Filtrar recursos">
+      <button type="button" class="filtro" aria-pressed="true" data-filtro="todos">Todos</button>
+      <button type="button" class="filtro" aria-pressed="false" data-filtro="gratis">Gratis</button>
+      <button type="button" class="filtro" aria-pressed="false" data-filtro="pago">De pago</button>
+    </div>
+
+    <ul class="recursos__grid" data-recursos>
+      {recursos.map((r) => (
+        <li class={`recurso recurso--${r.acceso}`} data-acceso={r.acceso}>
+          <span class={`recurso__badge recurso__badge--${r.acceso}`}>{r.acceso === 'gratis' ? 'Gratis' : 'De pago'}</span>
+          <h3 class="recurso__title">{r.titulo}</h3>
+          <p class="recurso__desc">{r.descripcion}</p>
+          <p class="recurso__meta">{r.formato}</p>
+          {r.acceso === 'gratis' ? (
+            <a class="btn btn--ghost btn--block" href={r.archivo} download data-track="download" data-track-origen={r.id}>Descargar gratis</a>
+          ) : (
+            <>
+              <p class="recurso__precio">{r.precio} €{r.precioEjemplo && <span class="recurso__ejemplo"> · precio de ejemplo</span>}</p>
+              <a class="btn btn--primary btn--block" href={buildWaLink(site.whatsapp.numero, mensajes.recurso(r.titulo))} target="_blank" rel="noopener" data-track="resource_request" data-track-origen={r.id}>
+                <WaIcon /> Solicitar por WhatsApp
+              </a>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="recursos__nota">Sin tienda online ni pasarela de pago: la compra y la entrega se gestionan por WhatsApp.</p>
+
+    <div class="extras">
+      <article class="extra extra--recetas" aria-labelledby="recetas-titulo">
+        <p class="kicker">Blog</p>
+        <h3 id="recetas-titulo" class="extra__title">Recetas rápidas</h3>
+        <ul class="recetas">
+          {site.recetas.map((r) => (
+            <li class="receta">
+              <Foto etiqueta={r.titulo.toLowerCase()} forma={tema === 'mesa' ? 'arco' : 'rect'} class="receta__foto" />
+              <p class="receta__meta">{r.tipo} · {r.minutos} min</p>
+              <p class="receta__title">{r.titulo}</p>
+            </li>
+          ))}
+        </ul>
+        <a class="link-arrow" href="#recursos">Ver todas las recetas</a>
+      </article>
+
+      <article class="extra extra--move" aria-labelledby="move-titulo">
+        <p class="kicker">Proyecto</p>
+        <h3 id="move-titulo" class="extra__title">{ms.titulo}</h3>
+        <p>{ms.texto}</p>
+        <p class="extra__fecha">{ms.proxima}</p>
+        <a class="btn btn--light" href={buildWaLink(site.whatsapp.numero, ms.mensaje)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen="move_space">Quiero información</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const items = document.querySelectorAll<HTMLElement>('[data-recursos] [data-acceso]');
+  botones.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filtro;
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((it) => (it.hidden = f !== 'todos' && it.dataset.acceso !== f));
+    }),
+  );
+</script>

@@ -1,0 +1,105 @@
+/* =========================================================
+   Diseño C · «Ritmo», moderno y dinámico.
+   Blanco con bloques de tinta, cuadrícula bento, versalitas
+   espaciadas como «ALIMENTACIÓN» y microanimaciones.
+   ========================================================= */
+html[data-theme="ritmo"] {
+  --font-display: 'Kanile', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --body-weight: 400;
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+  --btn-radius: 0.75rem;
+  --caps-tracking: 0.3em;
+  --h1: clamp(2.8rem, 7.4vw, 6rem);
+}
+html[data-theme="ritmo"] body { font-size: 1rem; }
+html[data-theme="ritmo"] .kicker { color: var(--green); }
+html[data-theme="ritmo"] .btn { font-weight: 600; }
+html[data-theme="ritmo"] .btn--primary { background: var(--ink); }
+html[data-theme="ritmo"] .btn--primary:hover { background: var(--sage); border-color: var(--sage); color: var(--ink); }
+
+/* Hero con bento */
+html[data-theme="ritmo"] .hero__title { text-transform: uppercase; line-height: 0.95; }
+html[data-theme="ritmo"] .hero__l2 { color: var(--green); }
+html[data-theme="ritmo"] .hero__copy > * { animation: ritmo-sube 0.7s cubic-bezier(.2,.7,.2,1) both; }
+html[data-theme="ritmo"] .hero__copy > :nth-child(2) { animation-delay: 0.08s; }
+html[data-theme="ritmo"] .hero__copy > :nth-child(3) { animation-delay: 0.16s; }
+html[data-theme="ritmo"] .hero__copy > :nth-child(4) { animation-delay: 0.24s; }
+@keyframes ritmo-sube { from { opacity: 0; transform: translateY(16px); } }
+/* Bento a la derecha: una sola foto y los cuatro pilares en recuadros (solo título) */
+html[data-theme="ritmo"] .bento { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "a s" "a p" "r c"; gap: 0.75rem; }
+html[data-theme="ritmo"] .bento > * { border-radius: var(--radius-lg); min-width: 0; }
+html[data-theme="ritmo"] .bento__a { grid-area: a; min-height: 20rem; }
+html[data-theme="ritmo"] .bento__s { grid-area: s; }
+html[data-theme="ritmo"] .bento__p { grid-area: p; }
+html[data-theme="ritmo"] .bento__r { grid-area: r; }
+html[data-theme="ritmo"] .bento__c { grid-area: c; }
+html[data-theme="ritmo"] .bento__tile { display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; min-height: 8.5rem; padding: 1.25rem; transition: transform 0.3s; }
+html[data-theme="ritmo"] .bento__tile:hover { transform: rotate(-1.5deg) scale(1.02); }
+html[data-theme="ritmo"] .bento__tile strong { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1; font-weight: 400; margin-top: auto; }
+html[data-theme="ritmo"] .bento__label { font-size: 0.75rem; letter-spacing: var(--caps-tracking); text-transform: uppercase; }
+html[data-theme="ritmo"] .bento__star { width: 1.6rem; }
+html[data-theme="ritmo"] .bento__tile--sage { background: var(--sage); color: var(--ink); justify-content: flex-end; }
+html[data-theme="ritmo"] .bento__tile--soft { background: var(--sage-light); color: var(--ink); }
+html[data-theme="ritmo"] .bento__tile--soft .bento__star { color: var(--green); }
+html[data-theme="ritmo"] .bento__tile--line { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+html[data-theme="ritmo"] .bento__tile--line .bento__star { color: var(--green); }
+html[data-theme="ritmo"] .bento__tile--ink { background: var(--ink); color: var(--cream); }
+html[data-theme="ritmo"] .bento__tile--ink .bento__star { width: 2.5rem; color: var(--sage); animation: ritmo-pulso 3s ease-in-out infinite; }
+@keyframes ritmo-pulso { 50% { transform: scale(1.18) rotate(45deg); } }
+@media (max-width: 559px) {
+  html[data-theme="ritmo"] .bento__a { min-height: 16rem; }
+  html[data-theme="ritmo"] .bento__tile { min-height: 7.5rem; padding: 1rem; }
+  html[data-theme="ritmo"] .bento__label { font-size: 0.68rem; letter-spacing: 0.14em; }
+}
+
+/* Pilares en bloque de tinta */
+html[data-theme="ritmo"] .pilares { background: var(--ink); color: var(--cream); }
+html[data-theme="ritmo"] .pilar { border-top: 1px solid rgb(255 253 248 / 0.2); padding-top: 1.5rem; }
+html[data-theme="ritmo"] .pilar p,
+html[data-theme="ritmo"] .pilar__num { color: rgb(255 253 248 / 0.78); }
+html[data-theme="ritmo"] .pilar__title { font-size: 2rem; text-transform: uppercase; letter-spacing: -0.02em; }
+
+/* Objetivos y tarjetas con elevación */
+html[data-theme="ritmo"] .objetivos__grid { gap: 0.75rem; background: none; border: 0; }
+html[data-theme="ritmo"] .objetivo { border: 1px solid var(--line); border-radius: var(--radius-lg); transition: transform 0.25s, box-shadow 0.25s, background 0.25s; }
+html[data-theme="ritmo"] .objetivo:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(30 10 2 / 0.08); background: var(--sage-light); }
+
+html[data-theme="ritmo"] .sobre__foto { border-radius: var(--radius-lg); }
+html[data-theme="ritmo"] .paso__num { font-weight: 400; color: var(--ink); background: var(--sage); border-radius: 0.5rem; padding: 0.4rem 0.5rem; font-size: 1rem; height: fit-content; text-align: center; }
+
+/* Planes contrastados */
+html[data-theme="ritmo"] .plan-card--destacado { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+html[data-theme="ritmo"] .plan-card--destacado .plan-card__lema,
+html[data-theme="ritmo"] .plan-card--destacado .precio__per,
+html[data-theme="ritmo"] .plan-card--destacado .is-off { color: rgb(255 253 248 / 0.75); }
+html[data-theme="ritmo"] .plan-card--destacado .plan-card__check { color: var(--sage); }
+html[data-theme="ritmo"] .plan-card--destacado .btn--primary { background: var(--sage); color: var(--ink); border-color: var(--sage); }
+html[data-theme="ritmo"] .plan-card--destacado .btn--primary:hover { background: var(--cream); border-color: var(--cream); }
+html[data-theme="ritmo"] .plan-card__nombre { text-transform: uppercase; }
+html[data-theme="ritmo"] .plan-card { transition: transform 0.25s; }
+html[data-theme="ritmo"] .plan-card:hover { transform: translateY(-4px); }
+
+/* Asistente sobre tinta */
+html[data-theme="ritmo"] .quiz-section { background: var(--ink); color: var(--cream); }
+html[data-theme="ritmo"] .quiz-section .section__lead { color: rgb(255 253 248 / 0.78); }
+html[data-theme="ritmo"] .quiz-section .kicker { color: var(--sage); }
+html[data-theme="ritmo"] .quiz-section__star { color: var(--sage); opacity: 0.8; }
+html[data-theme="ritmo"] .quiz { color: var(--ink); border: 0; }
+html[data-theme="ritmo"] .quiz-section :focus-visible { outline-color: var(--sage); }
+html[data-theme="ritmo"] .quiz :focus-visible { outline-color: var(--green); }
+
+html[data-theme="ritmo"] .recurso { transition: transform 0.25s; }
+html[data-theme="ritmo"] .recurso:hover { transform: translateY(-4px); }
+html[data-theme="ritmo"] .receta__foto { border-radius: var(--radius); }
+html[data-theme="ritmo"] .extra--move { background: var(--sage); color: var(--ink); border-color: var(--sage); }
+html[data-theme="ritmo"] .extra--move .kicker,
+html[data-theme="ritmo"] .extra__fecha { color: var(--ink); }
+html[data-theme="ritmo"] .extra--move .btn--light { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+html[data-theme="ritmo"] .testimonio { background: var(--bg); border: 1px solid var(--line); }
+html[data-theme="ritmo"] .testimonios { background: var(--cream); }
+html[data-theme="ritmo"] .faq__item summary { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }

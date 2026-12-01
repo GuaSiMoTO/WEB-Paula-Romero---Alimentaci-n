@@ -1,0 +1,61 @@
+---
+import '../styles/base.css';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+
+export type Tema = 'norte' | 'mesa' | 'ritmo';
+
+interface Props {
+  title: string;
+  tema: Tema;
+  nombreDiseno: string;
+  description?: string;
+}
+
+const {
+  title,
+  tema,
+  nombreDiseno,
+  description = 'Asesoramiento nutricional online, personalizado y con acompañamiento. Una alimentación que se adapta a ti.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-theme={tema}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: 'Paula Romero Alimentación',
+      description,
+      areaServed: 'ES',
+      sameAs: ['https://www.instagram.com/paularomero.alimentacion/'],
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <div class="proto-bar" role="note">
+      <span>Prototipo · <strong>{nombreDiseno}</strong> · textos y fotos provisionales</span>
+      <a href="/">Ver los 3 diseños</a>
+    </div>
+    <slot />
+    <WhatsAppFab />
+    <script>
+      import { track } from '../lib/track';
+      // Medición anónima de clics en elementos marcados (WhatsApp, descargas, CTAs).
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+        if (el?.dataset.track) track(el.dataset.track, el.dataset.trackOrigen ? { origen: el.dataset.trackOrigen } : undefined);
+      });
+    </script>
+  </body>
+</html>

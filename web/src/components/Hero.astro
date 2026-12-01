@@ -1,0 +1,32 @@
+---
+import site from '../data/site.json';
+import Foto from './Foto.astro';
+import Star from './Star.astro';
+
+const [linea1, linea2] = site.eslogan;
+---
+<section id="inicio" class="hero" aria-labelledby="hero-titulo">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="kicker">Asesoramiento nutricional online</p>
+      <h1 id="hero-titulo" class="hero__title">
+        <span class="hero__l1">{linea1}</span>
+        <span class="hero__l2">{linea2}</span>
+      </h1>
+      <p class="hero__lead">{site.heroTexto}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="/encuentra-tu-plan/" data-track="cta_hero">{site.ctaPrincipal}</a>
+        <a class="btn btn--ghost" href="/asesoramiento/#planes">Ver planes y precios</a>
+      </div>
+    </div>
+
+    <div class="hero__media bento">
+      <Foto etiqueta="Paula entrenando o cocinando" class="bento__a" />
+      <ul class="sr-only" aria-label="Pilares"><li>100 % online</li><li>Personalizado</li><li>Acompañamiento</li><li>A tu ritmo</li></ul>
+      <div class="bento__tile bento__tile--sage bento__s" aria-hidden="true"><strong>100 %</strong><span class="bento__label">online</span></div>
+      <div class="bento__tile bento__tile--soft bento__p" aria-hidden="true"><Star class="bento__star" /><span class="bento__label">Personalizado</span></div>
+      <div class="bento__tile bento__tile--ink bento__r" aria-hidden="true"><Star class="bento__star" /><span class="bento__label">A tu ritmo</span></div>
+      <div class="bento__tile bento__tile--line bento__c" aria-hidden="true"><Star class="bento__star" /><span class="bento__label">Acompañamiento</span></div>
+    </div>
+  </div>
+</section>

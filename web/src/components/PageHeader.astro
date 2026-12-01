@@ -1,0 +1,17 @@
+---
+/** Cabecera de las páginas interiores. */
+import Star from './Star.astro';
+interface Props { kicker: string; titulo: string; lead?: string }
+const { kicker, titulo, lead } = Astro.props;
+---
+<header class="page-header">
+  <div class="wrap page-header__inner">
+    <div>
+      <p class="kicker">{kicker}</p>
+      <h1 class="page-header__title">{titulo}</h1>
+      {lead && <p class="page-header__lead">{lead}</p>}
+      <slot />
+    </div>
+    <Star class="page-header__star" />
+  </div>
+</header>

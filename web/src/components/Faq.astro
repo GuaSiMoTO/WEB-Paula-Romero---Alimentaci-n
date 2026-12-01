@@ -1,0 +1,32 @@
+---
+import faq from '../data/faq.json';
+
+interface Props { limite?: number }
+const { limite } = Astro.props;
+const lista = limite ? faq.slice(0, limite) : faq;
+// Los datos estructurados FAQPage solo en la página con todas las preguntas.
+const schema = !limite && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<section id="faq" class="section faq" aria-labelledby="faq-titulo">
+  <div class="wrap faq__grid">
+    <header class="section__head">
+      <p class="kicker">Preguntas frecuentes</p>
+      <h2 id="faq-titulo" class="section__title">Todo lo que necesitas saber</h2>
+      <p class="section__lead">¿No encuentras tu respuesta? <a href="/contacto/">Escríbeme</a> y lo hablamos.</p>
+    </header>
+    <div class="faq__list">
+      {lista.map((f) => (
+        <details class="faq__item">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      {limite && limite < faq.length && <p class="faq__mas"><a class="link-arrow" href="/asesoramiento/#faq">Ver todas las preguntas</a></p>}
+    </div>
+  </div>
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</section>

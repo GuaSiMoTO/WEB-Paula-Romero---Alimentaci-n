@@ -1,0 +1,38 @@
+{
+  "planes": [
+    {
+      "id": "basico",
+      "nombre": "Básico",
+      "precio": 45,
+      "lema": "Autonomía con una guía clara",
+      "revisiones": 1,
+      "grupo": false
+    },
+    {
+      "id": "premium",
+      "nombre": "Premium",
+      "precio": 60,
+      "lema": "Seguimiento más cercano y comunidad",
+      "revisiones": 2,
+      "grupo": true,
+      "destacado": true
+    }
+  ],
+  "prestaciones": [
+    { "label": "Menú personalizado mensual", "basico": "Sí", "premium": "Sí" },
+    { "label": "Recetas y lista de la compra", "basico": "Sí", "premium": "Sí" },
+    { "label": "Acceso a Stenfit", "basico": "Sí", "premium": "Sí" },
+    { "label": "Revisiones mensuales", "basico": "1", "premium": "2" },
+    { "label": "Grupo exclusivo de WhatsApp", "basico": "No", "premium": "Sí" }
+  ],
+  "condiciones": {
+    "compromisoMeses": 3,
+    "deposito": 20,
+    "texto": [
+      "Compromiso inicial de tres meses.",
+      "El primer pago es trimestral.",
+      "Depósito de reserva de plaza: 20 €."
+    ],
+    "pendiente": "Pendiente de confirmar: cómo se aplica el depósito al importe final, fechas de abono, renovación, cancelación e impuestos."
+  }
+}

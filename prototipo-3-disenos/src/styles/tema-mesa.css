@@ -1,0 +1,93 @@
+/* =========================================================
+   Diseño B · «Mesa», cálido y orgánico.
+   Secciones crema y salvia, fotos en arco, cercanía de cocina.
+   ========================================================= */
+html[data-theme="mesa"] {
+  --font-display: 'Kanile', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --display-weight: 300;
+  --display-tracking: -0.01em;
+  --body-weight: 400;
+  --radius: 1rem;
+  --radius-lg: 1.75rem;
+  --btn-radius: 999px;
+  --h1: clamp(3rem, 7.5vw, 6.2rem);
+  --h2: clamp(2.3rem, 5vw, 3.8rem);
+}
+html[data-theme="mesa"] .section__head { margin-inline: auto; text-align: center; }
+
+html[data-theme="mesa"] .hero__l2 { font-weight: 100; }
+
+/* Hero */
+html[data-theme="mesa"] .hero { background: var(--cream); }
+html[data-theme="mesa"] .site-header { background: color-mix(in srgb, var(--cream) 92%, transparent); }
+html[data-theme="mesa"] .hero__media { min-height: 26rem; display: grid; place-items: center; }
+html[data-theme="mesa"] .hero__blob { position: absolute; width: 115%; max-width: none; color: var(--sage); opacity: 0.9; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+html[data-theme="mesa"] .hero__foto--main { position: relative; width: min(19rem, 70%); aspect-ratio: 3 / 4; border: 6px solid var(--cream); }
+html[data-theme="mesa"] .hero__foto--a,
+html[data-theme="mesa"] .hero__foto--b { position: absolute; width: clamp(6.5rem, 12vw, 9rem); border: 5px solid var(--cream); font-size: 0.62rem; }
+html[data-theme="mesa"] .hero__foto--a { left: 2%; bottom: 8%; }
+html[data-theme="mesa"] .hero__foto--b { right: 4%; top: 6%; }
+html[data-theme="mesa"] .hero__pills li { background: var(--bg); padding: 0.35rem 0.85rem; border-radius: 999px; }
+html[data-theme="mesa"] .hero__pills li::before { content: ""; }
+
+/* Pilares sobre salvia */
+html[data-theme="mesa"] .pilares { background: var(--sage-light); }
+html[data-theme="mesa"] .pilar { background: var(--cream); border-radius: var(--radius-lg); padding: 2rem; text-align: center; }
+html[data-theme="mesa"] .pilar__star { margin-inline: auto; color: var(--green); }
+html[data-theme="mesa"] .pilar__num { display: none; }
+html[data-theme="mesa"] .pilar__title { font-size: 2rem; }
+
+/* Objetivos como tarjetas */
+html[data-theme="mesa"] .objetivos__grid { gap: 1rem; background: none; border: 0; }
+html[data-theme="mesa"] .objetivo { border-radius: var(--radius-lg); background: var(--cream); }
+html[data-theme="mesa"] .objetivo:nth-child(even) { background: var(--sage-light); }
+html[data-theme="mesa"] .objetivo__title { font-size: 1.75rem; }
+
+html[data-theme="mesa"] .sobre { background: var(--cream); }
+html[data-theme="mesa"] .sobre__foto { border-radius: 999px 999px var(--radius-lg) var(--radius-lg); }
+
+/* Pasos como fichas numeradas */
+html[data-theme="mesa"] .pasos__list { gap: 1rem; }
+html[data-theme="mesa"] .paso { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.75rem; }
+html[data-theme="mesa"] .paso__num { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; min-width: 2.6rem; border-radius: 50%; background: var(--sage); color: var(--ink); font-size: 1.1rem; }
+html[data-theme="mesa"] .paso__title { font-size: 1.6rem; }
+
+/* Planes */
+html[data-theme="mesa"] .planes .wrap > * { margin-inline: auto; }
+html[data-theme="mesa"] .plan-card { background: var(--cream); border: 0; }
+html[data-theme="mesa"] .plan-card--destacado { background: var(--sage-light); }
+html[data-theme="mesa"] .plan-card__nombre { font-size: 2.6rem; }
+html[data-theme="mesa"] .planes__ayuda { text-align: center; }
+
+/* Asistente */
+html[data-theme="mesa"] .quiz-section { background: var(--sage-light); }
+html[data-theme="mesa"] .quiz-section__head { text-align: left; margin-inline: 0; }
+html[data-theme="mesa"] .quiz { border: 0; box-shadow: 0 20px 50px rgb(30 10 2 / 0.08); }
+html[data-theme="mesa"] .quiz__opt { border-radius: 999px; padding-inline: 1.35rem; }
+html[data-theme="mesa"] .quiz__legend { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+
+/* Recursos y recetas */
+html[data-theme="mesa"] .filtros { justify-content: center; }
+html[data-theme="mesa"] .recurso { background: var(--cream); border: 0; }
+html[data-theme="mesa"] .extra--recetas { background: var(--cream); border: 0; }
+html[data-theme="mesa"] .extra--move { background: var(--green); border-color: var(--green); }
+html[data-theme="mesa"] .extra--move .kicker,
+html[data-theme="mesa"] .extra__fecha { color: var(--sage-light); }
+html[data-theme="mesa"] .recursos__nota { text-align: center; }
+
+html[data-theme="mesa"] .testimonio { background: var(--sage-light); }
+html[data-theme="mesa"] .testimonio blockquote p { font-size: 1.45rem; font-weight: 300; }
+html[data-theme="mesa"] .testimonios .nota-pendiente { max-width: 40rem; margin-inline: auto; }
+
+html[data-theme="mesa"] .faq__grid { grid-template-columns: 1fr; max-width: 52rem; margin-inline: auto; }
+html[data-theme="mesa"] .faq__item { background: var(--cream); border: 0; border-radius: var(--radius); padding: 0 1.4rem; margin-bottom: 0.6rem; }
+html[data-theme="mesa"] .faq__item:last-child { border: 0; }
+
+html[data-theme="mesa"] .contacto { background: var(--cream); }
+html[data-theme="mesa"] .form { border: 0; }
+html[data-theme="mesa"] .form input:not([type="checkbox"]),
+html[data-theme="mesa"] .form select,
+html[data-theme="mesa"] .form textarea { border-radius: 0.75rem; }
+
+html[data-theme="mesa"] .site-footer { background: var(--ink); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }

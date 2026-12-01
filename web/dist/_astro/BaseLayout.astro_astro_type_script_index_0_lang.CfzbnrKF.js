@@ -1,0 +1,1 @@
+import{t as e}from"./track.BRin3PlT.js";document.addEventListener(`click`,t=>{let n=t.target.closest(`[data-track]`);n?.dataset.track&&e(n.dataset.track,n.dataset.trackOrigen?{origen:n.dataset.trackOrigen}:void 0)});

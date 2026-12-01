@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Filtros from '../../components/Filtros.astro';
+import RecetaCard from '../../components/RecetaCard.astro';
+
+const recetas = (await getCollection('recetas', ({ data }) => data.publicada)).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+const tipos = [...new Set(recetas.map((r) => r.data.tipo))];
+const hayEjemplos = recetas.some((r) => r.data.ejemplo);
+---
+<BaseLayout title="Recetas rápidas" description="Recetas rápidas y sencillas para comer bien en el día a día: desayunos, comidas, cenas y snacks con lista de ingredientes y pasos.">
+  <PageHeader kicker="Blog" titulo="Recetas rápidas" lead="Ideas sencillas para comer bien sin pasar horas en la cocina." />
+  <section class="section recetas-lista" aria-label="Listado de recetas">
+    <div class="wrap">
+      <Filtros grupo="recetas" etiqueta="Filtrar por tipo de receta" opciones={[['todas', 'Todas'], ...tipos.map((t) => [t, t] as [string, string])]} />
+      <div class="recetas__grid">
+        {recetas.map((r) => <RecetaCard receta={r} />)}
+      </div>
+      {hayEjemplos && <p class="nota-pendiente">Recetas de ejemplo: se sustituirán por las de Paula.</p>}
+    </div>
+  </section>
+</BaseLayout>

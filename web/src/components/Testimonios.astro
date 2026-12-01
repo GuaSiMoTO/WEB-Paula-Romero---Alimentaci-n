@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+
+// Publicada (PUBLIC_INDEXAR=true): solo testimonios con autorización expresa.
+// Versión de revisión: también los de ejemplo, para ver el diseño.
+const revision = import.meta.env.PUBLIC_INDEXAR !== 'true';
+const items = (await getCollection('testimonios', ({ data }) => data.autorizado || revision)).sort((a, b) => a.data.orden - b.data.orden);
+const hayEjemplos = items.some((t) => !t.data.autorizado);
+---
+{items.length > 0 && (
+  <section class="section testimonios" aria-labelledby="testimonios-titulo">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="kicker">Experiencias</p>
+        <h2 id="testimonios-titulo" class="section__title">Lo que cuentan quienes ya han empezado</h2>
+      </header>
+      <ul class="testimonios__grid">
+        {items.map(({ data: t }) => (
+          <li>
+            <figure class="testimonio">
+              <blockquote><p>{t.texto}</p></blockquote>
+              <figcaption>{t.autor}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p class="testimonios__nota">Los resultados de cada persona son distintos.</p>
+      {hayEjemplos && <p class="nota-pendiente">Textos de ejemplo: no se publican. Solo aparecerán testimonios reales con autorización expresa.</p>}
+    </div>
+  </section>
+)}

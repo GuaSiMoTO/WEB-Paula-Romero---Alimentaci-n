@@ -1,0 +1,10 @@
+---
+import site from '../data/site.json';
+import { buildWaLink } from '../lib/whatsapp';
+import WaIcon from './WaIcon.astro';
+const href = buildWaLink(site.whatsapp.numero, site.whatsapp.mensajeGeneral);
+---
+<a class="wa-fab" href={href} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen="flotante" aria-label="Escribir a Paula por WhatsApp">
+  <WaIcon />
+  <span class="wa-fab__label">¿Hablamos?</span>
+</a>

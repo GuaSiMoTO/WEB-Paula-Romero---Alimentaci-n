@@ -1,0 +1,36 @@
+[
+  {
+    "id": "lista-compra-semanal",
+    "titulo": "Lista de la compra semanal",
+    "descripcion": "Plantilla imprimible para organizar tu compra por secciones.",
+    "formato": "PDF · 1 página",
+    "acceso": "gratis",
+    "archivo": "/recursos/ejemplo-recurso.pdf"
+  },
+  {
+    "id": "guia-tuppers",
+    "titulo": "Guía para organizar tus tuppers",
+    "descripcion": "Ideas y combinaciones para llevar comida equilibrada al trabajo.",
+    "formato": "PDF · 6 páginas",
+    "acceso": "gratis",
+    "archivo": "/recursos/ejemplo-recurso.pdf"
+  },
+  {
+    "id": "recetario-cenas",
+    "titulo": "Recetario de cenas rápidas",
+    "descripcion": "20 cenas en menos de 20 minutos, con lista de la compra.",
+    "formato": "PDF · 30 páginas",
+    "acceso": "pago",
+    "precio": 9,
+    "precioEjemplo": true
+  },
+  {
+    "id": "batch-cooking",
+    "titulo": "Guía de batch cooking",
+    "descripcion": "Cocina en dos horas y resuelve la semana: planificación, conservación y menús.",
+    "formato": "PDF · 24 páginas",
+    "acceso": "pago",
+    "precio": 12,
+    "precioEjemplo": true
+  }
+]

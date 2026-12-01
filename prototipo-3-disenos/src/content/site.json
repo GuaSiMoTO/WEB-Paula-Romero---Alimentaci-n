@@ -1,0 +1,63 @@
+{
+  "marca": "Paula Romero",
+  "submarca": "Alimentación",
+  "eslogan": ["Alimenta tus objetivos.", "Transforma tus hábitos."],
+  "heroTexto": "Una alimentación que se adapta a ti, a tu ritmo de vida y a todo lo que quieres conseguir.",
+  "ctaPrincipal": "Empieza tu cambio",
+  "whatsapp": {
+    "numero": "34600000000",
+    "pendiente": true,
+    "mensajeGeneral": "Hola Paula, he visto tu web y me gustaría información sobre el asesoramiento."
+  },
+  "instagram": { "usuario": "@paularomero.alimentacion", "url": "https://www.instagram.com/paularomero.alimentacion/" },
+  "email": "hola@paularomeroalimentacion.es",
+  "nav": [
+    { "label": "Sobre mí", "href": "#sobre-mi" },
+    { "label": "Asesoramiento", "href": "#como-trabajo" },
+    { "label": "Encuentra tu plan", "href": "#encuentra-tu-plan" },
+    { "label": "Recursos", "href": "#recursos" },
+    { "label": "Contacto", "href": "#contacto" }
+  ],
+  "pilares": [
+    { "titulo": "100 % online", "texto": "Estés donde estés. Todo el proceso es a distancia y se adapta a tu agenda." },
+    { "titulo": "Personalizado", "texto": "Tu plan parte de tus horarios, preferencias, actividad y deportes que practicas." },
+    { "titulo": "Acompañamiento", "texto": "Revisiones periódicas y comunicación directa por WhatsApp durante todo el proceso." }
+  ],  "objetivos": [
+    { "titulo": "Mejorar tus hábitos", "texto": "Cambios sostenibles, sin dietas restrictivas." },
+    { "titulo": "Organizar tu alimentación", "texto": "Menús, recetas y lista de la compra para que comer bien sea fácil." },
+    { "titulo": "Composición corporal", "texto": "Un trabajo progresivo y realista, adaptado a tu punto de partida." },
+    { "titulo": "Tu ritmo y tu deporte", "texto": "Una planificación que encaja con tus entrenamientos y tu día a día." }
+  ],
+  "sobreMi": {
+    "titulo": "Hola, soy Paula",
+    "texto": [
+      "Mi relación con el deporte empezó en el agua: primero como nadadora y después como entrenadora. Ahí aprendí que los grandes cambios se construyen con hábitos pequeños y constantes.",
+      "Hoy acompaño a personas que quieren comer mejor sin renunciar a su vida: con educación alimentaria, planificación realista y mucha cercanía."
+    ],
+    "pendiente": "Texto provisional · pendiente de biografía, formación y credenciales verificables."
+  },
+  "pasos": [
+    { "titulo": "Primer contacto", "texto": "Me escribes por WhatsApp o el formulario y resolvemos tus dudas." },
+    { "titulo": "Valoración inicial", "texto": "Conozco tus objetivos, horarios, preferencias, nivel de actividad y deportes." },
+    { "titulo": "Planificación individualizada", "texto": "Diseño tu plan adaptado a tu rutina y a lo que quieres conseguir." },
+    { "titulo": "Acceso a Stenfit", "texto": "Allí recibes tus menús, recetas y lista de la compra." },
+    { "titulo": "Seguimiento", "texto": "Registro de pesos, medidas y fotografías cuando proceda." },
+    { "titulo": "Revisiones y ajustes", "texto": "Una o dos revisiones al mes según tu plan, con comunicación por WhatsApp." }
+  ],
+  "testimonios": [
+    { "texto": "Por fin entiendo cómo organizarme la semana. Los menús encajan con mis horarios y no siento que esté «a dieta».", "autor": "Testimonio de ejemplo", "autorizado": false },
+    { "texto": "Lo que más valoro es la cercanía: cualquier duda la resuelvo por WhatsApp y las revisiones me ayudan a seguir.", "autor": "Testimonio de ejemplo", "autorizado": false },
+    { "texto": "Adaptó el plan a mis entrenamientos y a lo que me gusta comer. Muy fácil de seguir.", "autor": "Testimonio de ejemplo", "autorizado": false }
+  ],
+  "recetas": [
+    { "titulo": "Bowl de garbanzos y verduras asadas", "minutos": 15, "tipo": "Comida" },
+    { "titulo": "Tostas de aguacate, tomate y huevo", "minutos": 10, "tipo": "Desayuno" },
+    { "titulo": "Overnight oats de frutos rojos", "minutos": 5, "tipo": "Desayuno" }
+  ],
+  "moveSpace": {
+    "titulo": "Move Space",
+    "texto": "Encuentros que unen movimiento, alimentación y comunidad, organizados con colaboradores.",
+    "proxima": "Próxima edición: fecha por anunciar",
+    "mensaje": "Hola Paula, me gustaría recibir información de la próxima edición de Move Space."
+  }
+}

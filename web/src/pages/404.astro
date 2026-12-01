@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<BaseLayout title="Página no encontrada" description="La página que buscas no existe o se ha movido.">
+  <PageHeader kicker="Error 404" titulo="Esta página no existe" lead="Puede que el enlace esté roto o que la página se haya movido.">
+    <div class="page-header__ctas">
+      <a class="btn btn--primary" href="/">Volver al inicio</a>
+      <a class="btn btn--ghost" href="/contacto/">Contactar</a>
+    </div>
+  </PageHeader>
+</BaseLayout>

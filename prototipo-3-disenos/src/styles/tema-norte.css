@@ -1,0 +1,59 @@
+/* =========================================================
+   Diseño A · «Norte», editorial minimalista.
+   Blanco dominante, filetes de 1px y la estrella norte como brújula.
+   ========================================================= */
+html[data-theme="norte"] {
+  --font-display: 'Kanile', Georgia, serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --display-weight: 300;
+  --display-tracking: -0.01em;
+  --body-weight: 300;
+  --radius: 0px;
+  --radius-lg: 0px;
+  --btn-radius: 0px;
+  --surface: #f5f1e6;
+}
+html[data-theme="norte"] body { font-size: 1.08rem; }
+html[data-theme="norte"] strong { font-weight: 500; }
+html[data-theme="norte"] .btn { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; font-weight: 400; }
+html[data-theme="norte"] .section + .section { border-top: 1px solid var(--line); }
+html[data-theme="norte"] .hero__title { font-weight: 100; }
+
+/* Hero */
+html[data-theme="norte"] .hero__l2 { font-weight: 300; color: var(--green); }
+html[data-theme="norte"] .hero__media { padding: 2rem 2rem 0 0; }
+html[data-theme="norte"] .hero__foto { aspect-ratio: 4 / 5; min-height: 22rem; }
+html[data-theme="norte"] .hero__compass { position: absolute; width: clamp(9rem, 18vw, 14rem); top: -0.5rem; right: -0.5rem; color: var(--ink); opacity: 0.55; animation: norte-gira 40s linear infinite; }
+html[data-theme="norte"] .hero__coord { position: absolute; bottom: -1.75rem; left: 0; font-size: 0.72rem; letter-spacing: 0.3em; color: var(--text-soft); }
+@keyframes norte-gira { to { transform: rotate(360deg); } }
+
+/* Pilares en columnas con filetes verticales */
+@media (min-width: 760px) {
+  html[data-theme="norte"] .pilares__list { gap: 0; }
+  html[data-theme="norte"] .pilar { padding: 0 2rem; border-left: 1px solid var(--line); }
+  html[data-theme="norte"] .pilar:first-child { border-left: 0; padding-left: 0; }
+}
+html[data-theme="norte"] .pilar__title { font-weight: 100; font-size: 1.9rem; }
+
+/* Objetivos */
+html[data-theme="norte"] .objetivo { padding: 2.5rem 1.75rem; transition: background 0.25s; }
+html[data-theme="norte"] .objetivo:hover { background: var(--surface); }
+
+/* Sobre mí */
+html[data-theme="norte"] .sobre__foto { filter: grayscale(0.2); }
+
+/* Planes: tabla editorial */
+html[data-theme="norte"] .planes-tabla .is-destacado { background: var(--surface); }
+html[data-theme="norte"] .planes-tabla thead th.is-destacado { border-top: 2px solid var(--green); }
+
+/* Asistente */
+html[data-theme="norte"] .quiz-section { background: var(--bg); }
+html[data-theme="norte"] .quiz { border-color: var(--ink); }
+html[data-theme="norte"] .quiz__legend { font-weight: 300; }
+
+/* Testimonios: comillas grandes */
+html[data-theme="norte"] .testimonio { background: none; border-top: 1px solid var(--ink); padding: 1.75rem 0 0; }
+html[data-theme="norte"] .testimonio blockquote p::before { content: "“"; display: block; font-size: 3.5rem; line-height: 0.6; color: var(--green); margin-bottom: 0.5rem; }
+
+html[data-theme="norte"] .contacto { background: var(--surface); }
+html[data-theme="norte"] .extra--recetas { border: 0; padding: 0; }

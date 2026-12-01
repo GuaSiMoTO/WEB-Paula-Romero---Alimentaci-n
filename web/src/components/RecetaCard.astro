@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Foto from './Foto.astro';
+
+interface Props { receta: CollectionEntry<'recetas'>; nivel?: 'h2' | 'h3' }
+const { receta, nivel = 'h2' } = Astro.props;
+const r = receta.data;
+const Titulo = nivel;
+---
+<article class="receta-card" data-filtro-item="recetas" data-valor={r.tipo}>
+  <a class="receta-card__link" href={`/recetas/${receta.id}/`}>
+    <Foto etiqueta={r.titulo.toLowerCase()} class="receta__foto" />
+    <p class="receta__meta">{r.tipo} · {r.minutos} min</p>
+    <Titulo class="receta__title">{r.titulo}</Titulo>
+    <p class="receta-card__desc">{r.descripcion}</p>
+  </a>
+</article>

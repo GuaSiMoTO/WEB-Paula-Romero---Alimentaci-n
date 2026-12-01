@@ -1,0 +1,12 @@
+---
+/** Estrella norte decorativa (redibujada; no sustituye al logotipo). */
+interface Props { class?: string; ancha?: boolean; trazo?: boolean }
+const { class: cls = '', ancha = false, trazo = false } = Astro.props;
+const d = ancha
+  ? 'M100 0 112 40 200 50 112 60 100 100 88 60 0 50 88 40Z'
+  : 'M50 0 57 43 100 50 57 57 50 100 43 57 0 50 43 43Z';
+const vb = ancha ? '0 0 200 100' : '0 0 100 100';
+---
+<svg class={`star ${cls}`} viewBox={vb} aria-hidden="true" focusable="false">
+  <path d={d} fill={trazo ? 'none' : 'currentColor'} stroke={trazo ? 'currentColor' : 'none'} stroke-width={trazo ? 0.6 : 0} vector-effect="non-scaling-stroke" />
+</svg>

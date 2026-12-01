@@ -1,0 +1,23 @@
+---
+import site from '../data/site.json';
+---
+<section id="como-trabajo" class="section pasos" aria-labelledby="pasos-titulo">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="kicker">Cómo trabajo</p>
+      <h2 id="pasos-titulo" class="section__title">Del primer mensaje a tus revisiones</h2>
+      <p class="section__lead">Un proceso claro y sin sorpresas. Tus menús, recetas y lista de la compra viven en Stenfit; el acompañamiento, por WhatsApp.</p>
+    </header>
+    <ol class="pasos__list">
+      {site.pasos.map((p, i) => (
+        <li class="paso">
+          <span class="paso__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="paso__title">{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

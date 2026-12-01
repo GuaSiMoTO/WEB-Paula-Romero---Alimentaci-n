@@ -1,0 +1,61 @@
+---
+import data from '../data/planes.json';
+import site from '../data/site.json';
+import { buildWaLink, mensajes } from '../lib/whatsapp';
+
+const { planes, prestaciones, condiciones } = data;
+const wa = (nombre: string) => buildWaLink(site.whatsapp.numero, mensajes.plan(nombre));
+---
+<section id="planes" class="section planes" aria-labelledby="planes-titulo">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="kicker">Planes adaptados a tu estilo de vida</p>
+      <h2 id="planes-titulo" class="section__title">Elige cómo quieres que te acompañe</h2>
+      <p class="section__lead">Los dos planes incluyen tu planificación personalizada. La diferencia está en la frecuencia de revisiones y la comunidad.</p>
+    </header>
+
+    <div class="planes-cards">
+      {planes.map((p) => (
+        <article class={`plan-card ${p.destacado ? 'plan-card--destacado' : ''}`} aria-labelledby={`plan-${p.id}`}>
+          {p.destacado && <p class="plan-card__badge">Más acompañamiento</p>}
+          <h3 id={`plan-${p.id}`} class="plan-card__nombre">{p.nombre}</h3>
+          <p class="plan-card__lema">{p.lema}</p>
+          <p class="precio"><span class="precio__num">{p.precio} €</span><span class="precio__per">/mes</span></p>
+          <ul class="plan-card__list">
+            {prestaciones.map((f) => {
+              const v = p.id === 'premium' ? f.premium : f.basico;
+              return (
+                <li class={v === 'No' ? 'is-off' : ''}>
+                  <span class="plan-card__check" aria-hidden="true">{v === 'No' ? '—' : '✓'}</span>
+                  {f.label}{v !== 'Sí' && v !== 'No' ? `: ${v}` : ''}{v === 'No' && <span class="sr-only"> (no incluido)</span>}
+                </li>
+              );
+            })}
+          </ul>
+          <a class={`btn ${p.destacado ? 'btn--primary' : 'btn--ghost'} btn--block`} href={wa(p.nombre)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen={`plan_${p.id}`}>Solicitar plaza</a>
+        </article>
+      ))}
+    </div>
+
+    <details class="condiciones">
+      <summary>Coste total y condiciones antes de contratar</summary>
+      <div class="condiciones__body">
+        <ul>
+          {condiciones.texto.map((t) => <li>{t}</li>)}
+        </ul>
+        <table class="condiciones__tabla">
+          <caption class="sr-only">Importes del primer trimestre</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col">Primer pago (3 meses)</th><th scope="col">Depósito</th></tr></thead>
+          <tbody>
+            {planes.map((p) => (
+              <tr><th scope="row">{p.nombre}</th><td>{p.precio * condiciones.compromisoMeses} €</td><td>{condiciones.deposito} €</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="nota-pendiente">{condiciones.pendiente}</p>
+        <p><a href="/legal/condiciones-de-contratacion/">Leer las condiciones de contratación completas</a></p>
+      </div>
+    </details>
+    <p class="planes__ayuda">¿No sabes cuál elegir? <a href="/encuentra-tu-plan/">Haz el test en 1 minuto</a>.</p>
+  </div>
+</section>

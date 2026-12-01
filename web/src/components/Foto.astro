@@ -1,0 +1,9 @@
+---
+/** Marcador de fotografía: se sustituirá por fotos propias de Paula. */
+interface Props { etiqueta: string; class?: string; forma?: 'rect' | 'arco' | 'circulo' | 'estrella' }
+const { etiqueta, class: cls = '', forma = 'rect' } = Astro.props;
+---
+<div class={`foto foto--${forma} ${cls}`} role="img" aria-label={`Espacio para fotografía: ${etiqueta}`}>
+  <svg class="foto__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  <span class="foto__cap" aria-hidden="true">Foto propia · {etiqueta}</span>
+</div>

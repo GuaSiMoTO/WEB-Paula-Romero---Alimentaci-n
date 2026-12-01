@@ -1,0 +1,29 @@
+---
+/**
+ * Botones de filtro accesibles. Filtran los elementos con
+ * data-filtro-item="<grupo>" según su data-valor. La primera opción muestra todo.
+ */
+interface Props { grupo: string; etiqueta: string; opciones: [string, string][] }
+const { grupo, etiqueta, opciones } = Astro.props;
+---
+<div class="filtros" role="group" aria-label={etiqueta} data-filtros={grupo}>
+  {opciones.map(([valor, texto], i) => (
+    <button type="button" class="filtro" aria-pressed={i === 0 ? 'true' : 'false'} data-filtro={valor}>{texto}</button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filtros]').forEach((grupo) => {
+    const nombre = grupo.dataset.filtros;
+    const botones = [...grupo.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+    const items = document.querySelectorAll<HTMLElement>(`[data-filtro-item="${nombre}"]`);
+    const todos = botones[0]?.dataset.filtro;
+    botones.forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = b.dataset.filtro;
+        botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        items.forEach((it) => (it.hidden = f !== todos && it.dataset.valor !== f));
+      }),
+    );
+  });
+</script>
