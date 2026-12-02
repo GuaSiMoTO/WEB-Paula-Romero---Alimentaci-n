@@ -1,1 +1,0 @@
-function e(e,t){window.umami?.track(e,t)}export{e as t};

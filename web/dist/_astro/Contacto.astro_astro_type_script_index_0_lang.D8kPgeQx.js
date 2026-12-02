@@ -1,1 +1,0 @@
-import{t as e}from"./formulario.BPqPrDgk.js";var t=document.querySelector(`[data-form-contacto]`);t&&e(t,`form_submit`);

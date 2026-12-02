@@ -1,0 +1,22 @@
+# Dependencias (se instalan con npm install)
+node_modules/
+
+# Salida de compilación y caché de Astro (se regeneran)
+dist/
+.astro/
+
+# Variables de entorno locales
+.env
+.env.*
+!.env.example
+
+# Registros y sistema
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# Herramientas
+.vscode/*
+!.vscode/extensions.json
+.idea/
