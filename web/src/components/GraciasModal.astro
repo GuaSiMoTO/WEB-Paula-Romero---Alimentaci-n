@@ -1,0 +1,32 @@
+---
+/**
+ * Modal de agradecimiento tras enviar un formulario.
+ * Usa <dialog> nativo: retiene el foco dentro, se cierra con Esc y queda por encima de todo.
+ * Se abre desde el script del formulario con `abrirGracias(id)`.
+ */
+interface Props { id: string; titulo?: string; texto?: string }
+const {
+  id,
+  titulo = '¡Gracias por escribirme!',
+  texto = 'He recibido tu solicitud. Te responderé lo antes posible por el medio que me has indicado.',
+} = Astro.props;
+---
+<dialog id={id} class="gracias" aria-labelledby={`${id}-titulo`} aria-describedby={`${id}-texto`}>
+  <div class="gracias__panel">
+    <img class="gracias__logo" src="/brand/monograma.png" alt="" width="400" height="400" />
+    <h2 id={`${id}-titulo`} class="gracias__titulo">{titulo}</h2>
+    <p id={`${id}-texto`} class="gracias__texto">{texto}</p>
+    <form method="dialog">
+      <button class="btn btn--primary btn--block" type="submit" autofocus>Cerrar</button>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  // Cerrar también al pulsar fuera del panel (en el fondo oscurecido).
+  document.querySelectorAll<HTMLDialogElement>('dialog.gracias').forEach((dialogo) => {
+    dialogo.addEventListener('click', (e) => {
+      if (e.target === dialogo) dialogo.close();
+    });
+  });
+</script>

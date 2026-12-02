@@ -360,6 +360,25 @@ main :is(p, li) > a:not([class]):hover, main .link-arrow:hover { background-size
 .form__estado { font-size: 0.9rem; color: var(--green); min-height: 1.2em; }
 .hp { position: absolute; left: -9999px; }
 
+/* Modal de agradecimiento tras enviar un formulario */
+.gracias {
+  width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem);
+  padding: 0; margin: auto; border: 0; border-radius: var(--radius-lg);
+  background: var(--bg); color: var(--text); overflow: auto;
+  box-shadow: 0 24px 60px rgb(30 10 2 / 0.25);
+}
+.gracias::backdrop { background: rgb(30 10 2 / 0.55); }
+.gracias[open] { animation: gracias-entra 0.3s cubic-bezier(.2,.7,.2,1); }
+.gracias[open]::backdrop { animation: gracias-fondo 0.3s ease; }
+@keyframes gracias-entra { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+@keyframes gracias-fondo { from { opacity: 0; } }
+.gracias__panel { display: grid; justify-items: center; gap: 1rem; padding: clamp(1.75rem, 6vw, 2.75rem); text-align: center; }
+.gracias__logo { width: clamp(4rem, 18vw, 5rem); height: auto; margin-bottom: 0.25rem; }
+.gracias__titulo { font-size: clamp(1.6rem, 6vw, 2.1rem); }
+.gracias__texto { color: var(--text-soft); max-width: 22rem; }
+.gracias form { width: 100%; margin-top: 0.5rem; }
+html:has(.gracias[open]) { overflow: hidden; }
+
 /* Pie */
 .site-footer { background: var(--ink); color: var(--cream); padding-top: 3rem; }
 .site-footer__corchera { margin-bottom: 3rem; }

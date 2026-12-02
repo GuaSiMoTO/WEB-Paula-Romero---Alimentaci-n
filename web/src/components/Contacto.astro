@@ -2,6 +2,7 @@
 import site from '../data/site.json';
 import { buildWaLink } from '../lib/whatsapp';
 import WaIcon from './WaIcon.astro';
+import GraciasModal from './GraciasModal.astro';
 const wa = buildWaLink(site.whatsapp.numero, site.whatsapp.mensajeGeneral);
 ---
 <section id="contacto" class="section contacto" aria-labelledby="contacto-titulo">
@@ -49,10 +50,12 @@ const wa = buildWaLink(site.whatsapp.numero, site.whatsapp.mensajeGeneral);
       <p class="form__estado" data-form-estado role="status"></p>
     </form>
   </div>
+  <GraciasModal id="gracias-contacto" />
 </section>
 
 <script>
   import { activarFormulario } from '../lib/formulario';
   const form = document.querySelector<HTMLFormElement>('[data-form-contacto]');
-  if (form) activarFormulario(form, 'form_submit');
+  const gracias = document.getElementById('gracias-contacto') as HTMLDialogElement | null;
+  if (form) activarFormulario(form, 'form_submit', () => gracias?.showModal());
 </script>

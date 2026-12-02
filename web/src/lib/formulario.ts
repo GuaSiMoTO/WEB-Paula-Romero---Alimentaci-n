@@ -4,8 +4,9 @@ import { track } from './track';
  * Envía un formulario de Netlify Forms sin recargar la página.
  * Netlify detecta los formularios con data-netlify="true" en el HTML generado.
  * Si el envío falla (o se prueba en local, sin Netlify), se ofrece WhatsApp.
+ * Con `alEnviar`, el agradecimiento lo muestra esa función (p. ej. un modal) en vez del texto bajo el botón.
  */
-export function activarFormulario(form: HTMLFormElement, evento: string): void {
+export function activarFormulario(form: HTMLFormElement, evento: string, alEnviar?: () => void): void {
   const estado = form.querySelector<HTMLElement>('[data-form-estado]');
   const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const textoBoton = boton?.textContent ?? '';
@@ -22,7 +23,12 @@ export function activarFormulario(form: HTMLFormElement, evento: string): void {
       if (!res.ok) throw new Error(String(res.status));
       track(evento);
       form.reset();
-      if (estado) estado.textContent = '¡Gracias! He recibido tu mensaje y te responderé lo antes posible.';
+      if (alEnviar) {
+        if (estado) estado.textContent = '';
+        alEnviar();
+      } else if (estado) {
+        estado.textContent = '¡Gracias! He recibido tu mensaje y te responderé lo antes posible.';
+      }
     } catch {
       estado?.classList.add('is-error');
       if (estado) estado.innerHTML = 'No se ha podido enviar. Inténtalo de nuevo o <a href="#whatsapp" data-wa-fallback>escríbeme por WhatsApp</a>.';
