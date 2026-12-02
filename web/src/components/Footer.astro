@@ -2,15 +2,18 @@
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
 import Star from './Star.astro';
+import Corchera from './Corchera.astro';
 
 const legales = (await getCollection('legal')).sort((a, b) => a.data.orden - b.data.orden);
 ---
 <footer class="site-footer">
+  <div class="wrap"><Corchera class="site-footer__corchera" /></div>
   <div class="wrap site-footer__grid">
     <div class="site-footer__brand">
       <Star class="site-footer__star" />
       <p class="site-footer__name">Paula Romero <span>Alimentación</span></p>
       <p class="site-footer__claim">{site.eslogan.join(' ')}</p>
+      <p class="site-footer__voz">{site.pieFrase}</p>
     </div>
     <nav aria-label="Secciones">
       <ul>

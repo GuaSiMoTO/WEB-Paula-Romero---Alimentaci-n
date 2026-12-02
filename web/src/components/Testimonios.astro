@@ -8,10 +8,9 @@ const items = (await getCollection('testimonios', ({ data }) => data.autorizado 
 const hayEjemplos = items.some((t) => !t.data.autorizado);
 ---
 {items.length > 0 && (
-  <section class="section testimonios" aria-labelledby="testimonios-titulo">
+  <section class="section section--tight testimonios" aria-labelledby="testimonios-titulo">
     <div class="wrap">
       <header class="section__head">
-        <p class="kicker">Experiencias</p>
         <h2 id="testimonios-titulo" class="section__title">Lo que cuentan quienes ya han empezado</h2>
       </header>
       <ul class="testimonios__grid">
@@ -19,7 +18,7 @@ const hayEjemplos = items.some((t) => !t.data.autorizado);
           <li>
             <figure class="testimonio">
               <blockquote><p>{t.texto}</p></blockquote>
-              <figcaption>{t.autor}</figcaption>
+              <figcaption>{[t.autor, t.objetivo, t.meses && `${t.meses} ${t.meses === 1 ? 'mes' : 'meses'}`].filter(Boolean).join(' · ')}</figcaption>
             </figure>
           </li>
         ))}

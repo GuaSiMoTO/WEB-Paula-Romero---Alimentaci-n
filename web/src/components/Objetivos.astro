@@ -1,14 +1,13 @@
 ---
 import site from '../data/site.json';
 ---
-<section class="section objetivos" aria-labelledby="objetivos-titulo">
+<section class="section section--tight objetivos" aria-labelledby="objetivos-titulo">
   <div class="wrap">
     <header class="section__head">
-      <p class="kicker">Tus objetivos</p>
       <h2 id="objetivos-titulo" class="section__title">¿Qué quieres conseguir?</h2>
-      <p class="section__lead">Cada planificación se adapta a tu rutina, tus horarios, tus preferencias y los deportes que practicas. Sin dietas restrictivas ni promesas milagro.</p>
+      <p class="section__lead">Partimos de tu rutina, tus horarios, lo que te gusta comer y el deporte que haces. Sin dietas que te prohíban media nevera.</p>
     </header>
-    <ul class="objetivos__grid">
+    <ul class="objetivos__lista">
       {site.objetivos.map((o) => (
         <li class="objetivo">
           <h3 class="objetivo__title">{o.titulo}</h3>

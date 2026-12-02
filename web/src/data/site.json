@@ -3,7 +3,7 @@
   "submarca": "Alimentación",
   "nombreCompleto": "Paula Romero Alimentación",
   "eslogan": ["Alimenta tus objetivos.", "Transforma tus hábitos."],
-  "heroTexto": "Una alimentación que se adapta a ti, a tu ritmo de vida y a todo lo que quieres conseguir.",
+  "heroTexto": "Una alimentación que encaja en tu semana real: tus horarios, tus entrenos y lo que quieres conseguir.",
   "descripcionSeo": "Asesoramiento nutricional online, personalizado y con acompañamiento. Planes que se adaptan a tus horarios, preferencias, actividad y deporte.",
   "ctaPrincipal": "Empieza tu cambio",
   "whatsapp": {
@@ -13,6 +13,7 @@
   },
   "instagram": { "usuario": "@paularomero.alimentacion", "url": "https://www.instagram.com/paularomero.alimentacion/" },
   "email": "hola@paularomeroalimentacion.es",
+  "pieFrase": "Asesoramiento online. Cada mensaje lo contesto yo.",
   "nav": [
     { "label": "Sobre mí", "href": "/sobre-mi/" },
     { "label": "Asesoramiento", "href": "/asesoramiento/" },
@@ -23,7 +24,7 @@
     { "label": "Contacto", "href": "/contacto/" }
   ],
   "pilares": [
-    { "titulo": "100 % online", "texto": "Estés donde estés. Todo el proceso es a distancia y se adapta a tu agenda." },
+    { "titulo": "100 % online", "texto": "Estés donde estés. Todo el proceso es a distancia y se adapta a tu agenda." },
     { "titulo": "Personalizado", "texto": "Tu plan parte de tus horarios, preferencias, actividad y deportes que practicas." },
     { "titulo": "Acompañamiento", "texto": "Revisiones periódicas y comunicación directa por WhatsApp durante todo el proceso." }
   ],
@@ -31,7 +32,7 @@
     { "titulo": "Mejorar tus hábitos", "texto": "Cambios sostenibles, sin dietas restrictivas." },
     { "titulo": "Organizar tu alimentación", "texto": "Menús, recetas y lista de la compra para que comer bien sea fácil." },
     { "titulo": "Composición corporal", "texto": "Un trabajo progresivo y realista, adaptado a tu punto de partida." },
-    { "titulo": "Tu ritmo y tu deporte", "texto": "Una planificación que encaja con tus entrenamientos y tu día a día." }
+    { "titulo": "Tus entrenamientos", "texto": "Una planificación que encaja con lo que entrenas y con tu día a día." }
   ],
   "sobreMi": {
     "titulo": "Hola, soy Paula",
@@ -55,13 +56,19 @@
     ],
     "pendiente": "Texto provisional · pendiente de biografía, formación y credenciales verificables."
   },
-  "pasos": [
-    { "titulo": "Primer contacto", "texto": "Me escribes por WhatsApp o el formulario y resolvemos tus dudas." },
-    { "titulo": "Valoración inicial", "texto": "Conozco tus objetivos, horarios, preferencias, nivel de actividad y deportes." },
-    { "titulo": "Planificación individualizada", "texto": "Diseño tu plan adaptado a tu rutina y a lo que quieres conseguir." },
-    { "titulo": "Acceso a Stenfit", "texto": "Allí recibes tus menús, recetas y lista de la compra." },
-    { "titulo": "Seguimiento", "texto": "Registro de pesos, medidas y fotografías cuando proceda." },
-    { "titulo": "Revisiones y ajustes", "texto": "Una o dos revisiones al mes según tu plan, con comunicación por WhatsApp." }
+  "momentos": [
+    { "titulo": "Antes de empezar", "pasos": [
+      { "titulo": "Primer contacto", "texto": "Me escribes por WhatsApp o el formulario y resolvemos tus dudas." },
+      { "titulo": "Valoración inicial", "texto": "Conozco tus objetivos, horarios, preferencias, nivel de actividad y deportes." }
+    ] },
+    { "titulo": "Tu plan", "pasos": [
+      { "titulo": "Planificación individualizada", "texto": "Diseño tu plan adaptado a tu rutina y a lo que quieres conseguir." },
+      { "titulo": "Acceso a Stenfit", "texto": "Allí recibes tus menús, recetas y lista de la compra." }
+    ] },
+    { "titulo": "El seguimiento", "pasos": [
+      { "titulo": "Seguimiento", "texto": "Registro de pesos, medidas y fotografías cuando proceda." },
+      { "titulo": "Revisiones y ajustes", "texto": "Una o dos revisiones al mes según tu plan, con comunicación por WhatsApp." }
+    ] }
   ],
   "adaptacion": [
     { "titulo": "Tu rutina y tus horarios", "texto": "Turnos, teletrabajo, viajes o días imprevisibles: el plan se organiza alrededor de tu semana." },

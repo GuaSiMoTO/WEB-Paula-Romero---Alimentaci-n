@@ -154,8 +154,8 @@ const Titulo = Astro.props.principal ? "h1" : "h2";
       $('[data-res-kicker]').textContent = plan ? 'Tu plan recomendado' : 'Hablemos';
       $('[data-res-title]').textContent = plan ? `Plan ${plan.nombre}` : 'Los dos pueden encajar contigo';
       $('[data-res-precio]').innerHTML = plan
-        ? `<span class="precio__num">${plan.precio} €</span><span class="precio__per">/mes</span>`
-        : `<span class="precio__per">Básico ${data.planes[0].precio} €/mes · Premium ${data.planes[1].precio} €/mes</span>`;
+        ? `<span class="precio__num">${plan.precio} €</span><span class="precio__per">/mes</span>`
+        : `<span class="precio__per">Básico ${data.planes[0].precio} €/mes · Premium ${data.planes[1].precio} €/mes</span>`;
       $('[data-res-motivos]').innerHTML = res.motivos.map((m) => `<li>${m}</li>`).join('');
       $('[data-res-incluye]').innerHTML = plan
         ? data.prestaciones

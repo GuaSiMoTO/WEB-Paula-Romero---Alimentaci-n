@@ -20,7 +20,7 @@ const recursos = (await getCollection('recursos', ({ data }) => data.publicado))
         <a class="btn btn--ghost btn--block" href={r.archivo} download data-track="download" data-track-origen={id}>Descargar gratis</a>
       ) : (
         <>
-          <p class="recurso__precio">{r.precio} €{r.precioEjemplo && <span class="recurso__ejemplo"> · precio de ejemplo</span>}</p>
+          <p class="recurso__precio">{r.precio} €{r.precioEjemplo && <span class="recurso__ejemplo"> · precio de ejemplo</span>}</p>
           <a class="btn btn--primary btn--block" href={buildWaLink(site.whatsapp.numero, mensajes.recurso(r.titulo))} target="_blank" rel="noopener" data-track="resource_request" data-track-origen={id}>
             <WaIcon /> Solicitar por WhatsApp
           </a>

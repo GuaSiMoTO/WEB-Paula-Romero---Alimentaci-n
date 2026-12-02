@@ -1,6 +1,5 @@
 ---
 import site from '../data/site.json';
-import Star from './Star.astro';
 ---
 <section class="section pilares" aria-labelledby="pilares-titulo">
   <div class="wrap">
@@ -9,7 +8,6 @@ import Star from './Star.astro';
       {site.pilares.map((p, i) => (
         <li class="pilar">
           <span class="pilar__num" aria-hidden="true">0{i + 1}</span>
-          <Star class="pilar__star" />
           <h3 class="pilar__title">{p.titulo}</h3>
           <p>{p.texto}</p>
         </li>

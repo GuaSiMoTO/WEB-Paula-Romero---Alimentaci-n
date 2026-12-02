@@ -1,0 +1,9 @@
+---
+/**
+ * Corchera de piscina: guiño a la etapa de Paula como nadadora.
+ * Úsala con mesura (dos sitios como mucho); es decorativa.
+ */
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class={`corchera ${cls}`} aria-hidden="true"></div>

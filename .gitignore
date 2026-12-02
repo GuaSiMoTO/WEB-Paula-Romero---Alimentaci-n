@@ -21,3 +21,10 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 data/
+
+# Skills de agentes de IA (instalación local, no forman parte de la web)
+.agents/
+**/.claude/skills/
+**/.claude/settings.local.json
+skills-lock.json
+.taste-skill/

@@ -63,6 +63,8 @@ const testimonios = defineCollection({
   schema: z.object({
     texto: z.string(),
     autor: z.string(),
+    objetivo: z.string().optional(),
+    meses: z.number().int().positive().optional(),
     autorizado: z.boolean(),
     orden: z.number().default(100),
   }),

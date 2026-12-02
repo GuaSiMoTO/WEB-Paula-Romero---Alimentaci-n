@@ -1,14 +1,20 @@
 ---
 import site from '../data/site.json';
 import Foto from './Foto.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// Firma manuscrita de Paula: aparece en cuanto exista public/brand/firma.svg (o .png).
+const firma = ['firma.svg', 'firma.png'].find((f) => fs.existsSync(path.join(process.cwd(), 'public/brand', f)));
 ---
-<section class="section sobre" aria-labelledby="sobre-titulo">
+<section class="section section--air sobre" aria-labelledby="sobre-titulo">
   <div class="wrap sobre__grid">
     <Foto etiqueta="Paula, retrato profesional" class="sobre__foto" />
     <div class="sobre__copy">
       <p class="kicker">Sobre mí</p>
       <h2 id="sobre-titulo" class="section__title">{site.sobreMi.titulo}</h2>
       {site.sobreMi.texto.map((t) => <p>{t}</p>)}
+      {firma && <img class="sobre__firma" src={`/brand/${firma}`} alt="Firma de Paula" loading="lazy" />}
       <ul class="sobre__datos">
         <li><strong>Nadadora y entrenadora</strong>: el deporte forma parte de mi vida</li>
         <li><strong>Educación alimentaria</strong> y hábitos sostenibles</li>

@@ -20,7 +20,7 @@ const wa = (nombre: string) => buildWaLink(site.whatsapp.numero, mensajes.plan(n
           {p.destacado && <p class="plan-card__badge">Más acompañamiento</p>}
           <h3 id={`plan-${p.id}`} class="plan-card__nombre">{p.nombre}</h3>
           <p class="plan-card__lema">{p.lema}</p>
-          <p class="precio"><span class="precio__num">{p.precio} €</span><span class="precio__per">/mes</span></p>
+          <p class="precio"><span class="precio__num">{p.precio} €</span><span class="precio__per">/mes</span></p>
           <ul class="plan-card__list">
             {prestaciones.map((f) => {
               const v = p.id === 'premium' ? f.premium : f.basico;
@@ -48,7 +48,7 @@ const wa = (nombre: string) => buildWaLink(site.whatsapp.numero, mensajes.plan(n
           <thead><tr><th scope="col">Plan</th><th scope="col">Primer pago (3 meses)</th><th scope="col">Depósito</th></tr></thead>
           <tbody>
             {planes.map((p) => (
-              <tr><th scope="row">{p.nombre}</th><td>{p.precio * condiciones.compromisoMeses} €</td><td>{condiciones.deposito} €</td></tr>
+              <tr><th scope="row">{p.nombre}</th><td>{p.precio * condiciones.compromisoMeses} €</td><td>{condiciones.deposito} €</td></tr>
             ))}
           </tbody>
         </table>

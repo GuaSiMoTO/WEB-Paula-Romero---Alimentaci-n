@@ -1,23 +1,34 @@
 ---
 import site from '../data/site.json';
+import Foto from './Foto.astro';
 ---
 <section id="como-trabajo" class="section pasos" aria-labelledby="pasos-titulo">
   <div class="wrap">
     <header class="section__head">
       <p class="kicker">Cómo trabajo</p>
       <h2 id="pasos-titulo" class="section__title">Del primer mensaje a tus revisiones</h2>
-      <p class="section__lead">Un proceso claro y sin sorpresas. Tus menús, recetas y lista de la compra viven en Stenfit; el acompañamiento, por WhatsApp.</p>
+      <p class="section__lead">Como en un entrenamiento: poco a poco y sin saltarse series. Tus menús, recetas y lista de la compra viven en Stenfit; el día a día lo hablamos por WhatsApp.</p>
     </header>
-    <ol class="pasos__list">
-      {site.pasos.map((p, i) => (
-        <li class="paso">
-          <span class="paso__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <div>
-            <h3 class="paso__title">{p.titulo}</h3>
-            <p>{p.texto}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+    <div class="pasos__grid">
+      <ol class="momentos">
+        {site.momentos.map((m, i) => (
+          <li class="momento">
+            <span class="paso__num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="momento__title">{m.titulo}</h3>
+              <ul class="momento__pasos">
+                {m.pasos.map((p) => (
+                  <li class="paso">
+                    <h4 class="paso__title">{p.titulo}</h4>
+                    <p>{p.texto}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <Foto etiqueta="Captura de Stenfit: menú semanal" class="pasos__app" />
+    </div>
   </div>
 </section>
