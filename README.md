@@ -10,10 +10,15 @@
 </p>
 
 <p align="center">
-  <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-1E0A02?logo=astro&logoColor=white" />
-  <img alt="Node 24" src="https://img.shields.io/badge/Node.js-24-1E0A02?logo=nodedotjs&logoColor=white" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-7-1E0A02?logo=typescript&logoColor=white" />
-  <img alt="Netlify" src="https://img.shields.io/badge/Netlify-alojamiento-1E0A02?logo=netlify&logoColor=white" />
+  <a href="https://astro.build"><img src="assets/tecnologias/astro.png" alt="Astro" title="Astro 7" height="48" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://nodejs.org"><img src="assets/tecnologias/nodejs.png" alt="Node.js" title="Node.js 24" height="48" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://www.typescriptlang.org"><img src="assets/tecnologias/typescript.png" alt="TypeScript" title="TypeScript" height="48" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://zod.dev"><img src="assets/tecnologias/zod.png" alt="Zod" title="Zod" height="48" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://vitest.dev"><img src="assets/tecnologias/vitest.png" alt="Vitest" title="Vitest" height="48" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://www.netlify.com"><img src="assets/tecnologias/netlify.png" alt="Netlify" title="Netlify" height="48" /></a>
+</p>
+
+<p align="center">
   <img alt="Estado" src="https://img.shields.io/badge/estado-versión%20de%20revisión-C3D19D" />
 </p>
 
