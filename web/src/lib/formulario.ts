@@ -1,4 +1,18 @@
 import { track } from './track';
+import { esEmailOTelefono, MENSAJE_EMAIL_O_TELEFONO } from './validacion';
+
+/** Campos marcados con data-valida="email-telefono": aceptan un email o un teléfono. */
+function validarEmailOTelefono(form: HTMLFormElement): void {
+  form.querySelectorAll<HTMLInputElement>('[data-valida="email-telefono"]').forEach((campo) => {
+    const comprobar = () => {
+      const valor = campo.value.trim();
+      // Vacío lo resuelve «required»; aquí solo el formato.
+      campo.setCustomValidity(valor === '' || esEmailOTelefono(valor) ? '' : MENSAJE_EMAIL_O_TELEFONO);
+    };
+    campo.addEventListener('input', comprobar);
+    campo.addEventListener('blur', comprobar);
+  });
+}
 
 /**
  * Envía un formulario de Netlify Forms sin recargar la página.
@@ -10,6 +24,7 @@ export function activarFormulario(form: HTMLFormElement, evento: string, alEnvia
   const estado = form.querySelector<HTMLElement>('[data-form-estado]');
   const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const textoBoton = boton?.textContent ?? '';
+  validarEmailOTelefono(form);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
