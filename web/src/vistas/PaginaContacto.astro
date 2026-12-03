@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Contacto from '../components/Contacto.astro';
+import Faq from '../components/Faq.astro';
+import { idiomaDe } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+
+const p = textos(idiomaDe(Astro.currentLocale)).paginas.contacto;
+---
+<BaseLayout title={p.titulo} description={p.descripcion}>
+  <PageHeader kicker={p.kicker} titulo={p.cabecera} lead={p.lead} />
+  <Contacto />
+  <Faq limite={4} />
+</BaseLayout>

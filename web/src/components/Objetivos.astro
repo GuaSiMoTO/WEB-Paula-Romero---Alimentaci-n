@@ -1,11 +1,17 @@
 ---
-import site from '../data/site.json';
+import { idiomaDe } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
 ---
 <section class="section section--tight objetivos" aria-labelledby="objetivos-titulo">
   <div class="wrap">
     <header class="section__head">
-      <h2 id="objetivos-titulo" class="section__title">¿Qué quieres conseguir?</h2>
-      <p class="section__lead">Partimos de tu rutina, tus horarios, lo que te gusta comer y el deporte que haces. Sin dietas que te prohíban media nevera.</p>
+      <h2 id="objetivos-titulo" class="section__title">{t.objetivos.titulo}</h2>
+      <p class="section__lead">{t.objetivos.lead}</p>
     </header>
     <ul class="objetivos__lista">
       {site.objetivos.map((o) => (

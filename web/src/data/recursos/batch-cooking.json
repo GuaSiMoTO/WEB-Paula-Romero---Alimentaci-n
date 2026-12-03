@@ -5,5 +5,10 @@
   "acceso": "pago",
   "precio": 12,
   "precioEjemplo": true,
-  "orden": 40
+  "orden": 40,
+  "en": {
+    "titulo": "Batch cooking guide",
+    "descripcion": "Cook in two hours and sort out your week: planning, storage and menus.",
+    "formato": "PDF · 24 pages"
+  }
 }

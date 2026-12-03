@@ -2,10 +2,20 @@
  * Colecciones de contenido editable.
  * Hoy se leen de archivos en src/data/*; cuando Paula tenga su proyecto de Sanity,
  * basta con cambiar cada `loader` por el de Sanity manteniendo estos esquemas.
+ *
+ * Idiomas (ver src/i18n/):
+ * - Recetas y textos legales: el original en español en la raíz de su carpeta y la
+ *   traducción, con el mismo nombre de archivo, en la subcarpeta en/. `url` fija la
+ *   dirección de la versión inglesa (si falta, se usa el nombre del archivo).
+ * - Recursos, ediciones y testimonios: un archivo por elemento con un bloque «en»
+ *   opcional que traduce sus textos.
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+
+/** Dirección web de la versión en inglés: minúsculas, números y guiones. */
+const url = z.string().regex(/^[a-z0-9-]+$/).optional();
 
 const recetas = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/data/recetas' }),
@@ -21,6 +31,7 @@ const recetas = defineCollection({
     destacada: z.boolean().default(false),
     publicada: z.boolean().default(true),
     ejemplo: z.boolean().default(false),
+    url,
   }),
 });
 
@@ -37,6 +48,7 @@ const recursos = defineCollection({
       precioEjemplo: z.boolean().default(false),
       orden: z.number().default(100),
       publicado: z.boolean().default(true),
+      en: z.object({ titulo: z.string(), descripcion: z.string(), formato: z.string() }).partial().optional(),
     })
     .refine((r) => (r.acceso === 'gratis' ? !!r.archivo : r.precio !== undefined), {
       message: 'Un recurso gratis necesita «archivo»; uno de pago necesita «precio».',
@@ -55,6 +67,10 @@ const ediciones = defineCollection({
     estado: z.enum(['proxima', 'abierta', 'completa', 'celebrada']),
     inscripcion: z.enum(['formulario', 'whatsapp']),
     colaboradores: z.array(z.string()).default([]),
+    en: z
+      .object({ titulo: z.string(), fechaTexto: z.string(), lugar: z.string(), descripcion: z.string() })
+      .partial()
+      .optional(),
   }),
 });
 
@@ -67,6 +83,7 @@ const testimonios = defineCollection({
     meses: z.number().int().positive().optional(),
     autorizado: z.boolean(),
     orden: z.number().default(100),
+    en: z.object({ texto: z.string(), autor: z.string(), objetivo: z.string() }).partial().optional(),
   }),
 });
 
@@ -77,6 +94,7 @@ const legal = defineCollection({
     descripcion: z.string(),
     orden: z.number(),
     revisado: z.boolean().default(false),
+    url,
   }),
 });
 

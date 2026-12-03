@@ -1,0 +1,14 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PaginaLegal from '../../../vistas/PaginaLegal.astro';
+import { esDeIdioma } from '../../../i18n/rutas';
+import { urlDe } from '../../../i18n/contenido';
+
+export async function getStaticPaths() {
+  const paginas = await getCollection('legal', ({ id }) => esDeIdioma(id, 'en'));
+  return paginas.map((pagina) => ({ params: { slug: urlDe(pagina) }, props: { pagina } }));
+}
+
+interface Props { pagina: CollectionEntry<'legal'> }
+---
+<PaginaLegal {...Astro.props} />

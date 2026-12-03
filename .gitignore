@@ -5,6 +5,10 @@ node_modules/
 dist/
 .astro/
 
+# Sanity Studio: caché local y exportación generada (contiene rutas de este equipo)
+.sanity/
+studio/migracion/*.ndjson
+
 # Variables de entorno locales
 .env
 .env.*
@@ -28,3 +32,8 @@ data/
 **/.claude/settings.local.json
 skills-lock.json
 .taste-skill/
+
+# Tráiler: fotos de Paula (privadas, como data/) y vídeos exportados
+trailer/assets/fotos/
+trailer/renders/
+trailer/snapshots/

@@ -143,7 +143,37 @@ main :is(p, li) > a:not([class]):hover, main .link-arrow:hover { background-size
 .site-nav ul { display: flex; flex-direction: column; gap: 0.25rem; }
 .site-nav ul a { display: block; padding: 0.6rem 0; color: var(--text); text-decoration: none; font-size: 1.1rem; }
 .site-nav ul a[aria-current="page"] { color: var(--green); font-weight: 500; }
+/* Interruptor de idioma (ES · EN): pastilla que se desliza a la bandera activa; la otra queda oscurecida.
+   En móvil va dentro del menú, debajo del último enlace; en escritorio, al final de la barra. */
+.idioma { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; align-self: flex-start; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--sage) 80%, transparent); text-decoration: none; cursor: pointer; }
+.idioma__pastilla { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--white); box-shadow: 0 1px 3px rgb(30 10 2 / 0.25), 0 0 0 1px rgb(30 10 2 / 0.08); transition: transform 0.26s cubic-bezier(0.65, 0, 0.35, 1); }
+.idioma__bandera { --pad-y: 0.4rem; --pad-x: 0.6rem; position: relative; display: block; padding: var(--pad-y) var(--pad-x); line-height: 0; transition: filter 0.26s ease; }
+/* Capa opaca de la bandera no seleccionada: verde de la web con un toque de tinta. */
+.idioma__bandera::after { content: ""; position: absolute; inset: var(--pad-y) var(--pad-x); border-radius: 0.25rem; background: color-mix(in srgb, var(--sage) 80%, var(--ink)); opacity: 0; transition: opacity 0.26s ease; pointer-events: none; }
+.idioma__bandera svg { display: block; width: 1.9rem; aspect-ratio: 3 / 2; height: auto; border-radius: 0.25rem; box-shadow: 0 0 0 1px rgb(30 10 2 / 0.15); }
+/* Estado: pastilla bajo la bandera del idioma actual; al pulsar (is-cambiando) se mueve a la otra. */
+.idioma[data-actual="en"] .idioma__pastilla,
+.idioma[data-actual="es"].is-cambiando .idioma__pastilla { transform: translateX(100%); }
+.idioma[data-actual="en"].is-cambiando .idioma__pastilla { transform: translateX(0); }
+.idioma[data-actual="es"]:not(.is-cambiando) .idioma__bandera--en,
+.idioma[data-actual="en"]:not(.is-cambiando) .idioma__bandera--es,
+.idioma[data-actual="es"].is-cambiando .idioma__bandera--es,
+.idioma[data-actual="en"].is-cambiando .idioma__bandera--en { filter: saturate(0.6); }
+.idioma[data-actual="es"]:not(.is-cambiando) .idioma__bandera--en::after,
+.idioma[data-actual="en"]:not(.is-cambiando) .idioma__bandera--es::after,
+.idioma[data-actual="es"].is-cambiando .idioma__bandera--es::after,
+.idioma[data-actual="en"].is-cambiando .idioma__bandera--en::after { opacity: 0.62; }
+.idioma:hover .idioma__pastilla { box-shadow: 0 1px 4px rgb(30 10 2 / 0.35), 0 0 0 1px rgb(30 10 2 / 0.12); }
+.idioma:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.site-nav.is-open .idioma { order: 1; }
+.site-nav.is-open > .btn { order: 2; }
+@media (prefers-reduced-motion: reduce) { .idioma__pastilla, .idioma__bandera, .idioma__bandera::after { transition: none; } }
 @media (min-width: 1120px) {
+  .site-nav { margin-left: auto; }
+  .site-nav .idioma, .site-nav.is-open .idioma { order: 3; align-self: center; }
+  .site-nav.is-open > .btn { order: 0; }
+  .idioma__bandera { --pad-y: 0.35rem; --pad-x: 0.5rem; }
+  .idioma__bandera svg { width: 1.6rem; }
   .menu-toggle { display: none; }
   .site-nav, .site-nav.is-open { display: flex; flex-direction: row; align-items: center; gap: 1.5rem; position: static; padding: 0; border: 0; background: none; }
   .site-nav ul { flex-direction: row; gap: 1.2rem; }

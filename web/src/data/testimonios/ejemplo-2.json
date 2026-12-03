@@ -2,5 +2,9 @@
   "texto": "Lo que más valoro es la cercanía: cualquier duda la resuelvo por WhatsApp y las revisiones me ayudan a seguir.",
   "autor": "Testimonio de ejemplo",
   "autorizado": false,
-  "orden": 20
+  "orden": 20,
+  "en": {
+    "texto": "What I value most is how close the support is: I sort out any question on WhatsApp and the check-ins keep me going.",
+    "autor": "Sample testimonial"
+  }
 }

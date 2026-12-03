@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Foto from '../components/Foto.astro';
+import Star from '../components/Star.astro';
+import WaIcon from '../components/WaIcon.astro';
+import { buildWaLink } from '../lib/whatsapp';
+import { idiomaDe } from '../i18n/rutas';
+import { enlaceLegal } from '../i18n/contenido';
+import { textos } from '../i18n/ui';
+import { datosSite, traducido } from '../i18n/datos';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const p = t.paginas.moveSpace;
+const f = t.formulario;
+const site = datosSite(idioma);
+const ms = site.moveSpace;
+const orden = { abierta: 0, proxima: 1, completa: 2, celebrada: 3 } as const;
+const ediciones = (await getCollection('ediciones'))
+  .map((e) => traducido(e.data, idioma))
+  .sort((a, b) => orden[a.estado] - orden[b.estado] || (a.fecha?.valueOf() ?? 0) - (b.fecha?.valueOf() ?? 0));
+const activas = ediciones.filter((e) => e.estado !== 'celebrada');
+const conFormulario = activas.filter((e) => e.inscripcion === 'formulario' && e.estado !== 'completa');
+const fecha = (e: (typeof ediciones)[number]) =>
+  e.fecha
+    ? e.fecha.toLocaleDateString(t.recetas.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    : e.fechaTexto ?? p.fechaPorAnunciar;
+const wa = buildWaLink(site.whatsapp.numero, ms.mensaje);
+const privacidad = await enlaceLegal('privacidad', idioma);
+---
+<BaseLayout title={ms.titulo} description={p.descripcion}>
+  <PageHeader kicker={ms.lema} titulo={ms.titulo} lead={ms.texto}>
+    <div class="page-header__ctas">
+      <a class="btn btn--primary" href="#ediciones">{p.proximas}</a>
+    </div>
+  </PageHeader>
+
+  <section class="section move-puntos" aria-label={p.queEs}>
+    <div class="wrap">
+      <ul class="move-puntos__grid">
+        {ms.puntos.map((punto) => (
+          <li class="move-punto">
+            <Star class="move-punto__star" />
+            <h2 class="move-punto__title">{punto.titulo}</h2>
+            <p>{punto.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="ediciones" class="section ediciones" aria-labelledby="ediciones-titulo">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="kicker">{p.agenda}</p>
+        <h2 id="ediciones-titulo" class="section__title">{p.proximas}</h2>
+      </header>
+      {activas.length === 0 ? (
+        <p>{p.sinEdiciones} <a href={wa} target="_blank" rel="noopener">{p.sinEdicionesEnlace}</a> {p.sinEdicionesFin}</p>
+      ) : (
+        <ul class="ediciones__list">
+          {activas.map((e) => (
+            <li class="edicion">
+              <p class={`edicion__estado edicion__estado--${e.estado}`}>{p.estados[e.estado]}</p>
+              <h3 class="edicion__title">{e.titulo}</h3>
+              <p class="edicion__meta"><span>{fecha(e)}</span> · <span>{e.lugar}</span>{e.plazas && <span> · {e.plazas} {p.plazas}</span>}</p>
+              <p>{e.descripcion}</p>
+              {e.colaboradores.length > 0 && <p class="edicion__colab">{p.con} {e.colaboradores.join(', ')}</p>}
+              {e.estado !== 'completa' && (e.inscripcion === 'formulario'
+                ? <a class="btn btn--primary" href="#inscripcion">{e.estado === 'abierta' ? p.inscribirme : p.avisame}</a>
+                : <a class="btn btn--primary" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen="move_space"><WaIcon /> {p.inscribirmeWa}</a>)}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="section galeria-section" aria-labelledby="galeria-titulo">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="kicker">{p.galeriaKicker}</p>
+        <h2 id="galeria-titulo" class="section__title">{p.galeria}</h2>
+      </header>
+      <div class="galeria galeria--3">
+        {p.fotos.map((foto) => <Foto etiqueta={foto} />)}
+      </div>
+      <p class="nota-pendiente">{p.autorizacion}</p>
+    </div>
+  </section>
+
+  {conFormulario.length > 0 && (
+    <section id="inscripcion" class="section contacto" aria-labelledby="inscripcion-titulo">
+      <div class="wrap contacto__grid">
+        <div class="contacto__cta">
+          <p class="kicker">{p.inscripcionKicker}</p>
+          <h2 id="inscripcion-titulo" class="section__title">{p.reserva}</h2>
+          <p class="section__lead">{p.reservaLead}</p>
+          <a class="btn btn--ghost" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen="move_space"><WaIcon /> {p.prefieroWa}</a>
+        </div>
+        <form class="form" name="move-space" method="POST" data-netlify="true" netlify-honeypot="empresa" data-form-move>
+          <input type="hidden" name="form-name" value="move-space" />
+          <input type="hidden" name="idioma" value={idioma} />
+          <p class="hp" aria-hidden="true"><label>{f.noRellenar} <input name="empresa" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="form__row">
+            <label for="m-edicion">{p.edicion}</label>
+            <select id="m-edicion" name="edicion">
+              {conFormulario.map((e) => <option>{e.titulo}</option>)}
+            </select>
+          </div>
+          <div class="form__row">
+            <label for="m-nombre">{f.nombre}</label>
+            <input id="m-nombre" name="nombre" autocomplete="name" required />
+          </div>
+          <div class="form__row">
+            <label for="m-contacto">{f.contacto}</label>
+            <input id="m-contacto" name="contacto" autocomplete="email" required data-valida="email-telefono" />
+          </div>
+          <div class="form__row">
+            <label for="m-plazas">{p.numPlazas}</label>
+            <select id="m-plazas" name="plazas">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+          <label class="form__check">
+            <input type="checkbox" name="privacidad" required />
+            <span>{f.acepto} <a href={privacidad}>{f.privacidad}</a>.</span>
+          </label>
+          <button class="btn btn--primary btn--block" type="submit">{p.enviar}</button>
+          <p class="form__estado" data-form-estado role="status"></p>
+        </form>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  import { activarFormulario } from '../lib/formulario';
+  const form = document.querySelector<HTMLFormElement>('[data-form-move]');
+  if (form) activarFormulario(form, 'move_space_signup');
+</script>

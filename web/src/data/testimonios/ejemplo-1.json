@@ -2,5 +2,9 @@
   "texto": "Por fin entiendo cómo organizarme la semana. Los menús encajan con mis horarios y no siento que esté “a dieta”.",
   "autor": "Testimonio de ejemplo",
   "autorizado": false,
-  "orden": 10
+  "orden": 10,
+  "en": {
+    "texto": "I finally understand how to organise my week. The menus fit my schedule and I don’t feel like I’m “on a diet”.",
+    "autor": "Sample testimonial"
+  }
 }

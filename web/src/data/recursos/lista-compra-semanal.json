@@ -4,5 +4,10 @@
   "formato": "PDF · 1 página",
   "acceso": "gratis",
   "archivo": "/recursos/ejemplo-recurso.pdf",
-  "orden": 10
+  "orden": 10,
+  "en": {
+    "titulo": "Weekly shopping list",
+    "descripcion": "Printable template to organise your shopping by aisle.",
+    "formato": "PDF · 1 page"
+  }
 }

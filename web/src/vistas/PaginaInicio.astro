@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Pilares from '../components/Pilares.astro';
+import Objetivos from '../components/Objetivos.astro';
+import SobreMi from '../components/SobreMi.astro';
+import ComoTrabajo from '../components/ComoTrabajo.astro';
+import Planes from '../components/Planes.astro';
+import Testimonios from '../components/Testimonios.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { idiomaDe, ruta } from '../i18n/rutas';
+import { datosPlanes, datosSite } from '../i18n/datos';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const site = datosSite(idioma);
+const { planes } = datosPlanes(idioma);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.nombreCompleto,
+  description: site.descripcionSeo,
+  url: new URL(ruta('inicio', idioma), Astro.site).href,
+  inLanguage: idioma,
+  image: new URL('/brand/logo-completo.jpg', Astro.site).href,
+  areaServed: 'ES',
+  sameAs: [site.instagram.url],
+  makesOffer: planes.map((p) => ({ '@type': 'Offer', name: `${p.nombre}`, price: String(p.precio), priceCurrency: 'EUR' })),
+};
+---
+<BaseLayout jsonLd={jsonLd}>
+  <Hero />
+  <Pilares />
+  <Objetivos />
+  <SobreMi />
+  <ComoTrabajo />
+  <Planes />
+  <Testimonios />
+  <Faq limite={4} />
+  <CtaFinal />
+</BaseLayout>

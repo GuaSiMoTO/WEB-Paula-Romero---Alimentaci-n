@@ -1,24 +1,25 @@
 ---
-import site from '../data/site.json';
 import { buildWaLink } from '../lib/whatsapp';
 import WaIcon from './WaIcon.astro';
 import Star from './Star.astro';
+import { idiomaDe, ruta } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
 
 interface Props { titulo?: string; texto?: string; origen?: string }
-const {
-  titulo = 'Cuéntame qué quieres cambiar',
-  texto = 'Escríbeme por WhatsApp y te explico cómo trabajaríamos en tu caso.',
-  origen = 'cta_final',
-} = Astro.props;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
+const { titulo = t.ctaFinal.titulo, texto = t.ctaFinal.texto, origen = 'cta_final' } = Astro.props;
 ---
-<section class="cta-final" aria-label="Contacto por WhatsApp">
+<section class="cta-final" aria-label={t.ctaFinal.aria}>
   <div class="wrap cta-final__inner">
     <Star class="cta-final__star" />
     <h2 class="cta-final__title">{titulo}</h2>
     <p class="cta-final__text">{texto}</p>
     <div class="cta-final__btns">
-      <a class="btn btn--light btn--lg" href={buildWaLink(site.whatsapp.numero, site.whatsapp.mensajeGeneral)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen={origen}><WaIcon /> Escríbeme por WhatsApp</a>
-      <a class="btn btn--ghost-light btn--lg" href="/encuentra-tu-plan/">Encuentra tu plan</a>
+      <a class="btn btn--light btn--lg" href={buildWaLink(site.whatsapp.numero, site.whatsapp.mensajeGeneral)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen={origen}><WaIcon /> {t.ctaFinal.whatsapp}</a>
+      <a class="btn btn--ghost-light btn--lg" href={ruta('plan', idioma)}>{t.ctaFinal.plan}</a>
     </div>
   </div>
 </section>

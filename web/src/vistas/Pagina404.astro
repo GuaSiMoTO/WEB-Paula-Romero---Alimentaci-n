@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { idiomaDe, ruta } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const p = textos(idioma).paginas.error404;
+---
+<BaseLayout title={p.titulo} description={p.descripcion}>
+  <PageHeader kicker={p.kicker} titulo={p.cabecera} lead={p.lead}>
+    <div class="page-header__ctas">
+      <a class="btn btn--primary" href={ruta('inicio', idioma)}>{p.volver}</a>
+      <a class="btn btn--ghost" href={ruta('contacto', idioma)}>{p.contactar}</a>
+    </div>
+  </PageHeader>
+</BaseLayout>

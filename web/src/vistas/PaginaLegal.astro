@@ -1,0 +1,25 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { idiomaDe } from '../i18n/rutas';
+import { alternativasDe } from '../i18n/contenido';
+import { textos } from '../i18n/ui';
+
+interface Props { pagina: CollectionEntry<'legal'> }
+const { pagina } = Astro.props;
+const idioma = idiomaDe(Astro.currentLocale);
+const p = textos(idioma).paginas.legal;
+const { Content } = await render(pagina);
+const alternativas = await alternativasDe('legal', pagina.id);
+---
+<BaseLayout title={pagina.data.titulo} description={pagina.data.descripcion} alternativas={alternativas}>
+  <PageHeader kicker={p.kicker} titulo={pagina.data.titulo} lead={pagina.data.descripcion} />
+  <section class="section legal">
+    <div class="wrap legal__body">
+      {!pagina.data.revisado && <p class="nota-pendiente">{p.borrador}</p>}
+      {p.traduccion && <p class="nota-pendiente">{p.traduccion}</p>}
+      <Content />
+    </div>
+  </section>
+</BaseLayout>

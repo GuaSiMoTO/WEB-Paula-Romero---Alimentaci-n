@@ -5,5 +5,11 @@
   "descripcion": "Una mañana de movimiento, alimentación y comunidad. Pronto anunciaremos fecha, lugar y colaboradores.",
   "estado": "proxima",
   "inscripcion": "formulario",
-  "colaboradores": []
+  "colaboradores": [],
+  "en": {
+    "titulo": "Move Space · First edition",
+    "fechaTexto": "Date to be announced",
+    "lugar": "Venue to be confirmed",
+    "descripcion": "A morning of movement, food and community. We’ll announce the date, venue and partners soon."
+  }
 }

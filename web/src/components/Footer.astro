@@ -1,10 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
-import site from '../data/site.json';
 import Star from './Star.astro';
 import Corchera from './Corchera.astro';
+import { claveComun, esDeIdioma, idiomaDe, rutaLegal } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
 
-const legales = (await getCollection('legal')).sort((a, b) => a.data.orden - b.data.orden);
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
+const legales = (await getCollection('legal', ({ id }) => esDeIdioma(id, idioma))).sort((a, b) => a.data.orden - b.data.orden);
 ---
 <footer class="site-footer">
   <div class="wrap"><Corchera class="site-footer__corchera" /></div>
@@ -15,14 +20,14 @@ const legales = (await getCollection('legal')).sort((a, b) => a.data.orden - b.d
       <p class="site-footer__claim">{site.eslogan.join(' ')}</p>
       <p class="site-footer__voz">{site.pieFrase}</p>
     </div>
-    <nav aria-label="Secciones">
+    <nav aria-label={t.pie.secciones}>
       <ul>
         {site.nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
       </ul>
     </nav>
-    <nav aria-label="Legal">
+    <nav aria-label={t.pie.legal}>
       <ul>
-        {legales.map((l) => <li><a href={`/legal/${l.id}/`}>{l.data.titulo}</a></li>)}
+        {legales.map((l) => <li><a href={rutaLegal(l.data.url ?? claveComun(l.id), idioma)}>{l.data.titulo}</a></li>)}
       </ul>
     </nav>
     <div>
@@ -31,6 +36,6 @@ const legales = (await getCollection('legal')).sort((a, b) => a.data.orden - b.d
     </div>
   </div>
   <div class="wrap site-footer__bottom">
-    <p>© {new Date().getFullYear()} Paula Romero Alimentación. El asesoramiento no sustituye la atención médica.</p>
+    <p>© {new Date().getFullYear()} Paula Romero Alimentación. {t.pie.aviso}</p>
   </div>
 </footer>

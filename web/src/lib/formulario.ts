@@ -1,5 +1,22 @@
 import { track } from './track';
-import { esEmailOTelefono, MENSAJE_EMAIL_O_TELEFONO } from './validacion';
+import { esEmailOTelefono, MENSAJE_EMAIL_O_TELEFONO, MENSAJE_EMAIL_O_TELEFONO_EN } from './validacion';
+
+/** Textos de estado del envío, según el idioma de la página (<html lang>). */
+const TEXTOS = {
+  es: {
+    formato: MENSAJE_EMAIL_O_TELEFONO,
+    enviando: 'Enviando…',
+    gracias: '¡Gracias! He recibido tu mensaje y te responderé lo antes posible.',
+    error: 'No se ha podido enviar. Inténtalo de nuevo o <a href="#whatsapp" data-wa-fallback>escríbeme por WhatsApp</a>.',
+  },
+  en: {
+    formato: MENSAJE_EMAIL_O_TELEFONO_EN,
+    enviando: 'Sending…',
+    gracias: 'Thank you! I’ve received your message and will reply as soon as possible.',
+    error: 'It couldn’t be sent. Please try again or <a href="#whatsapp" data-wa-fallback>message me on WhatsApp</a>.',
+  },
+};
+const textos = () => (document.documentElement.lang === 'en' ? TEXTOS.en : TEXTOS.es);
 
 /** Campos marcados con data-valida="email-telefono": aceptan un email o un teléfono. */
 function validarEmailOTelefono(form: HTMLFormElement): void {
@@ -7,7 +24,7 @@ function validarEmailOTelefono(form: HTMLFormElement): void {
     const comprobar = () => {
       const valor = campo.value.trim();
       // Vacío lo resuelve «required»; aquí solo el formato.
-      campo.setCustomValidity(valor === '' || esEmailOTelefono(valor) ? '' : MENSAJE_EMAIL_O_TELEFONO);
+      campo.setCustomValidity(valor === '' || esEmailOTelefono(valor) ? '' : textos().formato);
     };
     campo.addEventListener('input', comprobar);
     campo.addEventListener('blur', comprobar);
@@ -24,12 +41,13 @@ export function activarFormulario(form: HTMLFormElement, evento: string, alEnvia
   const estado = form.querySelector<HTMLElement>('[data-form-estado]');
   const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const textoBoton = boton?.textContent ?? '';
+  const t = textos();
   validarEmailOTelefono(form);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    if (boton) { boton.disabled = true; boton.textContent = 'Enviando…'; }
+    if (boton) { boton.disabled = true; boton.textContent = t.enviando; }
     estado?.classList.remove('is-error');
 
     try {
@@ -42,11 +60,11 @@ export function activarFormulario(form: HTMLFormElement, evento: string, alEnvia
         if (estado) estado.textContent = '';
         alEnviar();
       } else if (estado) {
-        estado.textContent = '¡Gracias! He recibido tu mensaje y te responderé lo antes posible.';
+        estado.textContent = t.gracias;
       }
     } catch {
       estado?.classList.add('is-error');
-      if (estado) estado.innerHTML = 'No se ha podido enviar. Inténtalo de nuevo o <a href="#whatsapp" data-wa-fallback>escríbeme por WhatsApp</a>.';
+      if (estado) estado.innerHTML = t.error;
       const enlace = estado?.querySelector<HTMLAnchorElement>('[data-wa-fallback]');
       const wa = document.querySelector<HTMLAnchorElement>('.wa-fab');
       if (enlace && wa) { enlace.href = wa.href; enlace.target = '_blank'; enlace.rel = 'noopener'; }

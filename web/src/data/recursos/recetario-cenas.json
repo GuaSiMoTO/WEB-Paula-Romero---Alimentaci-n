@@ -5,5 +5,10 @@
   "acceso": "pago",
   "precio": 9,
   "precioEjemplo": true,
-  "orden": 30
+  "orden": 30,
+  "en": {
+    "titulo": "Quick dinners recipe book",
+    "descripcion": "20 dinners in under 20 minutes, with a shopping list.",
+    "formato": "PDF · 30 pages"
+  }
 }

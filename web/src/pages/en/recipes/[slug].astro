@@ -1,0 +1,14 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PaginaReceta from '../../../vistas/PaginaReceta.astro';
+import { esDeIdioma } from '../../../i18n/rutas';
+import { urlDe } from '../../../i18n/contenido';
+
+export async function getStaticPaths() {
+  const recetas = await getCollection('recetas', ({ id, data }) => data.publicada && esDeIdioma(id, 'en'));
+  return recetas.map((receta) => ({ params: { slug: urlDe(receta) }, props: { receta, todas: recetas } }));
+}
+
+interface Props { receta: CollectionEntry<'recetas'>; todas: CollectionEntry<'recetas'>[] }
+---
+<PaginaReceta {...Astro.props} />

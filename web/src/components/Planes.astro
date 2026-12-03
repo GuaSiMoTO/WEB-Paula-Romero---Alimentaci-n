@@ -1,61 +1,70 @@
 ---
-import data from '../data/planes.json';
-import site from '../data/site.json';
-import { buildWaLink, mensajes } from '../lib/whatsapp';
+import { buildWaLink, mensajesDe } from '../lib/whatsapp';
+import { idiomaDe, ruta } from '../i18n/rutas';
+import { enlaceLegal } from '../i18n/contenido';
+import { euros as eurosDe, textos } from '../i18n/ui';
+import { datosPlanes, datosSite } from '../i18n/datos';
 
-const { planes, prestaciones, condiciones } = data;
-const wa = (nombre: string) => buildWaLink(site.whatsapp.numero, mensajes.plan(nombre));
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
+const { planes, prestaciones, condiciones } = datosPlanes(idioma);
+const wa = (nombre: string) => buildWaLink(site.whatsapp.numero, mensajesDe(idioma).plan(nombre));
+// En los datos, «Sí» y «No» son marcas fijas; aquí se muestran en el idioma de la página.
+const valor = (v: string) => (v === 'Sí' ? t.planes.si : v === 'No' ? t.planes.no : v);
+const euros = (n: number) => eurosDe(n, idioma);
+const condicionesUrl = await enlaceLegal('condiciones-de-contratacion', idioma);
 ---
 <section id="planes" class="section planes" aria-labelledby="planes-titulo">
   <div class="wrap">
     <header class="section__head">
-      <p class="kicker">Planes adaptados a tu estilo de vida</p>
-      <h2 id="planes-titulo" class="section__title">Elige cómo quieres que te acompañe</h2>
-      <p class="section__lead">Los dos planes incluyen tu planificación personalizada. La diferencia está en la frecuencia de revisiones y la comunidad.</p>
+      <p class="kicker">{t.planes.kicker}</p>
+      <h2 id="planes-titulo" class="section__title">{t.planes.titulo}</h2>
+      <p class="section__lead">{t.planes.lead}</p>
     </header>
 
     <div class="planes-cards">
       {planes.map((p) => (
         <article class={`plan-card ${p.destacado ? 'plan-card--destacado' : ''}`} aria-labelledby={`plan-${p.id}`}>
-          {p.destacado && <p class="plan-card__badge">Más acompañamiento</p>}
+          {p.destacado && <p class="plan-card__badge">{t.planes.badge}</p>}
           <h3 id={`plan-${p.id}`} class="plan-card__nombre">{p.nombre}</h3>
           <p class="plan-card__lema">{p.lema}</p>
-          <p class="precio"><span class="precio__num">{p.precio} €</span><span class="precio__per">/mes</span></p>
+          <p class="precio"><span class="precio__num">{euros(p.precio)}</span><span class="precio__per">{t.planes.porMes}</span></p>
           <ul class="plan-card__list">
             {prestaciones.map((f) => {
               const v = p.id === 'premium' ? f.premium : f.basico;
               return (
                 <li class={v === 'No' ? 'is-off' : ''}>
                   <span class="plan-card__check" aria-hidden="true">{v === 'No' ? '—' : '✓'}</span>
-                  {f.label}{v !== 'Sí' && v !== 'No' ? `: ${v}` : ''}{v === 'No' && <span class="sr-only"> (no incluido)</span>}
+                  {f.label}{v !== 'Sí' && v !== 'No' ? `: ${valor(v)}` : ''}{v === 'No' && <span class="sr-only">{t.planes.noIncluido}</span>}
                 </li>
               );
             })}
           </ul>
-          <a class={`btn ${p.destacado ? 'btn--primary' : 'btn--ghost'} btn--block`} href={wa(p.nombre)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen={`plan_${p.id}`}>Solicitar plaza</a>
+          <a class={`btn ${p.destacado ? 'btn--primary' : 'btn--ghost'} btn--block`} href={wa(p.nombre)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen={`plan_${p.id}`}>{t.planes.solicitar}</a>
         </article>
       ))}
     </div>
 
     <details class="condiciones">
-      <summary>Coste total y condiciones antes de contratar</summary>
+      <summary>{t.planes.condiciones}</summary>
       <div class="condiciones__body">
         <ul>
-          {condiciones.texto.map((t) => <li>{t}</li>)}
+          {condiciones.texto.map((c) => <li>{c}</li>)}
         </ul>
         <table class="condiciones__tabla">
-          <caption class="sr-only">Importes del primer trimestre</caption>
-          <thead><tr><th scope="col">Plan</th><th scope="col">Primer pago (3 meses)</th><th scope="col">Depósito</th></tr></thead>
+          <caption class="sr-only">{t.planes.tablaCaption}</caption>
+          <thead><tr><th scope="col">{t.planes.colPlan}</th><th scope="col">{t.planes.colPrimerPago}</th><th scope="col">{t.planes.colDeposito}</th></tr></thead>
           <tbody>
             {planes.map((p) => (
-              <tr><th scope="row">{p.nombre}</th><td>{p.precio * condiciones.compromisoMeses} €</td><td>{condiciones.deposito} €</td></tr>
+              <tr><th scope="row">{p.nombre}</th><td>{euros(p.precio * condiciones.compromisoMeses)}</td><td>{euros(condiciones.deposito)}</td></tr>
             ))}
           </tbody>
         </table>
         <p class="nota-pendiente">{condiciones.pendiente}</p>
-        <p><a href="/legal/condiciones-de-contratacion/">Leer las condiciones de contratación completas</a></p>
+        <p><a href={condicionesUrl}>{t.planes.leerCondiciones}</a></p>
       </div>
     </details>
-    <p class="planes__ayuda">¿No sabes cuál elegir? <a href="/encuentra-tu-plan/">Haz el test en 1 minuto</a>.</p>
+    <p class="planes__ayuda">{t.planes.ayuda} <a href={ruta('plan', idioma)}>{t.planes.ayudaEnlace}</a>.</p>
   </div>
 </section>

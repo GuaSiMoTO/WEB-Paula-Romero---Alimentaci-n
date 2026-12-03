@@ -1,10 +1,16 @@
 ---
-import site from '../data/site.json';
 import { buildWaLink } from '../lib/whatsapp';
 import WaIcon from './WaIcon.astro';
+import { idiomaDe } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
 const href = buildWaLink(site.whatsapp.numero, site.whatsapp.mensajeGeneral);
 ---
-<a class="wa-fab" href={href} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen="flotante" aria-label="Escribir a Paula por WhatsApp">
+<a class="wa-fab" href={href} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen="flotante" aria-label={t.fab.aria}>
   <WaIcon />
-  <span class="wa-fab__label">¿Hablamos?</span>
+  <span class="wa-fab__label">{t.fab.label}</span>
 </a>

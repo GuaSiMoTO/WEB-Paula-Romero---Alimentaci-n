@@ -1,52 +1,59 @@
 ---
-import site from '../data/site.json';
 import { buildWaLink } from '../lib/whatsapp';
 import WaIcon from './WaIcon.astro';
 import GraciasModal from './GraciasModal.astro';
+import { idiomaDe } from '../i18n/rutas';
+import { enlaceLegal } from '../i18n/contenido';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const f = t.formulario;
+const site = datosSite(idioma);
 const wa = buildWaLink(site.whatsapp.numero, site.whatsapp.mensajeGeneral);
+const privacidad = await enlaceLegal('privacidad', idioma);
 ---
 <section id="contacto" class="section contacto" aria-labelledby="contacto-titulo">
   <div class="wrap contacto__grid">
     <div class="contacto__cta">
-      <p class="kicker">Contacto</p>
-      <h2 id="contacto-titulo" class="section__title">¿Empezamos?</h2>
-      <p class="section__lead">La forma más rápida es WhatsApp. Si lo prefieres, déjame tus datos y te escribo yo.</p>
-      <a class="btn btn--primary btn--lg" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen="contacto"><WaIcon /> Escríbeme por WhatsApp</a>
-      <p class="contacto__ig">También en Instagram: <a href={site.instagram.url} target="_blank" rel="noopener">{site.instagram.usuario}</a></p>
+      <p class="kicker">{t.contacto.kicker}</p>
+      <h2 id="contacto-titulo" class="section__title">{t.contacto.titulo}</h2>
+      <p class="section__lead">{t.contacto.lead}</p>
+      <a class="btn btn--primary btn--lg" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-origen="contacto"><WaIcon /> {t.contacto.whatsapp}</a>
+      <p class="contacto__ig">{t.contacto.instagram} <a href={site.instagram.url} target="_blank" rel="noopener">{site.instagram.usuario}</a></p>
     </div>
 
-    <!-- Netlify Forms: Netlify detecta este formulario al desplegar (data-netlify) y envía los mensajes por email. -->
+    <!-- Netlify Forms: Netlify detecta este formulario al desplegar (data-netlify) y envía los mensajes por email.
+         El nombre del formulario y de los campos es el mismo en los dos idiomas. -->
     <form class="form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="empresa" data-form-contacto>
       <input type="hidden" name="form-name" value="contacto" />
-      <p class="hp" aria-hidden="true"><label>No rellenar: <input name="empresa" tabindex="-1" autocomplete="off" /></label></p>
+      <input type="hidden" name="idioma" value={idioma} />
+      <p class="hp" aria-hidden="true"><label>{f.noRellenar} <input name="empresa" tabindex="-1" autocomplete="off" /></label></p>
       <div class="form__row">
-        <label for="f-nombre">Nombre</label>
+        <label for="f-nombre">{f.nombre}</label>
         <input id="f-nombre" name="nombre" autocomplete="given-name" required />
       </div>
       <div class="form__row">
-        <label for="f-contacto">Email o teléfono</label>
+        <label for="f-contacto">{f.contacto}</label>
         <input id="f-contacto" name="contacto" autocomplete="email" required data-valida="email-telefono" />
       </div>
       <div class="form__row">
-        <label for="f-plan">Plan que te interesa</label>
+        <label for="f-plan">{f.plan}</label>
         <select id="f-plan" name="plan">
-          <option>Aún no lo sé</option>
-          <option>Básico</option>
-          <option>Premium</option>
-          <option>Recursos digitales</option>
-          <option>Move Space</option>
+          {f.planOpciones.map((o) => <option>{o}</option>)}
         </select>
       </div>
       <div class="form__row">
-        <label for="f-msg">Mensaje <span class="form__opt">(opcional)</span></label>
+        <label for="f-msg">{f.mensaje} <span class="form__opt">{f.opcional}</span></label>
         <textarea id="f-msg" name="mensaje" rows="4" aria-describedby="f-msg-ayuda"></textarea>
-        <p id="f-msg-ayuda" class="form__ayuda">Por favor, no incluyas datos de salud: los hablaremos en la valoración inicial.</p>
+        <p id="f-msg-ayuda" class="form__ayuda">{f.ayudaMensaje}</p>
       </div>
       <label class="form__check">
         <input type="checkbox" name="privacidad" required />
-        <span>He leído y acepto la <a href="/legal/privacidad/">política de privacidad</a>.</span>
+        <span>{f.acepto} <a href={privacidad}>{f.privacidad}</a>.</span>
       </label>
-      <button class="btn btn--primary btn--block" type="submit">Enviar solicitud</button>
+      <button class="btn btn--primary btn--block" type="submit">{f.enviar}</button>
       <p class="form__estado" data-form-estado role="status"></p>
     </form>
   </div>

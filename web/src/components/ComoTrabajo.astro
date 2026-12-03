@@ -1,13 +1,19 @@
 ---
-import site from '../data/site.json';
 import Foto from './Foto.astro';
+import { idiomaDe } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
 ---
 <section id="como-trabajo" class="section pasos" aria-labelledby="pasos-titulo">
   <div class="wrap">
     <header class="section__head">
-      <p class="kicker">Cómo trabajo</p>
-      <h2 id="pasos-titulo" class="section__title">Del primer mensaje a tus revisiones</h2>
-      <p class="section__lead">Como en un entrenamiento: poco a poco y sin saltarse series. Tus menús, recetas y lista de la compra viven en Stenfit; el día a día lo hablamos por WhatsApp.</p>
+      <p class="kicker">{t.comoTrabajo.kicker}</p>
+      <h2 id="pasos-titulo" class="section__title">{t.comoTrabajo.titulo}</h2>
+      <p class="section__lead">{t.comoTrabajo.lead}</p>
     </header>
     <div class="pasos__grid">
       <ol class="momentos">
@@ -28,7 +34,7 @@ import Foto from './Foto.astro';
           </li>
         ))}
       </ol>
-      <Foto etiqueta="Captura de Stenfit: menú semanal" class="pasos__app" />
+      <Foto etiqueta={t.comoTrabajo.foto} class="pasos__app" />
     </div>
   </div>
 </section>

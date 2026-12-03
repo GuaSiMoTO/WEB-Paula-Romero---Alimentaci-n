@@ -31,3 +31,4 @@ export function esEmailOTelefono(valor: string): boolean {
 }
 
 export const MENSAJE_EMAIL_O_TELEFONO = 'Escribe un email (nombre@ejemplo.com) o un teléfono (612 345 678).';
+export const MENSAJE_EMAIL_O_TELEFONO_EN = 'Enter an email (name@example.com) or a phone number (+44 7700 900123).';

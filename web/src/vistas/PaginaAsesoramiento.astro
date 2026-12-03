@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ComoTrabajo from '../components/ComoTrabajo.astro';
+import Planes from '../components/Planes.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Star from '../components/Star.astro';
+import { idiomaDe, ruta } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const p = t.paginas.asesoramiento;
+const site = datosSite(idioma);
+---
+<BaseLayout title={p.titulo} description={p.descripcion}>
+  <PageHeader kicker={p.kicker} titulo={p.cabecera} lead={p.lead}>
+    <div class="page-header__ctas">
+      <a class="btn btn--primary" href={ruta('plan', idioma)}>{t.ctaFinal.plan}</a>
+      <a class="btn btn--ghost" href="#planes">{p.verPrecios}</a>
+    </div>
+  </PageHeader>
+
+  <section class="section adaptacion" aria-labelledby="adaptacion-titulo">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="kicker">{p.adaptacionKicker}</p>
+        <h2 id="adaptacion-titulo" class="section__title">{p.adaptacion}</h2>
+      </header>
+      <ul class="adaptacion__grid">
+        {site.adaptacion.map((a) => (
+          <li class="adaptacion__item">
+            <Star class="adaptacion__star" />
+            <h3 class="adaptacion__title">{a.titulo}</h3>
+            <p>{a.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ComoTrabajo />
+
+  <section class="section herramientas" aria-labelledby="herramientas-titulo">
+    <div class="wrap herramientas__grid">
+      <header class="section__head">
+        <p class="kicker">{p.herramientasKicker}</p>
+        <h2 id="herramientas-titulo" class="section__title">{p.herramientas}</h2>
+      </header>
+      <ul class="herramientas__list">
+        {site.herramientas.map((h) => (
+          <li class="herramienta">
+            <h3 class="herramienta__title">{h.titulo}</h3>
+            <p>{h.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Planes />
+  <Faq />
+  <CtaFinal origen="cta_asesoramiento" />
+</BaseLayout>

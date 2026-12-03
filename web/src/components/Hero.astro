@@ -1,31 +1,36 @@
 ---
-import site from '../data/site.json';
 import Foto from './Foto.astro';
 import Star from './Star.astro';
+import { idiomaDe, ruta } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
 
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
 const [linea1, linea2] = site.eslogan;
 ---
 <section id="inicio" class="hero" aria-labelledby="hero-titulo">
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="kicker">Asesoramiento nutricional online</p>
+      <p class="kicker">{t.hero.kicker}</p>
       <h1 id="hero-titulo" class="hero__title">
         <span class="hero__l1">{linea1}</span>
         <span class="hero__l2">{linea2}</span>
       </h1>
       <p class="hero__lead">{site.heroTexto}</p>
       <div class="hero__ctas">
-        <a class="btn btn--primary" href="/encuentra-tu-plan/" data-track="cta_hero">{site.ctaPrincipal}</a>
-        <a class="btn btn--ghost" href="/asesoramiento/#planes">Ver planes y precios</a>
+        <a class="btn btn--primary" href={ruta('plan', idioma)} data-track="cta_hero">{site.ctaPrincipal}</a>
+        <a class="btn btn--ghost" href={`${ruta('asesoramiento', idioma)}#planes`}>{t.hero.verPlanes}</a>
       </div>
     </div>
 
     <div class="hero__media bento">
-      <Foto etiqueta="Paula en el borde de la piscina" class="bento__a" />
-      <ul class="sr-only" aria-label="Pilares"><li>100 % online</li><li>A tu ritmo</li></ul>
-      <div class="bento__tile bento__tile--sage bento__s" aria-hidden="true"><strong>100 %</strong><span class="bento__label">online</span></div>
-      <Foto etiqueta="Paula en su cocina" class="bento__b" />
-      <div class="bento__tile bento__tile--ink bento__r" aria-hidden="true"><Star class="bento__star" /><span class="bento__label">A tu ritmo</span></div>
+      <Foto etiqueta={t.hero.fotoPiscina} class="bento__a" />
+      <ul class="sr-only" aria-label={t.hero.pilares}><li>{t.hero.cien} {t.hero.online}</li><li>{t.hero.aTuRitmo}</li></ul>
+      <div class="bento__tile bento__tile--sage bento__s" aria-hidden="true"><strong>{t.hero.cien}</strong><span class="bento__label">{t.hero.online}</span></div>
+      <Foto etiqueta={t.hero.fotoCocina} class="bento__b" />
+      <div class="bento__tile bento__tile--ink bento__r" aria-hidden="true"><Star class="bento__star" /><span class="bento__label">{t.hero.aTuRitmo}</span></div>
     </div>
   </div>
 </section>

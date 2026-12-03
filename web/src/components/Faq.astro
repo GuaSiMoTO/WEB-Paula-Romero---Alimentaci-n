@@ -1,21 +1,27 @@
 ---
-import faq from '../data/faq.json';
+import { idiomaDe, ruta } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+import { datosFaq } from '../i18n/datos';
 
 interface Props { limite?: number }
 const { limite } = Astro.props;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const faq = datosFaq(idioma);
 const lista = limite ? faq.slice(0, limite) : faq;
 // Los datos estructurados FAQPage solo en la página con todas las preguntas.
 const schema = !limite && {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  inLanguage: idioma,
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
 <section id="faq" class="section faq" aria-labelledby="faq-titulo">
   <div class="wrap faq__grid">
     <header class="section__head">
-      <h2 id="faq-titulo" class="section__title">Lo que más me preguntan</h2>
-      <p class="section__lead">¿No encuentras tu respuesta? <a href="/contacto/">Escríbeme</a> y lo hablamos.</p>
+      <h2 id="faq-titulo" class="section__title">{t.faq.titulo}</h2>
+      <p class="section__lead">{t.faq.lead} <a href={ruta('contacto', idioma)}>{t.faq.escribeme}</a> {t.faq.leadFin}</p>
     </header>
     <div class="faq__list">
       {lista.map((f) => (
@@ -24,7 +30,7 @@ const schema = !limite && {
           <p>{f.a}</p>
         </details>
       ))}
-      {limite && limite < faq.length && <p class="faq__mas"><a class="link-arrow" href="/asesoramiento/#faq">Ver todas las preguntas</a></p>}
+      {limite && limite < faq.length && <p class="faq__mas"><a class="link-arrow" href={`${ruta('asesoramiento', idioma)}#faq`}>{t.faq.verTodas}</a></p>}
     </div>
   </div>
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

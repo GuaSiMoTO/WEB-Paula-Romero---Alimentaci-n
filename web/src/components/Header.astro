@@ -1,25 +1,39 @@
 ---
-import site from '../data/site.json';
-const ruta = Astro.url.pathname;
-const activa = (href: string) => ruta === href || ruta.startsWith(href);
+import { idiomaDe, ruta, type Idioma } from '../i18n/rutas';
+import SelectorIdioma from './SelectorIdioma.astro';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
+
+interface Props {
+  /** Esta página en cada idioma; sin traducción, el selector lleva a la portada del otro idioma. */
+  alternativas?: Partial<Record<Idioma, string>>;
+}
+const { alternativas } = Astro.props;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
+const pathname = Astro.url.pathname;
+const activa = (href: string) => pathname === href || pathname.startsWith(href);
 ---
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="/" aria-label="Paula Romero Alimentación, inicio">
+    <a class="brand" href={ruta('inicio', idioma)} aria-label={t.cabecera.inicio}>
       <img src="/brand/monograma.png" alt="" width="400" height="400" />
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
-      <span class="menu-toggle__bars" aria-hidden="true"></span>
-      <span class="sr-only">Menú</span>
-    </button>
-    <nav id="menu-principal" class="site-nav" aria-label="Principal">
+    <nav id="menu-principal" class="site-nav" aria-label={t.cabecera.principal}>
       <ul>
         {site.nav.map((item) => (
           <li><a href={item.href} aria-current={activa(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
-      <a class="btn btn--primary btn--sm" href="/encuentra-tu-plan/" data-track="cta_header">{site.ctaPrincipal}</a>
+      <!-- En móvil queda justo debajo del último enlace del menú; en escritorio, al final de la barra (orden por CSS). -->
+      <SelectorIdioma alternativas={alternativas} />
+      <a class="btn btn--primary btn--sm" href={ruta('plan', idioma)} data-track="cta_header">{site.ctaPrincipal}</a>
     </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">{t.cabecera.menu}</span>
+    </button>
   </div>
 </header>
 
@@ -32,7 +46,8 @@ const activa = (href: string) => ruta === href || ruta.startsWith(href);
       nav.classList.toggle('is-open', open);
     };
     toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
-    nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    // El interruptor de idioma no cierra el menú: se ve deslizarse antes de cambiar de página.
+    nav.addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest('a'); if (a && !a.classList.contains('idioma')) set(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   }
 </script>

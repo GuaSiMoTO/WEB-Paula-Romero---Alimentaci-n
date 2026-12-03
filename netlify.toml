@@ -30,3 +30,10 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Página 404 en inglés para las direcciones bajo /en/ que no existen
+# (sin «force», solo se aplica cuando no hay un archivo en esa ruta).
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404/index.html"
+  status = 404

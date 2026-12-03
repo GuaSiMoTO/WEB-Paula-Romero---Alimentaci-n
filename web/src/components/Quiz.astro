@@ -1,68 +1,39 @@
 ---
 import Star from './Star.astro';
+import { idiomaDe, ruta } from '../i18n/rutas';
+import { rellenar, textos } from '../i18n/ui';
+import { datosPlanes, datosSite } from '../i18n/datos';
 
-const pasos = [
-  {
-    name: 'objetivo',
-    legend: '¿Qué te gustaría conseguir?',
-    ayuda: 'Elige lo que más se acerque a ti.',
-    opciones: [
-      ['habitos', 'Mejorar mis hábitos'],
-      ['organizar', 'Organizar mi alimentación'],
-      ['composicion', 'Trabajar mi composición corporal'],
-      ['entrenamiento', 'Adaptar mi alimentación a mi entrenamiento'],
-    ],
-  },
-  {
-    name: 'revisiones',
-    legend: '¿Cada cuánto te gustaría revisar tu progreso?',
-    ayuda: 'En cada revisión vemos tu evolución y ajusto tu plan.',
-    opciones: [
-      ['1', 'Una vez al mes'],
-      ['2', 'Dos veces al mes'],
-      ['nose', 'No lo sé todavía'],
-    ],
-  },
-  {
-    name: 'grupo',
-    legend: '¿Te gustaría formar parte de un grupo exclusivo de WhatsApp?',
-    ayuda: 'Un espacio de comunidad con otras personas del plan Premium.',
-    opciones: [
-      ['si', 'Sí, me motiva la comunidad'],
-      ['no', 'No, prefiero algo individual'],
-      ['igual', 'Me da igual'],
-    ],
-  },
-  {
-    name: 'acompanamiento',
-    legend: '¿Cómo prefieres que te acompañe?',
-    ayuda: 'No hay respuesta correcta: elige lo que mejor encaje contigo.',
-    opciones: [
-      ['autonomia', 'Me organizo bien con una guía clara'],
-      ['cercano', 'Me ayuda tener a alguien muy pendiente'],
-      ['nose', 'No lo tengo claro'],
-    ],
-  },
-] as const;
-const total = pasos.length;
 interface Props { principal?: boolean }
-const Titulo = Astro.props.principal ? "h1" : "h2";
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const q = t.quiz;
+const total = q.pasos.length;
+const Titulo = Astro.props.principal ? 'h1' : 'h2';
+// Lo que necesita el script del navegador para pintar el resultado en el idioma de la página.
+const { pasos: _pasos, ...textosResultado } = q;
+const config = {
+  idioma,
+  numero: datosSite(idioma).whatsapp.numero,
+  planes: datosPlanes(idioma),
+  t: { ...textosResultado, porMes: t.planes.porMes },
+};
 ---
 <section id="encuentra-tu-plan" class="section quiz-section" aria-labelledby="quiz-titulo">
   <div class="wrap quiz-section__grid">
     <header class="section__head quiz-section__head">
-      <p class="kicker">Encuentra tu plan</p>
-      <Titulo id="quiz-titulo" class="section__title">¿Qué plan encaja contigo?</Titulo>
-      <p class="section__lead">Cuatro preguntas, menos de un minuto. No te pido datos personales ni de salud, y tus respuestas no se guardan.</p>
+      <p class="kicker">{q.kicker}</p>
+      <Titulo id="quiz-titulo" class="section__title">{q.titulo}</Titulo>
+      <p class="section__lead">{q.lead}</p>
       <Star class="quiz-section__star" trazo />
     </header>
 
-    <div class="quiz" data-quiz>
+    <div class="quiz" data-quiz data-config={JSON.stringify(config)}>
       <div class="quiz__progress" aria-hidden="true"><span class="quiz__bar"></span></div>
-      <p class="quiz__count" data-count aria-live="polite">Pregunta 1 de {total}</p>
+      <p class="quiz__count" data-count aria-live="polite">{rellenar(q.pregunta, { n: 1, total })}</p>
 
       <form class="quiz__form" data-form novalidate>
-        {pasos.map((p, i) => (
+        {q.pasos.map((p, i) => (
           <fieldset class="quiz__step" data-step={i} hidden={i !== 0}>
             <legend class="quiz__legend">{p.legend}</legend>
             <p class="quiz__ayuda" id={`ayuda-${p.name}`}>{p.ayuda}</p>
@@ -76,26 +47,26 @@ const Titulo = Astro.props.principal ? "h1" : "h2";
             </div>
           </fieldset>
         ))}
-        <p class="quiz__error" data-error role="alert" hidden>Elige una opción para continuar.</p>
+        <p class="quiz__error" data-error role="alert" hidden>{q.error}</p>
         <div class="quiz__nav">
-          <button type="button" class="btn btn--ghost" data-back hidden>Atrás</button>
-          <button type="submit" class="btn btn--primary" data-next>Siguiente</button>
+          <button type="button" class="btn btn--ghost" data-back hidden>{q.atras}</button>
+          <button type="submit" class="btn btn--primary" data-next>{q.siguiente}</button>
         </div>
       </form>
 
       <div class="quiz__result" data-result hidden tabindex="-1" aria-labelledby="quiz-res-titulo">
-        <p class="kicker" data-res-kicker>Tu plan recomendado</p>
+        <p class="kicker" data-res-kicker>{q.recomendado}</p>
         <h3 id="quiz-res-titulo" class="quiz__res-title" data-res-title></h3>
         <p class="precio" data-res-precio></p>
-        <p class="quiz__res-sub">Por qué te lo recomiendo:</p>
+        <p class="quiz__res-sub">{q.porque}</p>
         <ul class="quiz__motivos" data-res-motivos></ul>
         <ul class="quiz__incluye" data-res-incluye></ul>
         <div class="quiz__res-ctas">
-          <a class="btn btn--primary" data-res-wa href="#" target="_blank" rel="noopener">Solicitar plaza por WhatsApp</a>
-          <a class="btn btn--ghost" href="/asesoramiento/#planes">Ver comparativa</a>
+          <a class="btn btn--primary" data-res-wa href="#" target="_blank" rel="noopener">{q.solicitar}</a>
+          <a class="btn btn--ghost" href={`${ruta('asesoramiento', idioma)}#planes`}>{q.comparativa}</a>
         </div>
-        <button type="button" class="quiz__restart" data-restart>Repetir el test</button>
-        <p class="quiz__aviso">Esta recomendación solo orienta sobre el formato de seguimiento. No es un diagnóstico ni una valoración de salud.</p>
+        <button type="button" class="quiz__restart" data-restart>{q.repetir}</button>
+        <p class="quiz__aviso">{q.aviso}</p>
       </div>
     </div>
   </div>
@@ -105,11 +76,20 @@ const Titulo = Astro.props.principal ? "h1" : "h2";
   import { recomendar, mensajeWhatsApp, type Respuestas, type Objetivo } from '../lib/recommend';
   import { buildWaLink } from '../lib/whatsapp';
   import { track } from '../lib/track';
-  import data from '../data/planes.json';
-  import site from '../data/site.json';
+  import { euros, rellenar } from '../i18n/formato';
+  import type { Idioma } from '../i18n/rutas';
+  import type { Planes } from '../i18n/datos';
+
+  interface Config {
+    idioma: Idioma;
+    numero: string;
+    planes: Planes;
+    t: Record<string, string>;
+  }
 
   const root = document.querySelector<HTMLElement>('[data-quiz]');
   if (root) {
+    const { idioma, numero, planes: data, t } = JSON.parse(root.dataset.config ?? '{}') as Config;
     const form = root.querySelector<HTMLFormElement>('[data-form]')!;
     const steps = [...root.querySelectorAll<HTMLFieldSetElement>('.quiz__step')];
     const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
@@ -128,8 +108,8 @@ const Titulo = Astro.props.principal ? "h1" : "h2";
       actual = i;
       steps.forEach((s, j) => (s.hidden = j !== i));
       back.hidden = i === 0;
-      next.textContent = i === total - 1 ? 'Ver mi plan' : 'Siguiente';
-      count.textContent = `Pregunta ${i + 1} de ${total}`;
+      next.textContent = i === total - 1 ? t.verPlan : t.siguiente;
+      count.textContent = rellenar(t.pregunta, { n: i + 1, total });
       root.style.setProperty('--progreso', String(i / total));
       error.hidden = true;
       steps[i].querySelector<HTMLElement>('legend')?.setAttribute('tabindex', '-1');
@@ -147,15 +127,15 @@ const Titulo = Astro.props.principal ? "h1" : "h2";
 
     const pintarResultado = () => {
       const r = respuestas();
-      const res = recomendar(r);
+      const res = recomendar(r, idioma);
       const $ = (sel: string) => result.querySelector<HTMLElement>(sel)!;
       const plan = data.planes.find((p) => p.id === res.plan);
 
-      $('[data-res-kicker]').textContent = plan ? 'Tu plan recomendado' : 'Hablemos';
-      $('[data-res-title]').textContent = plan ? `Plan ${plan.nombre}` : 'Los dos pueden encajar contigo';
+      $('[data-res-kicker]').textContent = plan ? t.recomendado : t.hablemos;
+      $('[data-res-title]').textContent = plan ? rellenar(t.planNombre, { nombre: plan.nombre }) : t.ambos;
       $('[data-res-precio]').innerHTML = plan
-        ? `<span class="precio__num">${plan.precio} €</span><span class="precio__per">/mes</span>`
-        : `<span class="precio__per">Básico ${data.planes[0].precio} €/mes · Premium ${data.planes[1].precio} €/mes</span>`;
+        ? `<span class="precio__num">${euros(plan.precio, idioma)}</span><span class="precio__per">${t.porMes}</span>`
+        : `<span class="precio__per">${data.planes.map((p) => `${p.nombre} ${euros(p.precio, idioma)}${t.porMes}`).join(' · ')}</span>`;
       $('[data-res-motivos]').innerHTML = res.motivos.map((m) => `<li>${m}</li>`).join('');
       $('[data-res-incluye]').innerHTML = plan
         ? data.prestaciones
@@ -167,13 +147,13 @@ const Titulo = Astro.props.principal ? "h1" : "h2";
             .join('')
         : '';
       const wa = $('[data-res-wa]') as HTMLAnchorElement;
-      wa.href = buildWaLink(site.whatsapp.numero, mensajeWhatsApp(res, r.objetivo as Objetivo | undefined));
-      wa.textContent = plan ? 'Solicitar plaza por WhatsApp' : 'Hablar con Paula por WhatsApp';
+      wa.href = buildWaLink(numero, mensajeWhatsApp(res, r.objetivo as Objetivo | undefined, idioma));
+      wa.textContent = plan ? t.solicitar : t.hablar;
       wa.dataset.track = 'whatsapp_click';
       wa.dataset.trackOrigen = `quiz_${res.plan}`;
 
       form.hidden = true;
-      count.textContent = 'Resultado';
+      count.textContent = t.resultado;
       root.style.setProperty('--progreso', '1');
       result.hidden = false;
       result.focus();

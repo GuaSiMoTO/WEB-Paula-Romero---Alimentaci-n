@@ -1,11 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Contacto from '../components/Contacto.astro';
-import Faq from '../components/Faq.astro';
+// Ruta fina: el contenido está en src/vistas/PaginaContacto.astro y sirve para los dos idiomas.
+import Vista from '../vistas/PaginaContacto.astro';
 ---
-<BaseLayout title="Contacto" description="Escribe a Paula por WhatsApp o déjale tus datos en el formulario para empezar tu asesoramiento nutricional online.">
-  <PageHeader kicker="Contacto" titulo="Hablemos" lead="Cuéntame qué quieres conseguir y te explico cómo puedo ayudarte." />
-  <Contacto />
-  <Faq limite={4} />
-</BaseLayout>
+<Vista />

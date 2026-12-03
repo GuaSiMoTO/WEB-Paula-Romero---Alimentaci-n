@@ -2,5 +2,9 @@
   "texto": "Adaptó el plan a mis entrenamientos y a lo que me gusta comer. Muy fácil de seguir.",
   "autor": "Testimonio de ejemplo",
   "autorizado": false,
-  "orden": 30
+  "orden": 30,
+  "en": {
+    "texto": "She adapted the plan to my training and to what I like to eat. Very easy to follow.",
+    "autor": "Sample testimonial"
+  }
 }

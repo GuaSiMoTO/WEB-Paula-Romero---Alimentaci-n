@@ -1,0 +1,29 @@
+{
+  "name": "studio-paula-romero",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Panel de edición (Sanity Studio) de la web de Paula Romero Alimentación",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "validar": "sanity schemas validate",
+    "migracion": "node migracion/exportar.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@sanity/locale-es-es": "^1.2.39",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.26.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.1"
+  }
+}

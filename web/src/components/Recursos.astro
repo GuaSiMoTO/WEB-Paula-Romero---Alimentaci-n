@@ -1,32 +1,39 @@
 ---
 import { getCollection } from 'astro:content';
-import site from '../data/site.json';
-import { buildWaLink, mensajes } from '../lib/whatsapp';
+import { buildWaLink, mensajesDe } from '../lib/whatsapp';
 import WaIcon from './WaIcon.astro';
 import Filtros from './Filtros.astro';
+import { idiomaDe } from '../i18n/rutas';
+import { euros, textos } from '../i18n/ui';
+import { datosSite, traducido } from '../i18n/datos';
 
-const recursos = (await getCollection('recursos', ({ data }) => data.publicado)).sort((a, b) => a.data.orden - b.data.orden);
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
+const recursos = (await getCollection('recursos', ({ data }) => data.publicado))
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .map((e) => ({ id: e.id, r: traducido(e.data, idioma) }));
 ---
-<Filtros grupo="recursos" etiqueta="Filtrar recursos" opciones={[['todos', 'Todos'], ['gratis', 'Gratis'], ['pago', 'De pago']]} />
+<Filtros grupo="recursos" etiqueta={t.recursos.filtrar} opciones={[['todos', t.recursos.todos], ['gratis', t.recursos.gratis], ['pago', t.recursos.pago]]} />
 
 <ul class="recursos__grid">
-  {recursos.map(({ id, data: r }) => (
+  {recursos.map(({ id, r }) => (
     <li class={`recurso recurso--${r.acceso}`} data-filtro-item="recursos" data-valor={r.acceso}>
-      <span class={`recurso__badge recurso__badge--${r.acceso}`}>{r.acceso === 'gratis' ? 'Gratis' : 'De pago'}</span>
+      <span class={`recurso__badge recurso__badge--${r.acceso}`}>{r.acceso === 'gratis' ? t.recursos.gratis : t.recursos.pago}</span>
       <h2 class="recurso__title">{r.titulo}</h2>
       <p class="recurso__desc">{r.descripcion}</p>
       <p class="recurso__meta">{r.formato}</p>
       {r.acceso === 'gratis' ? (
-        <a class="btn btn--ghost btn--block" href={r.archivo} download data-track="download" data-track-origen={id}>Descargar gratis</a>
+        <a class="btn btn--ghost btn--block" href={r.archivo} download data-track="download" data-track-origen={id}>{t.recursos.descargar}</a>
       ) : (
         <>
-          <p class="recurso__precio">{r.precio} €{r.precioEjemplo && <span class="recurso__ejemplo"> · precio de ejemplo</span>}</p>
-          <a class="btn btn--primary btn--block" href={buildWaLink(site.whatsapp.numero, mensajes.recurso(r.titulo))} target="_blank" rel="noopener" data-track="resource_request" data-track-origen={id}>
-            <WaIcon /> Solicitar por WhatsApp
+          <p class="recurso__precio">{euros(r.precio!, idioma)}{r.precioEjemplo && <span class="recurso__ejemplo"> · {t.recursos.precioEjemplo}</span>}</p>
+          <a class="btn btn--primary btn--block" href={buildWaLink(site.whatsapp.numero, mensajesDe(idioma).recurso(r.titulo))} target="_blank" rel="noopener" data-track="resource_request" data-track-origen={id}>
+            <WaIcon /> {t.recursos.solicitar}
           </a>
         </>
       )}
     </li>
   ))}
 </ul>
-<p class="recursos__nota">Sin tienda online ni pasarela de pago: la compra y la entrega se gestionan por WhatsApp.</p>
+<p class="recursos__nota">{t.recursos.nota}</p>

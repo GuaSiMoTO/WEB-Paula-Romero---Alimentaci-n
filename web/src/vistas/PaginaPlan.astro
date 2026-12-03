@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Quiz from '../components/Quiz.astro';
+import { idiomaDe } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+
+const p = textos(idiomaDe(Astro.currentLocale)).paginas.plan;
+---
+<BaseLayout title={p.titulo} description={p.descripcion}>
+  <Quiz principal />
+</BaseLayout>

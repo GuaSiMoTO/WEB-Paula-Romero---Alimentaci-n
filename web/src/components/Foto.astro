@@ -4,6 +4,9 @@
  * hasta que Paula entregue su material. Para cambiar un hueco por su foto basta
  * con añadir `src` (ruta en /public), `alt`, `ancho` y `alto`.
  */
+import { idiomaDe } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+
 interface Props {
   etiqueta: string;
   class?: string;
@@ -14,12 +17,13 @@ interface Props {
   alto?: number;
 }
 const { etiqueta, class: cls = '', forma = 'rect', src, alt, ancho, alto } = Astro.props;
+const t = textos(idiomaDe(Astro.currentLocale));
 ---
 {src ? (
   <img class={`foto foto--real foto--${forma} ${cls}`} src={src} alt={alt ?? etiqueta} width={ancho} height={alto} loading="lazy" decoding="async" />
 ) : (
-  <div class={`foto foto--${forma} ${cls}`} role="img" aria-label={`Espacio para fotografía: ${etiqueta}`}>
+  <div class={`foto foto--${forma} ${cls}`} role="img" aria-label={`${t.foto.espacio}: ${etiqueta}`}>
     <svg class="foto__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-    <span class="foto__cap" aria-hidden="true">Foto propia · {etiqueta}</span>
+    <span class="foto__cap" aria-hidden="true">{t.foto.propia} · {etiqueta}</span>
   </div>
 )}

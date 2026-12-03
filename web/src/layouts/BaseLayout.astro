@@ -3,10 +3,12 @@ import '@fontsource-variable/inter';
 import '../styles/base.css';
 import '../styles/paginas.css';
 import '../styles/tema.css';
-import site from '../data/site.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { alternativasFijas, idiomaDe, IDIOMAS, IDIOMA_POR_DEFECTO, type Idioma } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+import { datosSite } from '../i18n/datos';
 
 interface Props {
   /** Título de la página (sin la marca: se añade sola). Vacío en la portada. */
@@ -15,10 +17,24 @@ interface Props {
   /** Datos estructurados schema.org propios de la página. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   ogType?: 'website' | 'article';
+  /**
+   * Dirección de esta misma página en cada idioma. Las páginas fijas la obtienen solas
+   * (src/i18n/rutas.ts); recetas y textos legales la pasan porque su URL depende del contenido.
+   */
+  alternativas?: Partial<Record<Idioma, string>>;
 }
 
-const { title, description = site.descripcionSeo, jsonLd, ogType = 'website' } = Astro.props;
-const fullTitle = title ? `${title} · ${site.nombreCompleto}` : `${site.nombreCompleto} · Asesoramiento nutricional online`;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const site = datosSite(idioma);
+const {
+  title,
+  description = site.descripcionSeo,
+  jsonLd,
+  ogType = 'website',
+  alternativas = alternativasFijas(Astro.url.pathname),
+} = Astro.props;
+const fullTitle = title ? `${title} · ${site.nombreCompleto}` : `${site.nombreCompleto} · ${t.meta.tituloPortada}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/brand/logo-completo.jpg', Astro.site);
 
@@ -26,22 +42,25 @@ const ogImage = new URL('/brand/logo-completo.jpg', Astro.site);
 const indexar = import.meta.env.PUBLIC_INDEXAR === 'true';
 const umamiId = import.meta.env.PUBLIC_UMAMI_ID;
 const esquemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const alternos = IDIOMAS.filter((i) => alternativas?.[i]).map((i) => ({ idioma: i, href: new URL(alternativas![i]!, Astro.site) }));
 ---
 
 <!doctype html>
-<html lang="es" data-theme="ritmo">
+<html lang={idioma} data-theme="ritmo">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {indexar ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, nofollow" />}
+    {indexar && alternos.map((a) => <link rel="alternate" hreflang={a.idioma} href={a.href} />)}
+    {indexar && alternativas?.[IDIOMA_POR_DEFECTO] && <link rel="alternate" hreflang="x-default" href={new URL(alternativas[IDIOMA_POR_DEFECTO]!, Astro.site)} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={t.meta.ogLocale} />
     <meta name="theme-color" content="#1e0a02" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -50,13 +69,13 @@ const esquemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {umamiId && <script defer src="https://cloud.umami.is/script.js" data-website-id={umamiId} />}
   </head>
   <body>
-    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <a class="skip" href="#contenido">{t.meta.saltar}</a>
     {!indexar && (
       <div class="proto-bar" role="note">
-        <span>Versión de revisión · textos y fotos provisionales</span>
+        <span>{t.meta.revision}</span>
       </div>
     )}
-    <Header />
+    <Header alternativas={alternativas} />
     <main id="contenido">
       <slot />
     </main>

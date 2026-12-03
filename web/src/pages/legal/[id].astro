@@ -1,25 +1,14 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PaginaLegal from '../../vistas/PaginaLegal.astro';
+import { esDeIdioma } from '../../i18n/rutas';
+import { urlDe } from '../../i18n/contenido';
 
 export async function getStaticPaths() {
-  const paginas = await getCollection('legal');
-  return paginas.map((pagina) => ({ params: { id: pagina.id }, props: { pagina } }));
+  const paginas = await getCollection('legal', ({ id }) => esDeIdioma(id, 'es'));
+  return paginas.map((pagina) => ({ params: { id: urlDe(pagina) }, props: { pagina } }));
 }
 
 interface Props { pagina: CollectionEntry<'legal'> }
-const { pagina } = Astro.props;
-const { Content } = await render(pagina);
 ---
-<BaseLayout title={pagina.data.titulo} description={pagina.data.descripcion}>
-  <PageHeader kicker="Información legal" titulo={pagina.data.titulo} lead={pagina.data.descripcion} />
-  <section class="section legal">
-    <div class="wrap legal__body">
-      {!pagina.data.revisado && (
-        <p class="nota-pendiente">Borrador pendiente de revisión por un profesional. Los datos entre corchetes están por completar.</p>
-      )}
-      <Content />
-    </div>
-  </section>
-</BaseLayout>
+<PaginaLegal {...Astro.props} />

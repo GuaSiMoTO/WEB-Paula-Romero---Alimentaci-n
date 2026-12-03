@@ -4,12 +4,12 @@
  * Usa <dialog> nativo: retiene el foco dentro, se cierra con Esc y queda por encima de todo.
  * Se abre desde el script del formulario con `abrirGracias(id)`.
  */
+import { idiomaDe } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+
 interface Props { id: string; titulo?: string; texto?: string }
-const {
-  id,
-  titulo = '¡Gracias por escribirme!',
-  texto = 'He recibido tu solicitud. Te responderé lo antes posible por el medio que me has indicado.',
-} = Astro.props;
+const t = textos(idiomaDe(Astro.currentLocale));
+const { id, titulo = t.gracias.titulo, texto = t.gracias.texto } = Astro.props;
 ---
 <dialog id={id} class="gracias" aria-labelledby={`${id}-titulo`} aria-describedby={`${id}-texto`}>
   <div class="gracias__panel">
@@ -17,7 +17,7 @@ const {
     <h2 id={`${id}-titulo`} class="gracias__titulo">{titulo}</h2>
     <p id={`${id}-texto`} class="gracias__texto">{texto}</p>
     <form method="dialog">
-      <button class="btn btn--primary btn--block" type="submit" autofocus>Cerrar</button>
+      <button class="btn btn--primary btn--block" type="submit" autofocus>{t.gracias.cerrar}</button>
     </form>
   </div>
 </dialog>

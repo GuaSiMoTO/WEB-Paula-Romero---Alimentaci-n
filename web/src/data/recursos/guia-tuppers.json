@@ -4,5 +4,10 @@
   "formato": "PDF · 6 páginas",
   "acceso": "gratis",
   "archivo": "/recursos/ejemplo-recurso.pdf",
-  "orden": 20
+  "orden": 20,
+  "en": {
+    "titulo": "Guide to packing your lunchboxes",
+    "descripcion": "Ideas and combinations for taking balanced meals to work.",
+    "formato": "PDF · 6 pages"
+  }
 }

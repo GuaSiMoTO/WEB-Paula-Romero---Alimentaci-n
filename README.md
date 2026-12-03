@@ -32,6 +32,7 @@
 - [Arquitectura](#arquitectura)
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Modelo de datos](#modelo-de-datos)
+- [Idiomas (español e inglés)](#idiomas-español-e-inglés)
 - [Puesta en marcha](#puesta-en-marcha)
 - [Variables de entorno](#variables-de-entorno)
 - [Gestión del contenido](#gestión-del-contenido)
@@ -70,6 +71,7 @@ Paula Romero ofrece asesoramiento nutricional 100 % online, personalizado y con 
 | **Move Space** | Presentación, próximas ediciones, galería autorizada e inscripción por formulario o WhatsApp. |
 | **Formularios** | Contacto e inscripción con Netlify Forms, campo trampa antispam, casilla de privacidad y alternativa por WhatsApp si el envío falla. |
 | **Testimonios** | Solo se publican los marcados como autorizados. |
+| **Español e inglés** | Selector ES · EN en la cabecera que lleva a la misma página en el otro idioma. Direcciones traducidas bajo `/en/` y etiquetas `hreflang`. |
 | **Legal** | Aviso legal, privacidad, cookies y condiciones de contratación (borradores pendientes de revisión profesional). |
 
 ## Tecnologías y por qué
@@ -114,6 +116,7 @@ flowchart LR
 ├── assets/                   Logotipos originales entregados por la marca
 ├── data/                     Briefing y manual de identidad (paleta y tipografía)
 ├── prototipo-3-disenos/      Copia del prototipo con las tres propuestas de diseño
+├── studio/                   Panel de edición Sanity (esquemas y migración; ver studio/README.md)
 └── web/                      La web
     ├── public/
     │   ├── brand/            Logotipo completo y monograma transparente
@@ -121,11 +124,13 @@ flowchart LR
     │   └── recursos/         PDF de los recursos gratuitos
     ├── src/
     │   ├── content.config.ts Esquemas de las colecciones de contenido
-    │   ├── data/             Todo el contenido editable (ver Modelo de datos)
+    │   ├── data/             Todo el contenido editable (ver Modelo de datos); en/ = versión inglesa
+    │   ├── i18n/             Idiomas: textos de la interfaz, mapa de rutas y utilidades
     │   ├── components/       Componentes .astro (Hero, Planes, Quiz, Recursos…)
     │   ├── layouts/          BaseLayout: SEO, cabecera, pie y analítica
     │   ├── lib/              Lógica: asistente, WhatsApp, formularios, analítica
-    │   ├── pages/            Una ruta por archivo (recetas/[id], legal/[id]…)
+    │   ├── vistas/           El cuerpo de cada página, compartido por los dos idiomas
+    │   ├── pages/            Rutas finas: español en la raíz, inglés en pages/en/
     │   └── styles/           base.css (tokens) · paginas.css · tema.css
     └── tests/                Pruebas con Vitest
 ```
@@ -143,6 +148,8 @@ flowchart LR
 | `/move-space/` | Proyecto, ediciones, galería e inscripción |
 | `/contacto/` | Formulario, WhatsApp e Instagram |
 | `/legal/<id>/` | Textos legales |
+
+Cada página tiene su versión inglesa: `/en/`, `/en/about/`, `/en/coaching/`, `/en/find-your-plan/`, `/en/resources/`, `/en/recipes/`, `/en/move-space/`, `/en/contact/` y `/en/legal/<url>/`.
 
 ## Modelo de datos
 
@@ -214,6 +221,26 @@ El contenido vive en `web/src/data/`. Las colecciones se validan con los esquema
 | `planes.json` | Planes (nombre, precio, revisiones, grupo), prestaciones comparadas y condiciones comerciales |
 | `faq.json` | Preguntas frecuentes (`q`, `a`) |
 
+## Idiomas (español e inglés)
+
+El español es el idioma principal y no lleva prefijo; el inglés vive bajo `/en/` (i18n nativo de Astro, `prefixDefaultLocale: false`). Cada página existe una sola vez en `src/vistas/`; los archivos de `src/pages/` y `src/pages/en/` solo la cargan, y la vista elige textos y datos según `Astro.currentLocale`.
+
+| Qué | Dónde está la versión inglesa |
+| --- | --- |
+| Botones, títulos y textos fijos de la interfaz | `web/src/i18n/ui.ts` (diccionarios `es` y `en` con las mismas claves; una prueba lo comprueba) |
+| Direcciones de cada página en los dos idiomas | `web/src/i18n/rutas.ts` (`RUTAS`) |
+| `site.json`, `planes.json`, `faq.json` | `web/src/data/en/` (misma estructura; precios e identificadores iguales) |
+| Recursos, ediciones de Move Space y testimonios | Bloque `"en": { … }` dentro del mismo `.json` (solo los textos; fechas, precios y orden se comparten) |
+| Recetas y textos legales | Un `.md` con el **mismo nombre** en la subcarpeta `en/` y un campo `url` con la dirección inglesa (p. ej. `url: berry-overnight-oats`) |
+
+- **Selector ES · EN:** lleva a la página equivalente. Si una receta o un texto legal no tiene traducción, lleva a la portada del otro idioma.
+- **SEO:** `<html lang>`, `og:locale` y `hreflang` (`es`, `en`, `x-default`) en cada página cuando `PUBLIC_INDEXAR=true`. El sitemap incluye las dos versiones.
+- **Formularios:** el nombre del formulario y de los campos es el mismo en los dos idiomas (Netlify Forms los agrupa); un campo oculto `idioma` dice desde qué versión se escribió.
+- **Legal:** las versiones inglesas avisan de que, en caso de discrepancia, prevalece la española.
+- **404:** Netlify sirve `/en/404/` para las direcciones inexistentes bajo `/en/`.
+
+**Añadir un texto nuevo a la interfaz:** añadirlo en `es` y en `en` de `ui.ts` (si falta en uno, TypeScript y `npm test` avisan).
+
 ## Puesta en marcha
 
 **Requisitos:** Node.js 24 o superior y npm.
@@ -245,13 +272,14 @@ npm run dev            # http://localhost:4321
 | --- | --- |
 | Cambiar textos, eslogan o el número de WhatsApp | `web/src/data/site.json` |
 | Cambiar precios o condiciones | `web/src/data/planes.json` |
-| Añadir una receta | Copiar un archivo de `web/src/data/recetas/` y editarlo |
+| Añadir una receta | Copiar un archivo de `web/src/data/recetas/` y editarlo; su traducción va en `recetas/en/` con el mismo nombre |
+| Cambiar un texto en inglés | `web/src/data/en/*.json`, el bloque `"en"` del `.json` correspondiente o `web/src/i18n/ui.ts` (ver [Idiomas](#idiomas-español-e-inglés)) |
 | Añadir un recurso gratuito | Subir el PDF a `web/public/recursos/` y crear su `.json` con `"acceso": "gratis"` |
 | Añadir un recurso de pago | Crear su `.json` con `"acceso": "pago"` y `"precio"` |
 | Anunciar una edición de Move Space | Editar o crear un `.json` en `web/src/data/move-space/` |
 | Publicar un testimonio | Crear su `.json` con `"autorizado": true` (solo con autorización por escrito) |
 
-Cuando Sanity esté conectado, todo esto se hará desde su panel web.
+Cuando Sanity esté conectado, todo esto se hará desde su panel web. Los esquemas de `studio/` todavía no tienen campos en inglés: es el siguiente paso antes de migrar.
 
 ## Identidad visual
 
@@ -299,7 +327,7 @@ Las vistas previas de ramas y pull requests nunca se indexan.
 - [ ] **F2:** lanzamiento (dominio, Netlify, Search Console y formación a Paula)
 - [ ] **F3:** mejoras según datos (newsletter con Brevo, nuevos recursos)
 
-**Pendiente de Paula:** logotipo en SVG o PNG transparente, licencia web de Kanile, fotografías propias, número de WhatsApp profesional, biografía y credenciales, condiciones comerciales definitivas, precios de los recursos de pago, fechas de Move Space y revisión de los textos legales.
+**Pendiente de Paula:** revisión de la traducción al inglés, logotipo en SVG o PNG transparente, licencia web de Kanile, fotografías propias, número de WhatsApp profesional, biografía y credenciales, condiciones comerciales definitivas, precios de los recursos de pago, fechas de Move Space y revisión de los textos legales.
 
 ## Créditos y licencias
 

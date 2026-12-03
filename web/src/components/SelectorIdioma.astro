@@ -1,0 +1,53 @@
+---
+/**
+ * Interruptor de idioma: España (ES) · Reino Unido (EN).
+ * Es un solo enlace a esta página en el otro idioma. Al pulsarlo, la pastilla se desliza
+ * hasta la otra bandera (la no seleccionada queda oscurecida) y después se navega.
+ */
+import { IDIOMAS, idiomaDe, ruta, type Idioma } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+
+interface Props { alternativas?: Partial<Record<Idioma, string>> }
+const { alternativas } = Astro.props;
+const idioma = idiomaDe(Astro.currentLocale);
+const otro = IDIOMAS.find((i) => i !== idioma)!;
+const href = alternativas?.[otro] ?? ruta('inicio', otro);
+// El texto de la acción está escrito en el idioma de destino («Read this page in English»).
+const accion = textos(otro).idioma.cambiarA;
+---
+<a class="idioma" href={href} hreflang={otro} data-actual={idioma} data-track="cambio_idioma" data-track-origen={otro}>
+  <span class="sr-only" lang={otro}>{accion}</span>
+  <span class="idioma__pastilla" aria-hidden="true"></span>
+  <span class="idioma__bandera idioma__bandera--es" aria-hidden="true">
+    <svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <rect width="30" height="20" fill="#AA151B" />
+      <rect y="5" width="30" height="10" fill="#F1BF00" />
+    </svg>
+  </span>
+  <span class="idioma__bandera idioma__bandera--en" aria-hidden="true">
+    <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <clipPath id="uk-recorte"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+      <rect width="60" height="30" fill="#012169" />
+      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6" />
+      <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-recorte)" stroke="#C8102E" stroke-width="4" />
+      <path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10" />
+      <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
+    </svg>
+  </span>
+</a>
+
+<script>
+  // Deja ver el deslizamiento antes de cambiar de página (sin espera si se prefiere menos movimiento).
+  const sel = document.querySelector<HTMLAnchorElement>('a.idioma');
+  if (sel) {
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sel.addEventListener('click', (e) => {
+      if (reducido || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      sel.classList.add('is-cambiando');
+      window.setTimeout(() => window.location.assign(sel.href), 260);
+    });
+    // Al volver con «Atrás», la página puede salir de la caché con el interruptor ya movido.
+    window.addEventListener('pageshow', () => sel.classList.remove('is-cambiando'));
+  }
+</script>

@@ -1,16 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Foto from './Foto.astro';
+import { idiomaDe, rutaReceta } from '../i18n/rutas';
+import { urlDe } from '../i18n/contenido';
+import { textos } from '../i18n/ui';
 
 interface Props { receta: CollectionEntry<'recetas'>; nivel?: 'h2' | 'h3' }
 const { receta, nivel = 'h2' } = Astro.props;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
 const r = receta.data;
 const Titulo = nivel;
 ---
 <article class="receta-card" data-filtro-item="recetas" data-valor={r.tipo}>
-  <a class="receta-card__link" href={`/recetas/${receta.id}/`}>
+  <a class="receta-card__link" href={rutaReceta(urlDe(receta), idioma)}>
     <Foto etiqueta={r.titulo.toLowerCase()} class="receta__foto" />
-    <p class="receta__meta">{r.tipo} · {r.minutos} min</p>
+    <p class="receta__meta">{t.recetas.tipos[r.tipo]} · {r.minutos} min</p>
     <Titulo class="receta__title">{r.titulo}</Titulo>
     <p class="receta-card__desc">{r.descripcion}</p>
   </a>
