@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '../styles/base.css';
 import '../styles/paginas.css';
 import '../styles/tema.css';
+import '../styles/noche.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
@@ -62,6 +63,16 @@ const alternos = IDIOMAS.filter((i) => alternativas?.[i]).map((i) => ({ idioma: 
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={t.meta.ogLocale} />
     <meta name="theme-color" content="#1e0a02" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Modo día / noche antes de pintar (sin destello): la última elección guardada o, si no hay, la del sistema. -->
+    <script is:inline>
+      (function () {
+        var modo = null;
+        try { modo = localStorage.getItem('modo'); } catch (e) {}
+        if (modo !== 'dia' && modo !== 'noche') modo = matchMedia('(prefers-color-scheme: dark)').matches ? 'noche' : 'dia';
+        document.documentElement.dataset.modo = modo;
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href="/fonts/Kanile-Regular.ttf" as="font" type="font/ttf" crossorigin />

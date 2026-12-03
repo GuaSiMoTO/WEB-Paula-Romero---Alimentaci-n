@@ -1,6 +1,7 @@
 ---
 import { idiomaDe, ruta, type Idioma } from '../i18n/rutas';
 import SelectorIdioma from './SelectorIdioma.astro';
+import BotonModo from './BotonModo.astro';
 import { textos } from '../i18n/ui';
 import { datosSite } from '../i18n/datos';
 
@@ -18,7 +19,8 @@ const activa = (href: string) => pathname === href || pathname.startsWith(href);
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href={ruta('inicio', idioma)} aria-label={t.cabecera.inicio}>
-      <img src="/brand/monograma.png" alt="" width="400" height="400" />
+      <img class="solo-dia" src="/brand/monograma.png" alt="" width="400" height="400" />
+      <img class="solo-noche" src="/brand/monograma-claro.png" alt="" width="400" height="400" />
     </a>
     <nav id="menu-principal" class="site-nav" aria-label={t.cabecera.principal}>
       <ul>
@@ -26,8 +28,12 @@ const activa = (href: string) => pathname === href || pathname.startsWith(href);
           <li><a href={item.href} aria-current={activa(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
-      <!-- En móvil queda justo debajo del último enlace del menú; en escritorio, al final de la barra (orden por CSS). -->
-      <SelectorIdioma alternativas={alternativas} />
+      <!-- Ajustes (idioma y modo noche): en móvil, en una línea debajo del último enlace del menú;
+           en escritorio, al final de la barra (orden por CSS). -->
+      <div class="ajustes">
+        <SelectorIdioma alternativas={alternativas} />
+        <BotonModo />
+      </div>
       <a class="btn btn--primary btn--sm" href={ruta('plan', idioma)} data-track="cta_header">{site.ctaPrincipal}</a>
     </nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">

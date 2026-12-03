@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: 'Kanile'; src: url('assets/fonts/Kanile-Regular.ttf'); font-weight: 400; }
+    /* Sin fondo propio: la tinta sube por encima de la última calle. */
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #desenlace-fondo { position: absolute; inset: 0; background: #1E0A02; }
+    .desenlace-frase { position: absolute; left: 80px; font-family: 'Kanile'; font-size: 132px; line-height: 0.95; letter-spacing: -0.01em; color: #FFFDF8; }
+    .desenlace-frase .linea { display: block; white-space: nowrap; }
+    #desenlace-f1 { top: 360px; }
+    #desenlace-f2 { top: 740px; }
+    .w { display: inline-block; }
+    #desenlace-marca { position: relative; display: inline-block; isolation: isolate; }
+    #desenlace-barra { position: absolute; left: -0.1em; right: -0.1em; top: 0.02em; bottom: -0.06em; background: #C3D19D; transform-origin: 0 50%; z-index: -1; }
+  </style>
+
+  <div id="root" data-composition-id="desenlace" data-width="1080" data-height="1920">
+    <div id="desenlace-fondo"></div>
+    <h2 id="desenlace-f1" class="desenlace-frase">
+      <span class="linea"><span class="w">Sin</span> <span class="w">dietas</span></span>
+      <span class="linea"><span class="w">restrictivas</span></span>
+    </h2>
+    <h2 id="desenlace-f2" class="desenlace-frase">
+      <span class="linea"><span class="w">Transforma</span></span>
+      <span class="linea"><span class="w">tus</span> <span id="desenlace-marca" class="w"><span id="desenlace-barra"></span>hábitos</span></span>
+    </h2>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // La tinta sube sobre el golpe (16,885 s) y cubre la última calle.
+    tl.fromTo('#desenlace-fondo', { yPercent: 100 }, { yPercent: 0, duration: 0.33, ease: 'power3.out' }, 0);
+    // «Sin dietas restrictivas»: palabra a palabra, desenfoque a nítido, sin desplazamiento.
+    tl.fromTo('#desenlace-f1 .w', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out', stagger: 0.07 }, 0.18);
+    // Un compás después: «Transforma tus hábitos».
+    tl.fromTo('#desenlace-f2 .w', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out', stagger: 0.07 }, 1.875);
+    // Un bloque salvia barre por detrás de «hábitos», que pasa a tinta.
+    tl.fromTo('#desenlace-barra', { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power3.inOut' }, 2.35);
+    tl.fromTo('#desenlace-marca', { color: '#FFFDF8' }, { color: '#1E0A02', duration: 0.15, ease: 'none' }, 2.48);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['desenlace'] = tl;
+  </script>
+</template>

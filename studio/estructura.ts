@@ -1,4 +1,20 @@
-import type {StructureResolver} from 'sanity/structure'
+import type {StructureBuilder, StructureResolver} from 'sanity/structure'
+
+import {SUFIJO_EN} from './esquemas/idioma'
+
+/** Un documento único con su versión en español y en inglés. */
+const bilingue = (S: StructureBuilder, id: string, titulo: string) =>
+  S.listItem()
+    .title(titulo)
+    .id(id)
+    .child(
+      S.list()
+        .title(titulo)
+        .items([
+          S.listItem().singleton(id).title('Español'),
+          S.listItem().singleton(`${id}${SUFIJO_EN}`).title('English'),
+        ]),
+    )
 
 /** Menú lateral del panel, ordenado como lo usará Paula. */
 export const estructura: StructureResolver = (S) =>
@@ -10,8 +26,8 @@ export const estructura: StructureResolver = (S) =>
       S.documentTypeListItem('edicionMoveSpace').title('Ediciones de Move Space'),
       S.documentTypeListItem('testimonio').title('Testimonios'),
       S.divider(),
-      S.listItem().singleton('planes'),
-      S.listItem().singleton('preguntasFrecuentes'),
+      bilingue(S, 'planes', 'Planes y precios'),
+      bilingue(S, 'preguntasFrecuentes', 'Preguntas frecuentes'),
       S.divider(),
       S.listItem()
         .title('Páginas')
@@ -20,13 +36,13 @@ export const estructura: StructureResolver = (S) =>
           S.list()
             .title('Páginas')
             .items([
-              S.listItem().singleton('paginaInicio'),
-              S.listItem().singleton('paginaSobreMi'),
-              S.listItem().singleton('paginaAsesoramiento'),
-              S.listItem().singleton('paginaMoveSpace'),
+              bilingue(S, 'paginaInicio', 'Inicio'),
+              bilingue(S, 'paginaSobreMi', 'Sobre mí'),
+              bilingue(S, 'paginaAsesoramiento', 'Asesoramiento'),
+              bilingue(S, 'paginaMoveSpace', 'Move Space'),
             ]),
         ),
       S.documentTypeListItem('textoLegal').title('Textos legales'),
       S.divider(),
-      S.listItem().singleton('ajustes'),
+      bilingue(S, 'ajustes', 'Ajustes generales'),
     ])

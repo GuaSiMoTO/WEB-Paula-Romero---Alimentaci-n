@@ -1,0 +1,103 @@
+/* =========================================================
+   Modo noche (html[data-modo="noche"]), con la tinta de la marca.
+   Lo activa el script del <head> según el sistema o la elección
+   guardada, y el botón luna/sol de la cabecera (BotonModo.astro).
+   Se carga después de tema.css: a igual especificidad, gana esto.
+
+   Paleta de noche
+   - fondo        #1E0A02  tinta de la marca
+   - superficies  #2A1710  secciones y tarjetas alternas
+   - bloques      #382218  lo que de día es tinta (pilares, asistente, pie…)
+   - texto        #FFFDF8  blanco roto; texto suave al 74 %
+   - acento       #C3D19D  salvia: aquí sí es legible como texto (10:1)
+   ========================================================= */
+
+/* Botón luna / sol (también de día) */
+.modo { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.modo:hover { border-color: currentColor; color: var(--green); }
+.modo__icono { grid-area: 1 / 1; width: 1.25rem; height: 1.25rem; transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s ease; }
+.modo__icono--sol { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+html[data-modo="noche"] .modo__icono--luna { opacity: 0; transform: rotate(90deg) scale(0.5); }
+html[data-modo="noche"] .modo__icono--sol { opacity: 1; transform: none; }
+@media (min-width: 1120px) { .modo { width: 2.35rem; height: 2.35rem; } .modo__icono { width: 1.1rem; height: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .modo__icono { transition: none; } }
+
+/* Logos: versión oscura de día, clara de noche */
+.solo-noche { display: none; }
+html[data-modo="noche"] .solo-noche { display: block; }
+html[data-modo="noche"] .solo-dia { display: none; }
+
+/* Transición suave de colores, solo mientras se cambia de modo */
+html.modo-transicion,
+html.modo-transicion *,
+html.modo-transicion *::before,
+html.modo-transicion *::after { transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease !important; }
+
+html[data-modo="noche"] {
+  color-scheme: dark;
+  --bg: #1e0a02;
+  --surface: #2a1710;
+  --sage-light: #2f3322;        /* salvia muy oscurecido: chips y recuadros suaves */
+  --surface-alt: var(--sage-light);
+  --ink: #382218;               /* bloques que de día son tinta: un punto más claros que el fondo */
+  --text: var(--white);
+  --text-soft: rgb(255 253 248 / 0.74);
+  --ink-soft: rgb(255 253 248 / 0.74);
+  --line: rgb(255 253 248 / 0.16);
+  --green: var(--sage);         /* acento de texto, enlaces y foco */
+  --link: var(--sage);
+}
+
+/* Donde la tinta hacía de color de texto sobre el fondo, pasa a texto claro */
+html[data-modo="noche"] .btn { border-color: var(--text); }
+html[data-modo="noche"] .btn--ghost { color: var(--text); border-color: rgb(255 253 248 / 0.5); }
+html[data-modo="noche"] .btn--ghost:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+html[data-modo="noche"] .menu-toggle__bars,
+html[data-modo="noche"] .menu-toggle__bars::before,
+html[data-modo="noche"] .menu-toggle__bars::after { background: var(--text); }
+html[data-modo="noche"] .menu-toggle[aria-expanded="true"] .menu-toggle__bars { background: transparent; }
+html[data-modo="noche"] .quiz,
+html[data-modo="noche"] .bento__tile--line,
+html[data-modo="noche"] .bento__tile--soft { color: var(--text); }
+html[data-modo="noche"] .quiz__opt:hover { border-color: var(--text); }
+
+/* Botón principal: salvia con texto tinta (de noche, un bloque de tinta no destacaría) */
+html[data-modo="noche"] .btn--primary { background: var(--sage); color: var(--bg); border-color: var(--sage); }
+html[data-modo="noche"] .btn--primary:hover { background: var(--cream); color: var(--bg); border-color: var(--cream); }
+/* Sobre chips y recuadros salvia, el texto sigue siendo tinta real */
+html[data-modo="noche"] .bento__tile--sage,
+html[data-modo="noche"] .plan-card__badge,
+html[data-modo="noche"] .recurso__badge--gratis,
+html[data-modo="noche"] .paso__num,
+html[data-modo="noche"] .receta-detalle__pasos li::before,
+html[data-modo="noche"] .extra--move,
+html[data-modo="noche"] .extra--move .kicker,
+html[data-modo="noche"] .extra__fecha { color: var(--bg); }
+html[data-modo="noche"] .edicion__estado { color: var(--bg) !important; }
+html[data-modo="noche"] .extra--move .btn--light { background: var(--bg); color: var(--cream); border-color: var(--bg); }
+
+/* Filtros activos y formularios */
+html[data-modo="noche"] .filtro { color: var(--text); }
+html[data-modo="noche"] .filtro[aria-pressed="true"] { background: var(--sage); color: var(--bg); border-color: var(--sage); }
+html[data-modo="noche"] .form input:not([type="checkbox"]),
+html[data-modo="noche"] .form select,
+html[data-modo="noche"] .form textarea { color: var(--text); border-color: rgb(255 253 248 / 0.3); }
+html[data-modo="noche"] .quiz__error,
+html[data-modo="noche"] .form__estado.is-error { color: #f2a58a; }
+
+/* Marcadores de foto: degradado apagado, sin brillo blanco */
+html[data-modo="noche"] .foto {
+  color: rgb(255 253 248 / 0.7);
+  background:
+    radial-gradient(circle at 30% 25%, rgb(195 209 157 / 0.12), transparent 55%),
+    linear-gradient(135deg, var(--sage-light), var(--surface) 55%, #4a5a28);
+}
+
+/* Interruptor de idioma sobre fondo oscuro */
+html[data-modo="noche"] .idioma__pastilla { background: rgb(255 253 248 / 0.92); }
+html[data-modo="noche"] .idioma__bandera svg { box-shadow: 0 0 0 1px rgb(255 253 248 / 0.2); }
+
+/* Barra de revisión, pie y botón de WhatsApp: separados del fondo */
+html[data-modo="noche"] .site-footer { border-top: 1px solid var(--line); }
+html[data-modo="noche"] .wa-fab { background: var(--sage); color: var(--bg); border-color: transparent; }
+html[data-modo="noche"] .wa-fab .wa-icon { color: var(--bg); }

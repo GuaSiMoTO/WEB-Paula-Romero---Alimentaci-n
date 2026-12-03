@@ -1,0 +1,108 @@
+<template>
+  <style>
+    @font-face { font-family: 'Kanile'; src: url('assets/fonts/Kanile-Regular.ttf'); font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F5F1E6; }
+    #gancho-mundo { position: absolute; left: 0; top: 0; width: 1080px; height: 3840px; }
+
+    /* S1 · Paula tirándose al agua (la foto entra entera a lo ancho: 682 x 1024 → 1080 x 1621) */
+    #gancho-s1 { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #F5F1E6; }
+    #gancho-marco { position: absolute; left: 0; top: 0; width: 1080px; height: 1621px; overflow: hidden; }
+    #gancho-zoom { position: absolute; inset: 0; transform-origin: 40% 55%; will-change: transform; backface-visibility: hidden; }
+    #gancho-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #gancho-bloques { position: absolute; left: 72px; top: 262px; }
+    .gancho-linea { position: relative; display: block; width: fit-content; margin-bottom: 8px; padding: 14px 24px 6px; font-family: 'Kanile'; font-size: 96px; line-height: 1; letter-spacing: -0.01em; }
+    .gancho-linea--tinta { color: #FFFDF8; }
+    .gancho-linea--salvia { color: #1E0A02; }
+    .gancho-fondo { position: absolute; inset: 0; transform-origin: 0 50%; }
+    .gancho-linea--tinta .gancho-fondo { background: #1E0A02; }
+    .gancho-linea--salvia .gancho-fondo { background: #C3D19D; }
+    .gancho-texto { position: relative; display: block; white-space: nowrap; }
+    #gancho-hueco { height: 16px; }
+
+    /* Máscara por palabra */
+    .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0.05em 0.18em; margin: -0.12em -0.05em -0.18em; }
+    .w { display: inline-block; }
+
+    /* Corchera: flotadores salvia de 32 px cada 40 px, uno verde de cada 8 */
+    .corchera { width: 1080px; height: 32px;
+      background:
+        radial-gradient(circle 16px, #4A5A28 15px, transparent 16px) -20px 0 / 320px 32px repeat-x,
+        radial-gradient(circle 16px, #C3D19D 15px, transparent 16px) 0 0 / 40px 32px repeat-x; }
+    #gancho-corchera1 { position: absolute; left: 0; top: 1605px; }
+
+    /* S2 · la semana caótica que se apila sobre la corchera */
+    #gancho-s2 { position: absolute; left: 0; top: 1920px; width: 1080px; height: 1920px; background: #F5F1E6; overflow: hidden; }
+    #gancho-corchera2 { position: absolute; left: 0; top: 964px; }
+    .gancho-palabra { position: absolute; font-family: 'Kanile'; font-size: 128px; line-height: 0.95; letter-spacing: -0.01em; color: #1E0A02; transform-origin: 50% 100%; white-space: nowrap; }
+    #gancho-p1 { left: 140px; top: 840px; }
+    #gancho-p2 { left: 300px; top: 712px; }
+    #gancho-p3 { left: 90px; top: 584px; }
+    #gancho-p4 { left: 380px; top: 456px; }
+    #gancho-salvia { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #C3D19D; }
+  </style>
+
+  <div data-hf-id="hf-8tjl" id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-agnr" id="gancho-mundo">
+      <section data-hf-id="hf-hzh4" id="gancho-s1">
+        <div data-hf-id="hf-19ju" id="gancho-marco">
+          <div data-hf-id="hf-u591" id="gancho-zoom">
+            <img data-hf-id="hf-zfg9" id="gancho-foto" src="../paula - corriendo.png" alt="Paula tirándose a la piscina en una competición">
+          </div>
+        </div>
+        <div data-hf-studio-original-inline-translate="" style="translate: -54.533px 389.765px" data-hf-id="hf-jtm3" id="gancho-bloques">
+          <p data-hf-id="hf-9d7l" class="gancho-linea gancho-linea--tinta"><span data-hf-id="hf-j552" class="gancho-fondo"></span><span data-hf-id="hf-zn23" class="gancho-texto">¿Entrenas</span></p>
+          <p data-hf-id="hf-cb3p" class="gancho-linea gancho-linea--tinta"><span data-hf-id="hf-meoa" class="gancho-fondo"></span><span data-hf-id="hf-7tlr" class="gancho-texto">a tope…</span></p>
+          <div data-hf-id="hf-lf1g" id="gancho-hueco"></div>
+          <p data-hf-id="hf-wktm" class="gancho-linea gancho-linea--salvia gancho-b"><span data-hf-id="hf-mszb" class="gancho-fondo"></span><span data-hf-id="hf-6v6c" class="gancho-texto"><span data-hf-id="hf-prmv" class="m" data-layout-bleed="true"><span data-hf-id="hf-mizk" class="w" data-layout-bleed="true">…y</span></span> <span data-hf-id="hf-otl3" class="m" data-layout-bleed="true"><span data-hf-id="hf-ccgm" class="w" data-layout-bleed="true">comes</span></span></span></p>
+          <p data-hf-id="hf-yqsu" class="gancho-linea gancho-linea--salvia gancho-b"><span data-hf-id="hf-n7ac" class="gancho-fondo"></span><span data-hf-id="hf-2mb0" class="gancho-texto"><span data-hf-id="hf-ofa2" class="m" data-layout-bleed="true"><span data-hf-id="hf-fihv" class="w" data-layout-bleed="true">como</span></span> <span data-hf-id="hf-o0z1" class="m" data-layout-bleed="true"><span data-hf-id="hf-fyoo" class="w" data-layout-bleed="true">puedes?</span></span></span></p>
+        </div>
+        <div data-hf-id="hf-qii8" id="gancho-corchera1" class="corchera"></div>
+      </section>
+
+      <section data-hf-id="hf-qncz" id="gancho-s2">
+        <div data-hf-id="hf-ch9z" id="gancho-p4" class="gancho-palabra">Prisas</div>
+        <div data-hf-id="hf-ef47" id="gancho-p3" class="gancho-palabra">Tuppers</div>
+        <div data-hf-id="hf-lvd3" id="gancho-p2" class="gancho-palabra">Entrenos</div>
+        <div data-hf-id="hf-nb4h" id="gancho-p1" class="gancho-palabra">Turnos</div>
+        <div data-hf-id="hf-1dzv" id="gancho-corchera2" class="corchera"></div>
+        <div data-hf-id="hf-731s" id="gancho-salvia"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Pista A a 128 bpm: golpe k en 0,485 + k · 0,46875 s (compases en k = 3, 7, 11, 15…).
+    const golpe = (k) => Math.round((0.485 + k * 0.46875) * 30) / 30;
+    const tl = gsap.timeline({ paused: true });
+
+    // S1 · gancho. Fotograma 0: foto + «¿Entrenas a tope…» ya en pantalla (miniatura).
+    // Zoom en capa propia (force3D) y a velocidad constante para que no avance a saltos de píxel.
+    tl.fromTo('#gancho-zoom', { scale: 1, z: 0.01 }, { scale: 1.1, z: 0.01, duration: 3.7, ease: 'none', force3D: true }, 0);
+    tl.fromTo('#gancho-corchera1', { x: -1300 }, { x: 0, duration: 0.5, ease: 'power3.out' }, 0.25);
+    // «…y comes como puedes?» en el compás 2 (golpe 3): el fondo salvia barre y las palabras suben.
+    tl.fromTo('.gancho-b .gancho-fondo', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: 'power3.out', stagger: 0.07 }, golpe(3) - 0.1);
+    tl.fromTo('.gancho-b .w', { yPercent: 145 }, { yPercent: 0, duration: 0.32, ease: 'power3.out', stagger: 0.067 }, golpe(3));
+
+    // La cámara se tira al agua siguiendo la corchera (compás 3).
+    tl.to('#gancho-mundo', { keyframes: { "0%": { y: 0 }, "100%": { y: -1920 }, easeEach: "power2.inOut" , "1415.0275930380642%": {  }}, duration: 0.53, ease: "none" }, golpe(7) - 0.15);
+
+    // S2 · cuatro palabras caen y se apilan sobre la corchera, una cada 2 golpes.
+    const caidas = [
+      ['#gancho-p1', -3, golpe(8)],
+      ['#gancho-p2', 2.5, golpe(10)],
+      ['#gancho-p3', -2, golpe(12)],
+      ['#gancho-p4', 4, golpe(14)],
+    ];
+    for (const [sel, giro, llega] of caidas) {
+      tl.fromTo(sel, { y: -1100, rotation: giro }, { y: 0, rotation: giro, duration: 0.28, ease: 'power2.in' }, llega - 0.28);
+      tl.fromTo(sel, { scaleY: 0.86, scaleX: 1.06 }, { scaleY: 1, scaleX: 1, duration: 0.25, ease: 'back.out(2)' }, llega);
+      tl.fromTo('#gancho-corchera2', { y: 18 }, { y: 0, duration: 0.45, ease: 'elastic.out(1, 0.45)', immediateRender: false }, llega);
+    }
+
+    // El campo salvia sube y llega justo en la subida de la música (compás 4, golpe 15).
+    tl.fromTo('#gancho-salvia', { yPercent: 100 }, { yPercent: 0, duration: 0.45, ease: 'power3.inOut' }, golpe(15) - 0.45);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['gancho'] = tl;
+  </script>
+</template>

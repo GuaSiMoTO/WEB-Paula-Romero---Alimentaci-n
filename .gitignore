@@ -37,3 +37,17 @@ skills-lock.json
 trailer/assets/fotos/
 trailer/renders/
 trailer/snapshots/
+
+# Tráiler: cachés de HyperFrames (se regeneran; ~150 MB)
+trailer/.hyperframes/artifacts/
+trailer/.hyperframes/backup/
+trailer/.hyperframes/cache/
+trailer/.hyperframes/preview/
+trailer/.thumbnails/
+trailer/.waveform-cache/
+
+# Tráiler: fotos de Paula sueltas en la carpeta (privadas, como assets/fotos/)
+trailer/paula*
+
+# Tráiler: música y efectos del catálogo de HeyGen (licencia para usar en el vídeo, no para redistribuir)
+trailer/assets/audio/

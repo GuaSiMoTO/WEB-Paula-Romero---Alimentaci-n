@@ -33,21 +33,21 @@
 .filosofia__star, .adaptacion__star, .move-punto__star { width: 1.5rem; color: var(--green); margin-bottom: 1.25rem; }
 .filosofia__title, .adaptacion__title, .move-punto__title { font-size: 1.45rem; margin-bottom: 0.5rem; }
 .filosofia__item p, .adaptacion__item p, .move-punto p { color: var(--text-soft); font-size: 0.97rem; }
-.filosofia { background: var(--cream); }
+.filosofia { background: var(--surface); }
 .filosofia__item { background: var(--bg); border: 0; }
 
 /* Formación y galerías */
 .credenciales__grid { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 900px) { .credenciales__grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 .credenciales__lista { display: grid; gap: 0.75rem; }
-.credenciales__lista li { padding: 1rem 1.25rem; border-left: 2px solid var(--sage); background: var(--cream); border-radius: 0 var(--radius) var(--radius) 0; }
+.credenciales__lista li { padding: 1rem 1.25rem; border-left: 2px solid var(--sage); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
 .galeria { display: grid; gap: 0.75rem; }
 .galeria .foto { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); }
 @media (min-width: 560px) { .galeria--2 { grid-template-columns: 1fr 1fr; } .galeria--3 { grid-template-columns: repeat(3, 1fr); } }
 .sobre__mas { margin-top: 1.75rem; }
 
 /* Stenfit y WhatsApp */
-.herramientas { background: var(--cream); }
+.herramientas { background: var(--surface); }
 .herramientas__grid { display: grid; gap: 2rem; align-items: start; }
 @media (min-width: 900px) { .herramientas__grid { grid-template-columns: 1fr 1.2fr; gap: 4rem; } }
 .herramientas__list { display: grid; gap: 0.75rem; }
@@ -82,7 +82,7 @@
 .receta-detalle__pasos { counter-reset: paso; display: grid; gap: 1rem; }
 .receta-detalle__pasos li { counter-increment: paso; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; }
 .receta-detalle__pasos li::before { content: counter(paso, decimal-leading-zero); font-family: var(--font-display); color: var(--ink); background: var(--sage); border-radius: 0.5rem; height: fit-content; text-align: center; padding: 0.2rem 0; }
-.receta-detalle__consejo { margin-top: 2.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius-lg); background: var(--cream); }
+.receta-detalle__consejo { margin-top: 2.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius-lg); background: var(--surface); }
 .receta-detalle__consejo::before { content: "Consejo"; display: block; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; color: var(--green); margin-bottom: 0.4rem; }
 .receta-detalle__acciones { margin-top: 2rem; }
 .receta-otras { border-top: 1px solid var(--line); }
@@ -97,7 +97,7 @@
 .edicion .btn.btn--primary { background: var(--sage); color: var(--ink); border-color: var(--sage); margin-top: 0.5rem; }
 .edicion .btn.btn--primary:hover { background: var(--cream); border-color: var(--cream); }
 .edicion :focus-visible { outline-color: var(--sage); }
-.galeria-section { background: var(--cream); }
+.galeria-section { background: var(--surface); }
 
 /* Legal */
 .legal__body { max-width: 46rem; }

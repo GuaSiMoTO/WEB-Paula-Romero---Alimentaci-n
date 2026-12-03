@@ -165,12 +165,14 @@ main :is(p, li) > a:not([class]):hover, main .link-arrow:hover { background-size
 .idioma[data-actual="en"].is-cambiando .idioma__bandera--en::after { opacity: 0.62; }
 .idioma:hover .idioma__pastilla { box-shadow: 0 1px 4px rgb(30 10 2 / 0.35), 0 0 0 1px rgb(30 10 2 / 0.12); }
 .idioma:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-.site-nav.is-open .idioma { order: 1; }
+/* Bloque de ajustes (idioma + modo noche) */
+.ajustes { display: flex; align-items: center; gap: 0.75rem; align-self: flex-start; }
+.site-nav.is-open .ajustes { order: 1; }
 .site-nav.is-open > .btn { order: 2; }
 @media (prefers-reduced-motion: reduce) { .idioma__pastilla, .idioma__bandera, .idioma__bandera::after { transition: none; } }
 @media (min-width: 1120px) {
   .site-nav { margin-left: auto; }
-  .site-nav .idioma, .site-nav.is-open .idioma { order: 3; align-self: center; }
+  .site-nav .ajustes, .site-nav.is-open .ajustes { order: 3; align-self: center; }
   .site-nav.is-open > .btn { order: 0; }
   .idioma__bandera { --pad-y: 0.35rem; --pad-x: 0.5rem; }
   .idioma__bandera svg { width: 1.6rem; }
@@ -189,12 +191,12 @@ main :is(p, li) > a:not([class]):hover, main .link-arrow:hover { background-size
   color: var(--ink-soft); text-align: center; font-size: 0.78rem; letter-spacing: 0.04em;
   background:
     radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.55), transparent 55%),
-    linear-gradient(135deg, var(--sage-light), var(--cream) 55%, var(--sage));
+    linear-gradient(135deg, var(--sage-light), var(--surface) 55%, var(--sage));
 }
 .foto__icon { width: 1.75rem; height: 1.75rem; opacity: 0.6; }
 .foto--arco { border-radius: 999px 999px var(--radius) var(--radius); }
 .foto--circulo { border-radius: 50%; aspect-ratio: 1; min-height: 0; }
-.foto--real { display: block; width: 100%; height: 100%; padding: 0; object-fit: cover; background: var(--cream); }
+.foto--real { display: block; width: 100%; height: 100%; padding: 0; object-fit: cover; background: var(--surface); }
 
 /* Corchera de piscina (decorativa, salvia sobre tinta) */
 .corchera {

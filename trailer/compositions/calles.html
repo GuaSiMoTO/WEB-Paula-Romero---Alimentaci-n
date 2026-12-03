@@ -1,0 +1,102 @@
+<template>
+  <style>
+    @font-face { font-family: 'Kanile'; src: url('assets/fonts/Kanile-Regular.ttf'); font-weight: 400; }
+    @font-face { font-family: 'Kanile'; src: url('assets/fonts/Kanile-Light.ttf'); font-weight: 300; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #C3D19D; }
+    #calles-mundo { position: absolute; left: 0; top: 0; width: 1080px; height: 9600px; }
+    .calles-sec { position: absolute; left: 0; width: 1080px; height: 1920px; overflow: hidden; }
+
+    .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0.05em 0.18em; margin: -0.12em -0.05em -0.18em; }
+    .w { display: inline-block; }
+
+    /* Revelación sobre el campo salvia */
+    #calles-s0 { top: 0; background: #C3D19D; }
+    #calles-revela { position: absolute; left: 80px; top: 640px; font-family: 'Kanile'; font-size: 140px; line-height: 0.95; letter-spacing: -0.01em; color: #1E0A02; }
+    #calles-revela span.linea { display: block; white-space: nowrap; }
+
+    /* Calles: plato + CALLE n + pilar + frase de la web */
+    #calles-c1 { top: 1920px; background: #FFFFFF; }
+    #calles-c2 { top: 3840px; background: #F5F1E6; }
+    #calles-c3 { top: 5760px; background: #FFFFFF; }
+    #calles-c4 { top: 7680px; background: #F5F1E6; }
+    .corchera { position: absolute; left: 0; top: 100px; width: 1080px; height: 32px;
+      background:
+        radial-gradient(circle 16px, #4A5A28 15px, transparent 16px) -20px 0 / 320px 32px repeat-x,
+        radial-gradient(circle 16px, #C3D19D 15px, transparent 16px) 0 0 / 40px 32px repeat-x; }
+    .corchera--abajo { top: 1560px; }
+    .calles-marco { position: absolute; left: 0; top: 180px; width: 1080px; height: 720px; overflow: hidden; }
+    .calles-zoom { position: absolute; inset: 0; }
+    .calles-zoom img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .calles-num { position: absolute; left: 76px; top: 936px; font-family: 'Inter'; font-weight: 700; font-size: 34px; letter-spacing: 0.22em; color: #1E0A02; }
+    .calles-pilar { position: absolute; left: 72px; top: 990px; font-family: 'Kanile'; font-size: 108px; line-height: 0.95; letter-spacing: -0.01em; color: #1E0A02; white-space: nowrap; }
+    .calles-frase { position: absolute; left: 76px; top: 1128px; font-family: 'Kanile'; font-weight: 300; font-size: 56px; line-height: 1.05; color: #1E0A02; white-space: nowrap; }
+  </style>
+
+  <div id="root" data-composition-id="calles" data-width="1080" data-height="1920">
+    <div id="calles-mundo">
+      <section id="calles-s0" class="calles-sec">
+        <h2 id="calles-revela">
+          <span class="linea"><span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">Alimenta</span></span></span>
+          <span class="linea"><span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">tus</span></span> <span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">objetivos</span></span></span>
+        </h2>
+      </section>
+
+      <section id="calles-c1" class="calles-sec">
+        <div class="corchera"></div>
+        <div class="calles-marco"><div id="calles-z1" class="calles-zoom"><img src="assets/fotos/plato-16.jpg" alt="Yogur con frutos rojos y avena" /></div></div>
+        <p class="calles-num">CALLE 1</p>
+        <p id="calles-p1" class="calles-pilar"><span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">100 %</span></span> <span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">online</span></span></p>
+        <p class="calles-frase">Estés donde estés</p>
+        <div class="corchera corchera--abajo"></div>
+      </section>
+
+      <section id="calles-c2" class="calles-sec">
+        <div class="corchera"></div>
+        <div class="calles-marco"><div id="calles-z2" class="calles-zoom"><img src="assets/fotos/plato-11.jpg" alt="Ensalada de pollo con verduras" /></div></div>
+        <p class="calles-num">CALLE 2</p>
+        <p id="calles-p2" class="calles-pilar"><span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">Personalizado</span></span></p>
+        <p class="calles-frase">Tus horarios, tus entrenos</p>
+        <div class="corchera corchera--abajo"></div>
+      </section>
+
+      <section id="calles-c3" class="calles-sec">
+        <div class="corchera"></div>
+        <div class="calles-marco"><div id="calles-z3" class="calles-zoom"><img src="assets/fotos/plato-09.jpg" alt="Bowl de arroz con pollo, tomate y pepino" /></div></div>
+        <p class="calles-num">CALLE 3</p>
+        <p id="calles-p3" class="calles-pilar"><span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">Acompañamiento</span></span></p>
+        <p class="calles-frase">Cada mensaje lo contesto yo</p>
+        <div class="corchera corchera--abajo"></div>
+      </section>
+
+      <section id="calles-c4" class="calles-sec">
+        <div class="corchera"></div>
+        <div class="calles-marco"><div id="calles-z4" class="calles-zoom"><img src="assets/fotos/plato-14.jpg" alt="Salteado de pollo con garbanzos y pimientos" /></div></div>
+        <p class="calles-num">CALLE 4</p>
+        <p id="calles-p4" class="calles-pilar"><span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">A</span></span> <span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">tu</span></span> <span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">ritmo</span></span></p>
+        <p class="calles-frase">Cambios sostenibles</p>
+        <div class="corchera corchera--abajo"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Tiempos locales: la escena empieza en el compás de 7,515 s. Un compás = 1,875 s.
+    const compas = (n) => Math.round(n * 1.875 * 30) / 30;
+    const tl = gsap.timeline({ paused: true });
+
+    // Revelación: «Alimenta tus objetivos» palabra a palabra sobre el golpe.
+    tl.fromTo('#calles-revela .w', { yPercent: 145 }, { yPercent: 0, duration: 0.34, ease: 'power3.out', stagger: 0.09 }, 0.04);
+
+    // Plano secuencia: la cámara baja una calle por compás.
+    for (let n = 1; n <= 4; n++) {
+      const llega = compas(n);
+      // Solo la primera bajada fija su posición de salida al crearse; las demás esperan a su momento.
+      tl.fromTo('#calles-mundo', { y: -1920 * (n - 1) }, { y: -1920 * n, duration: 0.5, ease: 'power2.inOut', immediateRender: n === 1 }, llega - 0.12);
+      tl.fromTo(`#calles-z${n}`, { scale: 1 }, { scale: 1.05, duration: 2.4, ease: 'none' }, llega - 0.12);
+      tl.fromTo(`#calles-p${n} .w`, { yPercent: 145 }, { yPercent: 0, duration: 0.32, ease: 'power3.out', stagger: 0.067 }, llega + 0.12);
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['calles'] = tl;
+  </script>
+</template>

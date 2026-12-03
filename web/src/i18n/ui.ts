@@ -17,6 +17,9 @@ const es = {
     en: 'English',
     cambiarA: 'Read this page in English',
   },
+  modo: {
+    noche: 'Modo noche',
+  },
   cabecera: {
     inicio: 'Paula Romero Alimentación, inicio',
     menu: 'Menú',
@@ -334,6 +337,9 @@ const en: Textos = {
     es: 'Español',
     en: 'English',
     cambiarA: 'Leer esta página en español',
+  },
+  modo: {
+    noche: 'Dark mode',
   },
   cabecera: {
     inicio: 'Paula Romero Alimentación, home',

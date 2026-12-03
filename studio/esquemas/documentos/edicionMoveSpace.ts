@@ -1,5 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {traduccion} from '../idioma'
+
 const ESTADOS = [
   {title: 'Próxima (aún sin inscripción)', value: 'proxima'},
   {title: 'Inscripción abierta', value: 'abierta'},
@@ -76,6 +78,12 @@ export const edicionMoveSpace = defineType({
       type: 'array',
       of: [defineArrayMember({type: 'string'})],
     }),
+    traduccion([
+      defineField({name: 'titulo', title: 'Title', type: 'string'}),
+      defineField({name: 'fechaTexto', title: 'Date text', type: 'string'}),
+      defineField({name: 'lugar', title: 'Place', type: 'string'}),
+      defineField({name: 'descripcion', title: 'Description', type: 'text', rows: 3}),
+    ]),
   ],
   orderings: [{title: 'Fecha', name: 'fechaAsc', by: [{field: 'fecha', direction: 'asc'}]}],
   preview: {

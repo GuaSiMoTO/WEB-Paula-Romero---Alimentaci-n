@@ -1,5 +1,7 @@
 import {defineField, defineType} from 'sanity'
 
+import {traduccion} from '../idioma'
+
 export const recurso = defineType({
   name: 'recurso',
   title: 'Recurso digital',
@@ -80,6 +82,11 @@ export const recurso = defineType({
       type: 'boolean',
       initialValue: true,
     }),
+    traduccion([
+      defineField({name: 'titulo', title: 'Title', type: 'string'}),
+      defineField({name: 'descripcion', title: 'Description', type: 'text', rows: 2}),
+      defineField({name: 'formato', title: 'Format', description: 'For example: «PDF · 24 pages».', type: 'string'}),
+    ]),
   ],
   orderings: [{title: 'Orden', name: 'orden', by: [{field: 'orden', direction: 'asc'}]}],
   preview: {

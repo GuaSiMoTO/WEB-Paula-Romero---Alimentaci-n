@@ -1,5 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {obligatorioEnEspanol, soloEnEspanol} from '../idioma'
+
 export const ajustes = defineType({
   name: 'ajustes',
   title: 'Ajustes generales',
@@ -14,16 +16,18 @@ export const ajustes = defineType({
       title: 'Nombre de marca',
       type: 'string',
       group: 'marca',
-      validation: (r) => r.required(),
+      hidden: soloEnEspanol,
+      validation: obligatorioEnEspanol,
     }),
-    defineField({name: 'submarca', title: 'Submarca', type: 'string', group: 'marca'}),
+    defineField({name: 'submarca', title: 'Submarca', type: 'string', group: 'marca', hidden: soloEnEspanol}),
     defineField({
       name: 'nombreCompleto',
       title: 'Nombre completo',
       description: 'Se usa en el título de las páginas y en los datos para Google.',
       type: 'string',
       group: 'marca',
-      validation: (r) => r.required(),
+      hidden: soloEnEspanol,
+      validation: obligatorioEnEspanol,
     }),
     defineField({
       name: 'eslogan',
@@ -62,10 +66,11 @@ export const ajustes = defineType({
           title: 'Número',
           description: 'Con prefijo de país y sin espacios ni «+». Por ejemplo: 34600000000.',
           type: 'string',
-          validation: (r) =>
-            r
-              .required()
-              .regex(/^\d{9,15}$/, {name: 'número internacional sin espacios'}),
+          hidden: soloEnEspanol,
+          validation: (r) => [
+            obligatorioEnEspanol(r),
+            r.regex(/^\d{9,15}$/, {name: 'número internacional sin espacios'}),
+          ],
         }),
         defineField({
           name: 'mensajeGeneral',
@@ -81,6 +86,7 @@ export const ajustes = defineType({
       title: 'Instagram',
       type: 'object',
       group: 'contacto',
+      hidden: soloEnEspanol,
       fields: [
         defineField({name: 'usuario', title: 'Usuario', type: 'string'}),
         defineField({name: 'url', title: 'Enlace al perfil', type: 'url'}),
@@ -91,6 +97,7 @@ export const ajustes = defineType({
       title: 'Email de contacto',
       type: 'string',
       group: 'contacto',
+      hidden: soloEnEspanol,
       validation: (r) => r.email(),
     }),
   ],

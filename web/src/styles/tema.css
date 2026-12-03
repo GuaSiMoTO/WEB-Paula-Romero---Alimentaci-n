@@ -89,5 +89,5 @@ html[data-theme="ritmo"] .extra__fecha { color: var(--ink); }
 html[data-theme="ritmo"] .extra--move .btn--light { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 
 html[data-theme="ritmo"] .testimonio { background: var(--bg); border: 1px solid var(--line); }
-html[data-theme="ritmo"] .testimonios { background: var(--cream); }
+html[data-theme="ritmo"] .testimonios { background: var(--surface); }
 html[data-theme="ritmo"] .faq__item summary { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }

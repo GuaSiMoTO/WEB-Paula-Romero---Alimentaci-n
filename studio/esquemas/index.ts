@@ -1,3 +1,4 @@
+import {SUFIJO_EN} from './idioma'
 import {edicionMoveSpace} from './documentos/edicionMoveSpace'
 import {receta} from './documentos/receta'
 import {recurso} from './documentos/recurso'
@@ -11,7 +12,10 @@ import {paginaAsesoramiento, paginaInicio, paginaMoveSpace, paginaSobreMi} from 
 import {planes} from './unicos/planes'
 import {preguntasFrecuentes} from './unicos/preguntasFrecuentes'
 
-/** Documentos únicos: tienen un id fijo igual a su tipo y se editan en el sitio. */
+/**
+ * Documentos únicos: tienen un id fijo igual a su tipo (español) y otro con «-en»
+ * (inglés); se editan en el sitio.
+ */
 export const UNICOS = [
   'ajustes',
   'paginaInicio',
@@ -21,6 +25,11 @@ export const UNICOS = [
   'planes',
   'preguntasFrecuentes',
 ] as const
+
+export const SINGLETONS = UNICOS.flatMap((tipo) => [
+  tipo,
+  {id: `${tipo}${SUFIJO_EN}`, documentId: `${tipo}${SUFIJO_EN}`, schemaType: tipo},
+])
 
 export const tiposDeEsquema = [
   // Objetos

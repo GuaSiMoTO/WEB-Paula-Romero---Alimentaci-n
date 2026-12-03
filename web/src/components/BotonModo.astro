@@ -1,0 +1,60 @@
+---
+/**
+ * Botón de modo día / noche: luna de día, sol de noche.
+ * El modo inicial lo pone el script del <head> (BaseLayout) según el sistema o la última elección.
+ * Si la elección coincide con la del sistema, se olvida y la web vuelve a seguir al sistema.
+ */
+import { idiomaDe } from '../i18n/rutas';
+import { textos } from '../i18n/ui';
+
+const t = textos(idiomaDe(Astro.currentLocale));
+---
+<button class="modo" type="button" aria-pressed="false" title={t.modo.noche} data-modo-boton>
+  <span class="sr-only">{t.modo.noche}</span>
+  <svg class="modo__icono modo__icono--luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+  </svg>
+  <svg class="modo__icono modo__icono--sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6" />
+    <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+  </svg>
+</button>
+
+<script>
+  import { track } from '../lib/track';
+
+  const html = document.documentElement;
+  const sistema = window.matchMedia('(prefers-color-scheme: dark)');
+  const boton = document.querySelector<HTMLButtonElement>('[data-modo-boton]');
+  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const leer = (): string | null => {
+    try { return localStorage.getItem('modo'); } catch { return null; }
+  };
+  const pintar = () => boton?.setAttribute('aria-pressed', String(html.dataset.modo === 'noche'));
+  const aplicar = (modo: 'dia' | 'noche') => {
+    // Transición suave de colores solo durante el cambio.
+    if (!reducido.matches) {
+      html.classList.add('modo-transicion');
+      window.setTimeout(() => html.classList.remove('modo-transicion'), 450);
+    }
+    html.dataset.modo = modo;
+    pintar();
+  };
+
+  pintar();
+  boton?.addEventListener('click', () => {
+    const nuevo = html.dataset.modo === 'noche' ? 'dia' : 'noche';
+    aplicar(nuevo);
+    try {
+      // Igual que el sistema: no se guarda nada y se sigue al sistema; distinto: se recuerda.
+      if ((nuevo === 'noche') === sistema.matches) localStorage.removeItem('modo');
+      else localStorage.setItem('modo', nuevo);
+    } catch { /* navegación privada sin almacenamiento: solo dura esta página */ }
+    track('cambio_modo', { modo: nuevo });
+  });
+  // Si el sistema cambia (p. ej. modo automático al anochecer) y no hay elección guardada, la web lo sigue.
+  sistema.addEventListener('change', (e) => {
+    if (!leer()) aplicar(e.matches ? 'noche' : 'dia');
+  });
+</script>

@@ -8,6 +8,10 @@
   NODE_VERSION = "24"
   # Cambiar a "true" solo el día de la publicación oficial (activa indexación y robots.txt).
   PUBLIC_INDEXAR = "false"
+  # Contenido desde Sanity (proyecto público para lectura; no es un secreto).
+  # Sin estas variables la web se compila con los archivos de web/src/data/.
+  SANITY_PROJECT_ID = "7f9scjjo"
+  SANITY_DATASET = "production"
 
 # Las vistas previas de cambios nunca se indexan.
 [context.deploy-preview.environment]

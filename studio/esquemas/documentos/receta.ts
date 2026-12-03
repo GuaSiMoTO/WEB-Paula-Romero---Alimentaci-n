@@ -1,5 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {traduccion} from '../idioma'
+
 export const receta = defineType({
   name: 'receta',
   title: 'Receta',
@@ -93,6 +95,37 @@ export const receta = defineType({
       type: 'boolean',
       initialValue: false,
     }),
+    traduccion(
+      [
+        defineField({name: 'titulo', title: 'Title', type: 'string'}),
+        defineField({
+          name: 'slug',
+          title: 'Dirección web en inglés',
+          description: 'Parte final de la URL (/en/recipes/…).',
+          type: 'slug',
+          options: {source: 'en.titulo', maxLength: 80},
+        }),
+        defineField({name: 'descripcion', title: 'Description', type: 'text', rows: 2}),
+        defineField({
+          name: 'ingredientes',
+          title: 'Ingredients',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+        }),
+        defineField({
+          name: 'pasos',
+          title: 'Steps',
+          type: 'array',
+          of: [defineArrayMember({type: 'text', rows: 2})],
+        }),
+        defineField({name: 'consejo', title: 'Tip (optional)', type: 'text', rows: 3}),
+      ],
+      {
+        descripcion:
+          'Rellénala para que la receta aparezca en la web en inglés. Tipo, tiempo, raciones y fecha se toman de la versión en español.',
+        obligatorios: ['titulo', 'slug', 'descripcion', 'ingredientes', 'pasos'],
+      },
+    ),
   ],
   orderings: [
     {title: 'Más recientes', name: 'fechaDesc', by: [{field: 'fecha', direction: 'desc'}]},

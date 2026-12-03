@@ -1,7 +1,7 @@
 /**
  * Colecciones de contenido editable.
- * Hoy se leen de archivos en src/data/*; cuando Paula tenga su proyecto de Sanity,
- * basta con cambiar cada `loader` por el de Sanity manteniendo estos esquemas.
+ * Con SANITY_PROJECT_ID se leen de Sanity (src/sanity/loaders.ts); sin él, de los
+ * archivos de src/data/*. Las dos fuentes dan los mismos ids y datos.
  *
  * Idiomas (ver src/i18n/):
  * - Recetas y textos legales: el original en español en la raíz de su carpeta y la
@@ -13,12 +13,20 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { sanityActivo } from './sanity/cliente';
+import {
+  edicionesSanity,
+  legalSanity,
+  recetasSanity,
+  recursosSanity,
+  testimoniosSanity,
+} from './sanity/loaders';
 
 /** Dirección web de la versión en inglés: minúsculas, números y guiones. */
 const url = z.string().regex(/^[a-z0-9-]+$/).optional();
 
 const recetas = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/data/recetas' }),
+  loader: sanityActivo ? recetasSanity() : glob({ pattern: '**/[^_]*.md', base: './src/data/recetas' }),
   schema: z.object({
     titulo: z.string(),
     descripcion: z.string(),
@@ -36,7 +44,7 @@ const recetas = defineCollection({
 });
 
 const recursos = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.json', base: './src/data/recursos' }),
+  loader: sanityActivo ? recursosSanity() : glob({ pattern: '**/[^_]*.json', base: './src/data/recursos' }),
   schema: z
     .object({
       titulo: z.string(),
@@ -56,7 +64,7 @@ const recursos = defineCollection({
 });
 
 const ediciones = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.json', base: './src/data/move-space' }),
+  loader: sanityActivo ? edicionesSanity() : glob({ pattern: '**/[^_]*.json', base: './src/data/move-space' }),
   schema: z.object({
     titulo: z.string(),
     fecha: z.coerce.date().optional(),
@@ -75,7 +83,7 @@ const ediciones = defineCollection({
 });
 
 const testimonios = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.json', base: './src/data/testimonios' }),
+  loader: sanityActivo ? testimoniosSanity() : glob({ pattern: '**/[^_]*.json', base: './src/data/testimonios' }),
   schema: z.object({
     texto: z.string(),
     autor: z.string(),
@@ -88,7 +96,7 @@ const testimonios = defineCollection({
 });
 
 const legal = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/data/legal' }),
+  loader: sanityActivo ? legalSanity() : glob({ pattern: '**/[^_]*.md', base: './src/data/legal' }),
   schema: z.object({
     titulo: z.string(),
     descripcion: z.string(),

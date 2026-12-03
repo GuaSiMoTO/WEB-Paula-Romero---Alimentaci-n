@@ -72,6 +72,7 @@ Paula Romero ofrece asesoramiento nutricional 100 % online, personalizado y con 
 | **Formularios** | Contacto e inscripción con Netlify Forms, campo trampa antispam, casilla de privacidad y alternativa por WhatsApp si el envío falla. |
 | **Testimonios** | Solo se publican los marcados como autorizados. |
 | **Español e inglés** | Selector ES · EN en la cabecera que lleva a la misma página en el otro idioma. Direcciones traducidas bajo `/en/` y etiquetas `hreflang`. |
+| **Modo noche** | Botón luna/sol junto al selector de idioma. Sigue el modo del sistema (día o noche) y recuerda la elección solo si es distinta de la del sistema. Paleta de noche sobre la tinta de la marca (`web/src/styles/noche.css`). |
 | **Legal** | Aviso legal, privacidad, cookies y condiciones de contratación (borradores pendientes de revisión profesional). |
 
 ## Tecnologías y por qué
@@ -80,7 +81,7 @@ Paula Romero ofrece asesoramiento nutricional 100 % online, personalizado y con 
 | --- | --- | --- |
 | [**Astro 7**](https://astro.build) | Generador del sitio | Genera HTML estático con muy poco JavaScript: carga casi al instante en el móvil (el tráfico de Instagram) y es ideal para SEO. Sin servidor ni base de datos que mantener. |
 | **Colecciones de contenido de Astro** + Zod | Recetas, recursos, ediciones, testimonios y textos legales | Cada elemento es un archivo y su estructura se valida al compilar: un dato obligatorio que falte detiene la compilación en vez de romper la web. |
-| [**Sanity**](https://www.sanity.io) *(próxima fase)* | Panel de edición para Paula | Editor visual cómodo con plan gratuito y cuenta a nombre de Paula. Los esquemas actuales están diseñados para trasladarse tal cual. |
+| [**Sanity**](https://www.sanity.io) | Panel de edición para Paula | Editor visual cómodo con plan gratuito. La web lee de ahí el contenido al compilarse; el proyecto se traspasará a la cuenta de Paula. |
 | **TypeScript** | Lógica del asistente, formularios y analítica | Detecta errores antes de publicar. |
 | [**Vitest**](https://vitest.dev) | Pruebas | Comprueba las 27 combinaciones del asistente y la construcción de los enlaces de WhatsApp. |
 | **CSS propio con variables** | Estilos | Sistema de diseño ligero basado en tokens de marca, sin dependencias de frameworks. |
@@ -96,11 +97,11 @@ Paula Romero ofrece asesoramiento nutricional 100 % online, personalizado y con 
 ```mermaid
 flowchart LR
   subgraph Contenido
-    A["src/data/*.json · *.md<br/>(hoy)"]
-    S["Sanity Studio<br/>(próxima fase)"]
+    S["Sanity<br/>panel de Paula"]
+    A["src/data/*.json · *.md<br/>(copia local, sin conexión)"]
   end
-  A --> B["Astro build<br/>valida esquemas y genera HTML"]
-  S -. webhook .-> B
+  S --> B["Astro build<br/>valida esquemas y genera HTML"]
+  A -. sin SANITY_PROJECT_ID .-> B
   B --> C["Netlify<br/>HTML estático + HTTPS"]
   C --> V((Visitante))
   V -- formularios --> F["Netlify Forms<br/>→ email a Paula"]
@@ -124,6 +125,7 @@ flowchart LR
     │   └── recursos/         PDF de los recursos gratuitos
     ├── src/
     │   ├── content.config.ts Esquemas de las colecciones de contenido
+    │   ├── sanity/           Lectura del contenido de Sanity al compilar (loaders y documentos únicos)
     │   ├── data/             Todo el contenido editable (ver Modelo de datos); en/ = versión inglesa
     │   ├── i18n/             Idiomas: textos de la interfaz, mapa de rutas y utilidades
     │   ├── components/       Componentes .astro (Hero, Planes, Quiz, Recursos…)
@@ -153,7 +155,7 @@ Cada página tiene su versión inglesa: `/en/`, `/en/about/`, `/en/coaching/`, `
 
 ## Modelo de datos
 
-El contenido vive en `web/src/data/`. Las colecciones se validan con los esquemas de `web/src/content.config.ts`; el nombre de cada archivo es su identificador (y su dirección, en el caso de las recetas).
+El contenido se edita en Sanity y la web lo lee al compilarse (con `SANITY_PROJECT_ID`, que ya está en `netlify.toml`). `web/src/data/` es la copia local con la misma forma: se usa sin esa variable (sin conexión y en los tests) y es el origen de la importación inicial. Las colecciones se validan con los esquemas de `web/src/content.config.ts`; el nombre de cada archivo es su identificador (y su dirección, en el caso de las recetas).
 
 ### Colecciones
 
@@ -265,6 +267,8 @@ npm run dev            # http://localhost:4321
 | --- | --- | --- |
 | `PUBLIC_INDEXAR` | `false` (por defecto) · `true` | Con `true`: quita el `noindex`, abre `robots.txt`, añade la URL canónica y oculta los testimonios de ejemplo. Activar solo el día del lanzamiento. |
 | `PUBLIC_UMAMI_ID` | ID del sitio en Umami | Activa la analítica. Vacía = sin analítica. |
+| `SANITY_PROJECT_ID` | `7f9scjjo` (en `netlify.toml`) | La web lee el contenido de Sanity. Vacía = usa los archivos de `web/src/data/`. |
+| `SANITY_DATASET` | `production` (por defecto) | Dataset de Sanity que se lee. |
 
 ## Gestión del contenido
 
@@ -279,7 +283,7 @@ npm run dev            # http://localhost:4321
 | Anunciar una edición de Move Space | Editar o crear un `.json` en `web/src/data/move-space/` |
 | Publicar un testimonio | Crear su `.json` con `"autorizado": true` (solo con autorización por escrito) |
 
-Cuando Sanity esté conectado, todo esto se hará desde su panel web. Los esquemas de `studio/` todavía no tienen campos en inglés: es el siguiente paso antes de migrar.
+> **Ya no se edita aquí:** la web publicada lee el contenido de Sanity, así que todo lo anterior se hace desde su panel, https://paularomero.sanity.studio (ver `studio/README.md`). Los archivos de `web/src/data/` solo cuentan para compilar sin `SANITY_PROJECT_ID`. El menú de navegación (`nav` de `site.json`) y los textos de la interfaz (`web/src/i18n/ui.ts`) siguen en el código.
 
 ## Identidad visual
 

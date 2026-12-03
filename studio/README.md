@@ -2,7 +2,12 @@
 
 Panel desde el que Paula editará el contenido de la web sin tocar código. Los esquemas reproducen los de `web/src/content.config.ts` y los datos de `web/src/data/`.
 
-> **Estado:** esquemas y panel listos y validados. Falta el proyecto de Sanity a nombre de Paula, importar el contenido y que la web lea de Sanity (hoy sigue leyendo de `web/src/data/`).
+> **Estado:** proyecto `7f9scjjo` creado de momento en la cuenta del desarrollador, para pasarlo a Paula después (ver «Traspaso a Paula»). Contenido importado (español e inglés), panel publicado en https://paularomero.sanity.studio y la web ya lee de Sanity al compilarse (`web/src/sanity/`). El webhook «Netlify · publicar la web» (sanity.io/manage → API → Webhooks) relanza la compilación en Netlify cada vez que se publica, cambia o borra contenido; los borradores no la disparan. Tarda un par de minutos en verse en la web.
+
+## Inglés
+
+- **Recetas, recursos, Move Space, testimonios y textos legales:** cada ficha tiene un bloque plegado «Traducción al inglés». Una receta o un texto legal solo aparece en la web inglesa si su traducción tiene título y dirección web. En recursos, ediciones y testimonios, lo que se deja vacío se muestra en español.
+- **Páginas, planes, preguntas frecuentes y ajustes:** cada uno tiene dos documentos, «Español» y «English». Los datos que no se traducen (contacto, precios, revisiones, compromiso y depósito) solo se editan en el español; en el inglés están ocultos.
 
 ## Qué puede editar Paula
 
@@ -37,7 +42,18 @@ npm run dev              # http://localhost:3333
 | `npm run deploy` | Publica el panel en `https://paularomero.sanity.studio` |
 | `npm run migracion` | Genera `migracion/contenido.ndjson` a partir de `web/src/data/` |
 
-## Puesta en marcha con la cuenta de Paula
+> **Cuidado:** una vez que Paula edite en el panel, no vuelvas a importar con `--replace`: sobrescribiría sus cambios con los archivos de `web/src/data/`.
+
+## Traspaso a Paula
+
+El proyecto conserva su id, contenido, panel y webhook al cambiar de dueño, así que la web no se toca.
+
+1. Paula crea su cuenta en [sanity.io](https://www.sanity.io), siempre con el mismo método de acceso: Google, GitHub y email cuentan como cuentas distintas.
+2. Una de dos:
+   - en [sanity.io/manage](https://www.sanity.io/manage), en el proyecto, abre *Settings → Transfer project* y elige la organización de Paula;
+   - o invítala como administradora de la organización actual y sal tú después.
+
+## Puesta en marcha desde cero (si hiciera falta otro proyecto)
 
 1. Paula crea la cuenta y un proyecto en [sanity.io/manage](https://www.sanity.io/manage) (plan gratuito, dataset `production`) y te invita como administrador.
 2. Pon el id del proyecto en `studio/.env`.
@@ -52,4 +68,4 @@ npm run dev              # http://localhost:3333
 5. `npm run deploy` para publicar el panel.
 6. En **API → CORS origins**, añadir la dirección de la web y la de Netlify.
 
-Después queda conectar la web: cambiar los `loader` de `web/src/content.config.ts` por consultas a Sanity y crear el webhook que relance el despliegue de Netlify al publicar.
+Después: poner el id del proyecto en `SANITY_PROJECT_ID` de `netlify.toml` y crear en Netlify un *build hook* y en Sanity el webhook que lo llama (solo documentos publicados).

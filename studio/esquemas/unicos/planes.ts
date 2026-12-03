@@ -1,5 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {obligatorioEnEspanol, soloEnEspanol} from '../idioma'
+
 /**
  * Los dos planes son fijos (el asistente «Encuentra tu plan» y la comparativa
  * dependen de ellos), así que se editan como dos campos y no como una lista.
@@ -16,25 +18,29 @@ const plan = (name: 'basico' | 'premium', title: string) =>
         name: 'precio',
         title: 'Precio mensual (€)',
         type: 'number',
-        validation: (r) => r.required().positive(),
+        hidden: soloEnEspanol,
+        validation: (r) => [obligatorioEnEspanol(r), r.positive()],
       }),
       defineField({name: 'lema', title: 'Lema', type: 'string'}),
       defineField({
         name: 'revisiones',
         title: 'Revisiones al mes',
         type: 'number',
-        validation: (r) => r.required().integer().min(0),
+        hidden: soloEnEspanol,
+        validation: (r) => [obligatorioEnEspanol(r), r.integer().min(0)],
       }),
       defineField({
         name: 'grupo',
         title: 'Incluye el grupo de WhatsApp',
         type: 'boolean',
+        hidden: soloEnEspanol,
         initialValue: false,
       }),
       defineField({
         name: 'destacado',
         title: 'Destacar en la comparativa',
         type: 'boolean',
+        hidden: soloEnEspanol,
         initialValue: false,
       }),
     ],
@@ -97,13 +103,15 @@ export const planes = defineType({
           name: 'compromisoMeses',
           title: 'Compromiso inicial (meses)',
           type: 'number',
-          validation: (r) => r.required().integer().positive(),
+          hidden: soloEnEspanol,
+          validation: (r) => [obligatorioEnEspanol(r), r.integer().positive()],
         }),
         defineField({
           name: 'deposito',
           title: 'Depósito de reserva (€)',
           type: 'number',
-          validation: (r) => r.required().min(0),
+          hidden: soloEnEspanol,
+          validation: (r) => [obligatorioEnEspanol(r), r.min(0)],
         }),
         defineField({
           name: 'texto',

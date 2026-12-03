@@ -1,0 +1,88 @@
+<template>
+  <style>
+    @font-face { font-family: 'Kanile'; src: url('assets/fonts/Kanile-Regular.ttf'); font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; }
+
+    /* Flotadores de la corchera que se agrupan en la estrella */
+    .cierre-flotador { position: absolute; top: 944px; width: 32px; height: 32px; border-radius: 50%; background: #C3D19D; }
+    .cierre-flotador--verde { background: #4A5A28; }
+
+    /* Estrella → monograma (mismo centro: 540, 960) */
+    #cierre-marca { position: absolute; left: 340px; top: 760px; width: 400px; height: 400px; }
+    #cierre-estrella, #cierre-monograma { position: absolute; inset: 0; width: 400px; height: 400px; }
+
+    /* Final: retrato arriba, logo completo, frase y llamada a la acción (todo el texto entre y 168 y 1330) */
+    #cierre-retrato { position: absolute; left: 0; top: 0; width: 1080px; height: 900px; overflow: hidden; }
+    #cierre-retrato img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+    #cierre-logo { position: absolute; left: 240px; top: 905px; width: 600px; height: 398px; }
+    #cierre-frase { position: absolute; left: 0; top: 1315px; width: 1080px; text-align: center; font-family: 'Kanile'; font-size: 84px; line-height: 1; letter-spacing: -0.01em; color: #1E0A02; white-space: nowrap; }
+    #cierre-cta { position: absolute; left: 0; top: 1440px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 14px; font-family: 'Inter'; font-weight: 700; font-size: 30px; letter-spacing: 0.04em; color: #1E0A02; white-space: nowrap; }
+    #cierre-cta svg { width: 36px; height: 36px; flex: none; }
+    .corchera { position: absolute; left: 0; top: 1560px; width: 1080px; height: 32px;
+      background:
+        radial-gradient(circle 16px, #4A5A28 15px, transparent 16px) -20px 0 / 320px 32px repeat-x,
+        radial-gradient(circle 16px, #C3D19D 15px, transparent 16px) 0 0 / 40px 32px repeat-x; }
+    .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0.05em 0.18em; margin: -0.12em -0.05em -0.18em; }
+    .w { display: inline-block; }
+  </style>
+
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="cierre-flotadores">
+      <div class="cierre-flotador" style="left: 44px"></div>
+      <div class="cierre-flotador" style="left: 151px"></div>
+      <div class="cierre-flotador" style="left: 257px"></div>
+      <div class="cierre-flotador" style="left: 364px"></div>
+      <div class="cierre-flotador cierre-flotador--verde" style="left: 471px"></div>
+      <div class="cierre-flotador" style="left: 577px"></div>
+      <div class="cierre-flotador" style="left: 684px"></div>
+      <div class="cierre-flotador" style="left: 791px"></div>
+      <div class="cierre-flotador" style="left: 897px"></div>
+      <div class="cierre-flotador" style="left: 1004px"></div>
+    </div>
+
+    <div id="cierre-marca">
+      <svg id="cierre-estrella" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 57 43 100 50 57 57 50 100 43 57 0 50 43 43Z" fill="#C3D19D" /></svg>
+      <img id="cierre-monograma" src="assets/marca/monograma.png" alt="Monograma de Paula Romero" />
+    </div>
+
+    <div id="cierre-retrato"><img src="assets/fotos/paula-retrato.png" alt="Paula Romero con la camiseta de su marca" /></div>
+    <img id="cierre-logo" src="assets/marca/logo-completo.jpg" alt="Paula Romero Alimentación" />
+    <p id="cierre-frase"><span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">Empieza</span></span> <span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">tu</span></span> <span class="m" data-layout-bleed="true"><span class="w" data-layout-bleed="true">cambio</span></span></p>
+    <p id="cierre-cta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1E0A02" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span>Escríbeme por WhatsApp · link en bio</span>
+    </p>
+    <div id="cierre-corchera" class="corchera"></div>
+  </div>
+
+  <script>
+    // Tiempos locales: la escena empieza en el compás de 20,635 s; el golpe del logo cae en 1,875 (22,51 s).
+    const tl = gsap.timeline({ paused: true });
+    const centro = 540;
+
+    // Los flotadores se juntan en el centro…
+    document.querySelectorAll('.cierre-flotador').forEach((f, i) => {
+      const x = centro - (parseFloat(f.style.left) + 16);
+      tl.fromTo(f, { x: 0, scale: 1, opacity: 1 }, { x, scale: 0.5, opacity: 0, duration: 0.5, ease: 'power3.in' }, Math.abs(i - 4.5) * 0.02);
+    });
+    // …y de ellos nace la estrella del norte.
+    tl.fromTo('#cierre-estrella', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'expo.out' }, 0.4);
+    // La estrella se convierte en el monograma.
+    tl.fromTo('#cierre-monograma', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 1.0);
+    tl.fromTo('#cierre-estrella', { opacity: 1 }, { opacity: 0, duration: 0.2, ease: 'none' }, 1.2);
+    // El monograma va a su sitio dentro del logo y el logo completo se abre en el golpe.
+    tl.fromTo('#cierre-marca', { y: 0, scale: 1 }, { y: 144, scale: 0.805, duration: 0.33, ease: 'power2.inOut' }, 1.545);
+    tl.fromTo('#cierre-logo', { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.4, ease: 'power3.out' }, 1.875);
+    tl.fromTo('#cierre-marca', { opacity: 1 }, { opacity: 0, duration: 0.2, ease: 'none' }, 1.9);
+    // Paula baja como un telón y entra la llamada a la acción.
+    tl.fromTo('#cierre-retrato', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power3.out' }, 2.05);
+    tl.fromTo('#cierre-frase .w', { yPercent: 145 }, { yPercent: 0, duration: 0.34, ease: 'power3.out', stagger: 0.08 }, 2.4);
+    tl.fromTo('#cierre-cta', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out' }, 2.85);
+
+    // La corchera vuelve abajo para cerrar el largo.
+    tl.fromTo('#cierre-corchera', { x: -1300 }, { x: 0, duration: 0.6, ease: 'power3.out' }, 2.85);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['cierre'] = tl;
+  </script>
+</template>

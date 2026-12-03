@@ -1,5 +1,7 @@
 import {defineField, defineType} from 'sanity'
 
+import {traduccion} from '../idioma'
+
 export const testimonio = defineType({
   name: 'testimonio',
   title: 'Testimonio',
@@ -41,6 +43,11 @@ export const testimonio = defineType({
       type: 'number',
       initialValue: 100,
     }),
+    traduccion([
+      defineField({name: 'texto', title: 'Testimonial', type: 'text', rows: 4}),
+      defineField({name: 'autor', title: 'Author', type: 'string'}),
+      defineField({name: 'objetivo', title: 'Goal', type: 'string'}),
+    ]),
   ],
   orderings: [{title: 'Orden', name: 'orden', by: [{field: 'orden', direction: 'asc'}]}],
   preview: {

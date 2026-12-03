@@ -13,7 +13,8 @@ const { id, titulo = t.gracias.titulo, texto = t.gracias.texto } = Astro.props;
 ---
 <dialog id={id} class="gracias" aria-labelledby={`${id}-titulo`} aria-describedby={`${id}-texto`}>
   <div class="gracias__panel">
-    <img class="gracias__logo" src="/brand/monograma.png" alt="" width="400" height="400" />
+    <img class="gracias__logo solo-dia" src="/brand/monograma.png" alt="" width="400" height="400" />
+    <img class="gracias__logo solo-noche" src="/brand/monograma-claro.png" alt="" width="400" height="400" />
     <h2 id={`${id}-titulo`} class="gracias__titulo">{titulo}</h2>
     <p id={`${id}-texto`} class="gracias__texto">{texto}</p>
     <form method="dialog">

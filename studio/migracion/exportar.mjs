@@ -5,6 +5,10 @@
  *   npm run migracion
  *   npx sanity datasets import migracion/contenido.ndjson production --replace
  *
+ * Idiomas: las recetas y los textos legales en inglés (subcarpeta en/) pasan al campo
+ * «en» de su documento en español; site, planes y faq en inglés (data/en/) pasan a los
+ * documentos únicos con «-en» al final del id.
+ *
  * No modifica nada en web/. Se puede ejecutar tantas veces como haga falta:
  * los ids son fijos, así que reimportar con --replace sobrescribe en vez de duplicar.
  */
@@ -44,6 +48,12 @@ function leerMarkdown(ruta) {
   return {datos: parseYaml(m[1]), cuerpo: m[2].trim()}
 }
 
+/** Versión inglesa de una receta o texto legal (mismo nombre de archivo en en/), si existe. */
+function enIngles(carpeta, id) {
+  const ruta = join(DATOS, carpeta, 'en', `${id}.md`)
+  return existsSync(ruta) ? leerMarkdown(ruta) : undefined
+}
+
 const fecha = (valor) => (valor instanceof Date ? valor.toISOString().slice(0, 10) : valor)
 
 const sinVacios = (obj) =>
@@ -52,7 +62,12 @@ const sinVacios = (obj) =>
 // ─── Markdown → Portable Text (solo lo que usan los textos legales) ──────────
 
 /** Convierte el formato en línea (**negrita**, *cursiva*, [enlace](url)) en spans. */
-function enLinea(texto, prefijo) {
+function enLinea(textoOriginal, prefijo) {
+  // Como en Markdown (GFM), las direcciones sueltas (www.… o https://…) son enlaces.
+  const texto = textoOriginal.replace(
+    /(^|\s|(?<!\])\()((?:https?:\/\/|www\.)[^\s)]+[^\s).,;:])/g,
+    (_, antes, url) => `${antes}[${url}](${url.startsWith('www.') ? `http://${url}` : url})`,
+  )
   const hijos = []
   const markDefs = []
   const patron = /\*\*(.+?)\*\*|\*(.+?)\*|_(.+?)_|\[([^\]]+)\]\(([^)]+)\)/g
@@ -139,6 +154,7 @@ const docs = []
 
 for (const {id, ruta} of archivos('recetas', '.md')) {
   const {datos: d, cuerpo} = leerMarkdown(ruta)
+  const ing = enIngles('recetas', id)
   docs.push(
     sinVacios({
       _id: `receta-${id}`,
@@ -156,6 +172,14 @@ for (const {id, ruta} of archivos('recetas', '.md')) {
       destacada: d.destacada ?? false,
       publicada: d.publicada ?? true,
       ejemplo: d.ejemplo ?? false,
+      en: ing && {
+        titulo: ing.datos.titulo,
+        slug: {_type: 'slug', current: ing.datos.url ?? id},
+        descripcion: ing.datos.descripcion,
+        ingredientes: ing.datos.ingredientes,
+        pasos: ing.datos.pasos,
+        ...(ing.cuerpo && {consejo: ing.cuerpo}),
+      },
     }),
   )
 }
@@ -181,6 +205,7 @@ for (const {id, ruta} of archivos('recursos', '.json')) {
       precioEjemplo: d.precioEjemplo ?? false,
       orden: d.orden ?? 100,
       publicado: d.publicado ?? true,
+      en: d.en,
     }),
   )
 }
@@ -200,6 +225,7 @@ for (const {id, ruta} of archivos('move-space', '.json')) {
       estado: d.estado,
       inscripcion: d.inscripcion,
       colaboradores: d.colaboradores ?? [],
+      en: d.en,
     }),
   )
 }
@@ -216,13 +242,15 @@ for (const {id, ruta} of archivos('testimonios', '.json')) {
       meses: d.meses,
       autorizado: d.autorizado,
       orden: d.orden ?? 100,
+      en: d.en,
     }),
   )
 }
 
 for (const {id, ruta} of archivos('legal', '.md')) {
   const {datos: d, cuerpo} = leerMarkdown(ruta)
-  docs.push({
+  const ing = enIngles('legal', id)
+  docs.push(sinVacios({
     _id: `legal-${id}`,
     _type: 'textoLegal',
     titulo: d.titulo,
@@ -231,103 +259,118 @@ for (const {id, ruta} of archivos('legal', '.md')) {
     orden: d.orden,
     revisado: d.revisado ?? false,
     contenido: markdownAPortableText(cuerpo, `legal-${id}`),
-  })
+    en: ing && {
+      titulo: ing.datos.titulo,
+      slug: {_type: 'slug', current: ing.datos.url ?? id},
+      descripcion: ing.datos.descripcion,
+      revisado: ing.datos.revisado ?? false,
+      contenido: markdownAPortableText(ing.cuerpo, `legal-${id}-en`),
+    },
+  }))
 }
 
 // ─── Documentos únicos ───────────────────────────────────────────────────────
 
-const site = leerJson(join(DATOS, 'site.json'))
 const tt = (lista, prefijo) => conClaves(lista, prefijo).map((x) => ({_type: 'tituloTexto', ...x}))
 
-docs.push(
-  {
-    _id: 'ajustes',
-    _type: 'ajustes',
-    marca: site.marca,
-    submarca: site.submarca,
-    nombreCompleto: site.nombreCompleto,
-    eslogan: site.eslogan,
-    descripcionSeo: site.descripcionSeo,
-    pieFrase: site.pieFrase,
-    whatsapp: site.whatsapp,
-    instagram: site.instagram,
-    email: site.email,
-  },
-  {
-    _id: 'paginaInicio',
-    _type: 'paginaInicio',
-    heroTexto: site.heroTexto,
-    ctaPrincipal: site.ctaPrincipal,
-    pilares: tt(site.pilares, 'pilares'),
-    objetivos: tt(site.objetivos, 'objetivos'),
-  },
-  sinVacios({
-    _id: 'paginaSobreMi',
-    _type: 'paginaSobreMi',
-    titulo: site.sobreMi.titulo,
-    texto: site.sobreMi.texto,
-    historia: site.sobreMi.historia,
-    filosofia: tt(site.sobreMi.filosofia, 'filosofia'),
-    credenciales: site.sobreMi.credenciales,
-    pendiente: site.sobreMi.pendiente,
-  }),
-  {
-    _id: 'paginaAsesoramiento',
-    _type: 'paginaAsesoramiento',
-    momentos: conClaves(site.momentos, 'momentos').map((m) => ({
-      _type: 'momento',
-      ...m,
-      pasos: tt(m.pasos, `pasos-${m.titulo}`),
-    })),
-    adaptacion: tt(site.adaptacion, 'adaptacion'),
-    herramientas: tt(site.herramientas, 'herramientas'),
-  },
-  {
-    _id: 'paginaMoveSpace',
-    _type: 'paginaMoveSpace',
-    titulo: site.moveSpace.titulo,
-    lema: site.moveSpace.lema,
-    texto: site.moveSpace.texto,
-    puntos: tt(site.moveSpace.puntos, 'puntos'),
-    mensaje: site.moveSpace.mensaje,
-  },
-)
+/** Documentos únicos de un idioma: '' = español, '-en' = inglés. */
+function unicos(carpeta, sufijo) {
+  const site = leerJson(join(carpeta, 'site.json'))
+  const planesJson = leerJson(join(carpeta, 'planes.json'))
+  const faq = leerJson(join(carpeta, 'faq.json'))
 
-const planesJson = leerJson(join(DATOS, 'planes.json'))
-const plan = (id) => {
-  const p = planesJson.planes.find((x) => x.id === id)
-  if (!p) throw new Error(`Falta el plan «${id}» en planes.json`)
-  return {
-    nombre: p.nombre,
-    precio: p.precio,
-    lema: p.lema,
-    revisiones: p.revisiones,
-    grupo: p.grupo ?? false,
-    destacado: p.destacado ?? false,
+  docs.push(
+    {
+      _id: `ajustes${sufijo}`,
+      _type: 'ajustes',
+      marca: site.marca,
+      submarca: site.submarca,
+      nombreCompleto: site.nombreCompleto,
+      eslogan: site.eslogan,
+      descripcionSeo: site.descripcionSeo,
+      pieFrase: site.pieFrase,
+      whatsapp: site.whatsapp,
+      instagram: site.instagram,
+      email: site.email,
+    },
+    {
+      _id: `paginaInicio${sufijo}`,
+      _type: 'paginaInicio',
+      heroTexto: site.heroTexto,
+      ctaPrincipal: site.ctaPrincipal,
+      pilares: tt(site.pilares, 'pilares'),
+      objetivos: tt(site.objetivos, 'objetivos'),
+    },
+    sinVacios({
+      _id: `paginaSobreMi${sufijo}`,
+      _type: 'paginaSobreMi',
+      titulo: site.sobreMi.titulo,
+      texto: site.sobreMi.texto,
+      historia: site.sobreMi.historia,
+      filosofia: tt(site.sobreMi.filosofia, 'filosofia'),
+      credenciales: site.sobreMi.credenciales,
+      pendiente: site.sobreMi.pendiente,
+    }),
+    {
+      _id: `paginaAsesoramiento${sufijo}`,
+      _type: 'paginaAsesoramiento',
+      momentos: conClaves(site.momentos, 'momentos').map((m) => ({
+        _type: 'momento',
+        ...m,
+        pasos: tt(m.pasos, `pasos-${m.titulo}`),
+      })),
+      adaptacion: tt(site.adaptacion, 'adaptacion'),
+      herramientas: tt(site.herramientas, 'herramientas'),
+    },
+    {
+      _id: `paginaMoveSpace${sufijo}`,
+      _type: 'paginaMoveSpace',
+      titulo: site.moveSpace.titulo,
+      lema: site.moveSpace.lema,
+      texto: site.moveSpace.texto,
+      puntos: tt(site.moveSpace.puntos, 'puntos'),
+      mensaje: site.moveSpace.mensaje,
+    },
+  )
+
+  const plan = (id) => {
+    const p = planesJson.planes.find((x) => x.id === id)
+    if (!p) throw new Error(`Falta el plan «${id}» en planes.json`)
+    return {
+      nombre: p.nombre,
+      precio: p.precio,
+      lema: p.lema,
+      revisiones: p.revisiones,
+      grupo: p.grupo ?? false,
+      destacado: p.destacado ?? false,
+    }
   }
-}
-docs.push({
-  _id: 'planes',
-  _type: 'planes',
-  basico: plan('basico'),
-  premium: plan('premium'),
-  prestaciones: conClaves(planesJson.prestaciones, 'prestaciones').map((x) => ({
-    _type: 'prestacion',
-    ...x,
-  })),
-  condiciones: planesJson.condiciones,
-})
+  docs.push({
+    _id: `planes${sufijo}`,
+    _type: 'planes',
+    basico: plan('basico'),
+    premium: plan('premium'),
+    prestaciones: conClaves(planesJson.prestaciones, 'prestaciones').map((x) => ({
+      _type: 'prestacion',
+      ...x,
+    })),
+    condiciones: planesJson.condiciones,
+  })
 
-docs.push({
-  _id: 'preguntasFrecuentes',
-  _type: 'preguntasFrecuentes',
-  preguntas: leerJson(join(DATOS, 'faq.json')).map(({q, a}, i) => ({
-    _type: 'pregunta',
-    _key: clave('faq', i, q),
-    pregunta: q,
-    respuesta: a,
-  })),
-})
+  docs.push({
+    _id: `preguntasFrecuentes${sufijo}`,
+    _type: 'preguntasFrecuentes',
+    preguntas: faq.map(({q, a}, i) => ({
+      _type: 'pregunta',
+      _key: clave('faq', i, q),
+      pregunta: q,
+      respuesta: a,
+    })),
+  })
+}
+
+unicos(DATOS, '')
+unicos(join(DATOS, 'en'), '-en')
 
 writeFileSync(SALIDA, docs.map((d) => JSON.stringify(d)).join('\n') + '\n')
 
